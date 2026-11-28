@@ -51,7 +51,8 @@ out = pathlib.Path('docs'); (out/'icons').mkdir(parents=True, exist_ok=True)
   "start_url": "./",
   "categories": ["music", "entertainment"],
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
   "orientation": "any",
   "background_color": "#0b0b0f",
   "theme_color": "#0b0b0f",
@@ -71,7 +72,7 @@ out = pathlib.Path('docs'); (out/'icons').mkdir(parents=True, exist_ok=True)
   ]
 }
 ''')
-(out/'sw.js').write_text('''const CACHE='rizo-v2';
+(out/'sw.js').write_text('''const CACHE='rizo-v3';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-64.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
