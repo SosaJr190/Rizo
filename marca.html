@@ -1,0 +1,223 @@
+<title>Nombre y apertura</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: finishing the logo of the person's own music app, in the app's night look
+   IDEA a fitting room: each logo idea comes from something on the app's screen, tried on where it will live
+   PICTURE the phone playing Rizo's opening with the chosen logo; status bar, notification and home screen below
+   COLOUR night ground #0b0b0f, panels #15151b, ink #f3f3f6; Eléctrico #3d5afe → #22d3ee leads
+   TYPE Archivo 800 display + Inter text (the app's own faces)
+   LAYOUT laptop: phone left, logo cards right, real-use checks below; phone: stacked in that order */
+:root{color-scheme:dark;--bg:#0b0b0f;--pan:#15151b;--pan2:#1d1d25;--ink:#f3f3f6;--mut:#a3a3b2;--line:#2a2a34;--a:#3d5afe;--b:#22d3ee}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font:800 clamp(32px,4.6vw,50px)/1.05 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+h2{font:800 clamp(22px,2.6vw,28px)/1.1 Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 12px}
+.lead{color:var(--mut);max-width:64ch;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:28px}
+/* phone */
+.phone{position:relative;width:100%;max-width:320px;aspect-ratio:9/19;border-radius:46px;background:#000;border:10px solid #22222b;box-shadow:0 0 0 1px #33333d;overflow:hidden;margin:0 auto}
+.notch{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:30%;height:24px;border-radius:14px;background:#000;z-index:6}
+.scr{position:absolute;inset:0;overflow:hidden}
+.splash{position:absolute;inset:0;display:grid;place-items:center;background:#000;z-index:4}
+.glow{position:absolute;width:120%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--a) 50%,transparent),transparent 62%);opacity:0}
+.mark{position:relative;width:36%;aspect-ratio:1;z-index:2}
+.mark svg{width:100%;height:100%;display:block;overflow:visible}
+.ring{position:absolute;left:50%;top:50%;width:36%;aspect-ratio:1;border-radius:28%;border:2px solid var(--b);transform:translate(-50%,-50%);opacity:0}
+.word{position:absolute;top:63%;left:0;right:0;text-align:center;font:800 30px Archivo,sans-serif;letter-spacing:-.01em;opacity:0}
+.pill{position:absolute;left:50%;top:12px;transform:translateX(-50%);width:30%;height:24px;border-radius:14px;background:#000;z-index:7;display:flex;align-items:center;justify-content:space-between;padding:0 6px;opacity:0}
+.pill i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--a),var(--b))}
+.pill b{width:18px;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--a),var(--b))}
+.home{position:absolute;inset:0;background:linear-gradient(170deg,color-mix(in srgb,var(--a) 40%,#0b0b0f),#0b0b0f 46%);padding:54px 16px 0;display:flex;flex-direction:column;gap:12px;font-size:12px}
+.brand{display:flex;align-items:center;gap:8px;font:800 15px Archivo,sans-serif}
+.brand svg{width:22px;height:22px}
+.hi{font:800 22px/1.1 Archivo,sans-serif}
+.cont{display:flex;gap:10px;align-items:center;background:#ffffff14;border-radius:14px;padding:10px}
+.cv{width:52px;height:52px;border-radius:8px;flex:none;background:linear-gradient(135deg,var(--a),var(--b))}
+.cont b{display:block;font-size:13px}
+.cont span{color:#ffffffaa}
+.pbar{height:3px;border-radius:3px;background:#ffffff26;margin-top:6px;overflow:hidden}
+.pbar i{display:block;height:100%;width:42%;background:#fff}
+.play{margin-left:auto;width:34px;height:34px;border-radius:50%;background:var(--ink);flex:none;display:grid;place-items:center}
+.play::after{content:"";border-left:10px solid #0b0b0f;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.row3 div{aspect-ratio:1;border-radius:8px}
+.lbl{font-weight:700;font-size:13px}
+.mini{margin-top:auto;display:flex;align-items:center;gap:10px;background:color-mix(in srgb,var(--a) 30%,#15151b);border-radius:10px;padding:7px 8px}
+.mini b{display:block;font-size:12px}
+.mini span{color:#ffffffaa;font-size:11px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid #ffffff1a;padding:8px 0 14px;color:#ffffff88;text-align:center;font-size:9px}
+.tabs .on{color:#fff}
+.replay{display:flex;justify-content:center;margin-top:14px;gap:10px;flex-wrap:wrap}
+.btn{height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:#0b0b0f;font:700 15px Inter,sans-serif;cursor:pointer}
+.btn.sec{background:var(--pan2);color:var(--ink)}
+button:focus-visible{outline:2px solid var(--b);outline-offset:3px}
+/* logo cards */
+.pick{display:flex;align-items:center;gap:16px;margin:0 0 18px}
+.pick svg{width:72px;height:72px;flex:none}
+.pick b{display:block;font:800 clamp(34px,4.4vw,48px)/1 Archivo,sans-serif;letter-spacing:-.02em}
+.pick span{color:var(--mut);font-size:15px}
+.logos{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;max-width:420px}
+.lg{display:flex;flex-direction:column;gap:10px;text-align:left;padding:14px;border-radius:16px;border:1px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer;font:inherit}
+.lg:hover{border-color:#44444f}
+.lg.on{border-color:var(--ink);background:var(--pan2)}
+.lg .big{width:84px;height:84px}
+.lg .big svg{width:100%;height:100%;display:block}
+.lg b{font:800 18px Archivo,sans-serif}
+.lg p{margin:0;color:var(--mut);font-size:14px}
+.sizes{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)}
+.sizes svg{display:block}
+.mono{width:22px;height:22px;border-radius:6px;background:#2d3142;display:grid;place-items:center}
+.sizes small{color:var(--mut);font-size:12px}
+/* real use */
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.wall{border-radius:22px;padding:20px 16px 16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 8px}
+.wall.dark{background:linear-gradient(160deg,#1b1f2e,#0d0f16)}
+.wall.light{background:linear-gradient(160deg,#e9e4dc,#c9d6df)}
+.app{display:flex;flex-direction:column;align-items:center;gap:6px;font:500 12px Inter,sans-serif;text-align:center;white-space:nowrap}
+.dark .app{color:#fff}
+.light .app{color:#1a1a1a}
+.ico{width:100%;max-width:52px;aspect-ratio:1;border-radius:28%}
+.ico svg{width:100%;height:100%;display:block}
+.shade{border-radius:22px;background:#1c1f26;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.sbar{display:flex;align-items:center;gap:8px;font:600 13px Inter,sans-serif;color:#fff}
+.sbar .r{margin-left:auto;color:#ffffffaa}
+.noti{background:#2a2e38;border-radius:18px;padding:12px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.noti .ap{display:flex;align-items:center;gap:6px;font-size:12px;color:#ffffffaa;grid-column:1/-1}
+.noti .art{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#1e6fd9,#1b2f6b)}
+.noti b{display:block;font-size:14px}
+.noti span{font-size:12px;color:#ffffffaa}
+.noti .ctl{display:flex;gap:12px;color:#fff;font-size:18px}
+.note{color:var(--mut);font-size:14px;margin-top:12px}
+@media(max-width:980px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){.logos{grid-template-columns:repeat(2,minmax(0,1fr))}.uses{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<section class="band"><div class="wrap">
+  <h1>Rizo, versión definitiva</h1>
+  <p class="lead">Nombre Rizo, color azul Eléctrico y el logo Portada: tu portada gira como un disco y la onda la atraviesa. Al abrir la app, el disco gira con la portada de la última canción que escuchaste en el centro.</p>
+  <div class="top">
+    <div>
+      <div class="phone" aria-label="Vista previa de la apertura">
+        <div class="scr">
+          <div class="home" aria-hidden="true">
+            <div class="brand" id="brand"></div>
+            <div class="hi" id="hi">Buenas noches</div>
+            <div class="lbl">Continuar escuchando</div>
+            <div class="cont"><div class="cv"></div><div style="min-width:0"><b>Lluvia Lenta</b><span>Te quedaste en 1:42</span><div class="pbar"><i></i></div></div><div class="play"></div></div>
+            <div class="lbl">Añadidas hace poco</div>
+            <div class="row3"><div style="background:linear-gradient(135deg,#1e6fd9,#1b2f6b)"></div><div style="background:linear-gradient(135deg,#d92e6f,#5c1235)"></div><div style="background:linear-gradient(135deg,#2ed96f,#14532d)"></div></div>
+            <div class="lbl">Tus favoritas</div>
+            <div class="row3"><div style="background:linear-gradient(135deg,#e8a33a,#6b3a12)"></div><div style="background:linear-gradient(135deg,#22b8cf,#0b3a4a)"></div><div style="background:linear-gradient(135deg,#a3a3b2,#2a2a34)"></div></div>
+            <div class="mini"><div class="cv" style="width:34px;height:34px;border-radius:6px"></div><div style="min-width:0"><b>Lluvia Lenta</b><span>Demo · 70 BPM</span></div></div>
+            <div class="tabs"><span class="on">Inicio</span><span>Biblioteca</span><span>Buscar</span><span>Favoritas</span><span>Cola</span></div>
+          </div>
+          <div class="splash" id="splash"><div class="glow" id="glow"></div><div class="ring" id="ring"></div><div class="mark" id="mark"></div><div class="word" id="word">Rizo</div></div>
+          <div class="pill" id="pill"><i></i><b></b></div>
+        </div>
+        <div class="notch"></div>
+      </div>
+      <div class="replay"><button class="btn" id="again">Ver de nuevo</button><button class="btn sec" id="slow">Cámara lenta</button></div>
+    </div>
+    <div>
+      <div class="pick" id="pick"></div>
+      <div class="logos" id="logos"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <h2>Así se ve en tu teléfono</h2>
+  <div class="uses">
+    <div class="wall dark" id="w1"></div>
+    <div class="wall light" id="w2"></div>
+    <div class="shade">
+      <div class="sbar"><span>9:41</span><span id="sb1"></span><span class="r">5G ▮▮▮ 82%</span></div>
+      <div class="noti">
+        <div class="ap"><span id="sb2"></span>Rizo · Sonando</div>
+        <div class="art"></div>
+        <div style="min-width:0"><b>Océano Azul</b><span>Mar Abierto</span></div>
+        <div class="ctl" aria-hidden="true"><span>⏮</span><span>⏸</span><span>⏭</span></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">En la barra de estado y en la notificación Android pinta el logo de un solo color: ahí se ve la silueta del disco con la onda. Los demás iconos son de relleno.</p>
+</div></section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const A1='#3d5afe',A2='#22d3ee',K='#0b0b0f';
+let uid=0;
+const bg=id=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${A1}"/><stop offset="1" stop-color="${A2}"/></linearGradient><clipPath id="${id}c"><rect width="100" height="100" rx="24"/></clipPath></defs><rect width="100" height="100" rx="24" fill="url(#${id})"/>`;
+const W=(d,c,w,cls)=>`<path class="${cls||''}" d="${d}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
+const wv=(y,a)=>`M-4 ${y}c10-${a} 20-${a} 27 0s17 ${a} 27 0 17-${a} 27 0 17 ${a} 27 0`;
+const logos=[
+  {k:'capas',n:'Capas',p:'Las ondas en capas del reproductor, con su línea brillante encima.',
+   art:id=>`${bg(id)}<g clip-path="url(#${id}c)"><path class="rise" d="${wv(50,12)}V110H-4Z" fill="${K}" fill-opacity=".22"/><path class="rise" d="${wv(62,10)}V110H-4Z" fill="${K}" fill-opacity=".45"/><path class="rise" d="${wv(74,8)}V110H-4Z" fill="#0f1d5c"/>${W(wv(50,12),'#fff',5,'draw')}</g>`,
+   mono:`${W('M3 13c3-4 5-4 7 0s4 4 6 0 4-4 5-1','#fff',2.4)}<path d="M3 17c3-3 5-3 7 0s4 3 6 0 4-3 5-1V21H3Z" fill="#fff"/>`},
+  {k:'isla',n:'Isla',p:'La isla del notch arriba y la onda que suena debajo.',
+   art:id=>`${bg(id)}<rect class="pop" x="24" y="16" width="52" height="18" rx="9" fill="${K}"/><circle class="pop" cx="34" cy="25" r="5" fill="url(#${id})"/>${W('M44 26c3-5 6-5 9 0s6 5 9 0 5-4 7-1','url(#'+id+')',3,'draw')}${W('M16 64c8-16 15-16 22 0s14 16 22 0 13-16 24-4',K,8,'draw')}`,
+   mono:`<rect x="5" y="3.5" width="14" height="5" rx="2.5" fill="#fff"/>${W('M3 15c2.5-5 5-5 7 0s4.5 5 7 0 4-4 5-1','#fff',2.6)}`},
+  {k:'rizos',n:'Rizos',p:'Lo que significa «rizo»: la gota que cae y las ondas que se abren en el agua.',
+   art:id=>`${bg(id)}<path class="pop" d="M50 14c6 9 10 14 10 19a10 10 0 0 1-20 0c0-5 4-10 10-19Z" fill="${K}"/><ellipse class="draw" cx="50" cy="66" rx="12" ry="4.5" stroke="${K}" stroke-width="6" fill="none"/><ellipse class="draw" cx="50" cy="68" rx="25" ry="9" stroke="${K}" stroke-width="5" stroke-opacity=".7" fill="none"/><ellipse class="draw" cx="50" cy="70" rx="38" ry="14" stroke="${K}" stroke-width="4" stroke-opacity=".4" fill="none"/>`,
+   mono:`<path d="M12 2.5c2 3 3.3 4.6 3.3 6.2a3.3 3.3 0 0 1-6.6 0c0-1.6 1.3-3.2 3.3-6.2Z" fill="#fff"/><ellipse cx="12" cy="17" rx="4" ry="1.6" stroke="#fff" stroke-width="1.8" fill="none"/><ellipse cx="12" cy="17.6" rx="9" ry="3.4" stroke="#fff" stroke-width="1.6" fill="none"/>`},
+  {k:'r',n:'R de onda',p:'Una R cuya pierna se vuelve onda. Sirve como monograma y se lee como Rizo.',
+   art:id=>`${bg(id)}${W('M32 80V22h20a15 15 0 0 1 0 30H32',K,10,'draw')}${W('M46 54c6 8 10 16 17 12s8-12 17-6',K,10,'draw')}`,
+   mono:`${W('M7 21V4h6a4.5 4.5 0 0 1 0 9H7','#fff',3)}${W('M11 13.5c2 2.5 3 5 5.2 3.7s2.5-3.7 5.3-1.8','#fff',3)}`},
+  {k:'disco',n:'Portada',p:'Definitivo. La portada que gira en la isla, atravesada por la onda; en la apertura gira con tu última portada en el centro.',
+   art:id=>`${bg(id)}<defs><clipPath id="${id}k"><circle cx="50" cy="50" r="11"/></clipPath></defs><g class="pop spin"><circle cx="50" cy="50" r="30" fill="${K}"/><circle cx="50" cy="50" r="24" stroke="#ffffff1f" stroke-width="1.4" fill="none"/><circle cx="50" cy="50" r="18" stroke="#ffffff14" stroke-width="1.2" fill="none"/><path d="M50 22.5a27.5 27.5 0 0 1 23.8 13.7" stroke="#ffffff5c" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="50" cy="50" r="11" fill="url(#${id})"/><circle cx="50" cy="50" r="2.2" fill="${K}"/></g>${W('M8 56c8-14 14-14 21 0s13 14 21 0 13-14 21 0 12 12 21 0','#fff',6,'draw')}`,
+   mono:`<circle cx="12" cy="12" r="8" fill="#fff"/><circle cx="12" cy="12" r="2.4" fill="#2d3142"/>${W('M1.5 13.5c2-3.6 3.6-3.6 5.4 0s3.4 3.6 5.4 0 3.4-3.6 5.4 0 3-3 5-1','#2d3142',2.2)}`},
+  {k:'eq',n:'Ecualizador',p:'La curva del ecualizador con sus puntos, como en los ajustes de sonido.',
+   art:id=>`${bg(id)}${W('M12 62C24 62 26 34 38 34s16 34 28 34 12-24 22-24',K,8,'draw')}<circle class="pop" cx="38" cy="34" r="8" fill="#fff" stroke="${K}" stroke-width="4"/><circle class="pop" cx="66" cy="68" r="8" fill="#fff" stroke="${K}" stroke-width="4"/><circle class="pop" cx="88" cy="44" r="6" fill="#fff" stroke="${K}" stroke-width="4"/>`,
+   mono:`${W('M2 15C6 15 6.5 8 10 8s4.5 9 8 9 3.5-6 5-6','#fff',2.4)}<circle cx="10" cy="8" r="2.4" fill="#fff"/><circle cx="18" cy="17" r="2.4" fill="#fff"/>`}
+];
+let L=4,speed=1,anims=[];
+const svg=(x,cls)=>`<svg viewBox="0 0 100 100" aria-hidden="true"${cls?` class="${cls}"`:''}>${x.art('g'+(uid++))}</svg>`;
+const mono=(x,s)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${x.mono}</svg>`;
+const fill=['Cámara','Mapas','Notas','Fotos','Reloj','Clima','Correo'];
+function renderStatic(){
+  const x=logos[L];
+  $('logos').innerHTML=[[logos[4],4]].map(([y,i])=>`<button class="lg${i===L?' on':''}" data-i="${i}" aria-pressed="${i===L}"><span class="big">${svg(y)}</span><span><b>${y.n}</b><p>${y.p}</p></span><span class="sizes"><span style="width:24px;height:24px;display:block">${svg(y)}</span><span class="mono">${mono(y,16)}</span><small>pequeño y silueta</small></span></button>`).join('');
+  $('pick').innerHTML=`${svg(x)}<span><b>Rizo</b><span>Eléctrico · logo ${x.n}</span></span>`;
+  $('brand').innerHTML=`${svg(x)}Rizo`;
+  const grid=light=>{let o='',f=0;for(let i=0;i<8;i++){const h=[210,140,20,280,190,45,330][f%7];o+=i===5?`<div class="app"><div class="ico">${svg(x)}</div>Rizo</div>`:`<div class="app"><div class="ico" style="background:hsl(${h} ${light?35:25}% ${light?62:34}%)"></div>${fill[f++%7]}</div>`}return o};
+  $('w1').innerHTML=grid(false);$('w2').innerHTML=grid(true);
+  $('sb1').innerHTML=mono(x,15);$('sb2').innerHTML=mono(x,14);
+}
+const hh=new Date().getHours();$('hi').textContent=hh<12?'Buenos días':hh<19?'Buenas tardes':'Buenas noches';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function play(){
+  anims.forEach(a=>a.cancel());anims=[];
+  $('mark').innerHTML=svg(logos[L]);
+  if(reduce){$('splash').style.opacity=0;$('pill').style.opacity=1;return}
+  $('splash').style.opacity=1;
+  const A=(el,kf,o)=>{const a=el.animate(kf,{fill:'both',easing:'cubic-bezier(.2,.8,.2,1)',...o,duration:o.duration*speed,delay:(o.delay||0)*speed});anims.push(a);return a};
+  A($('mark'),[{transform:'scale(.82)'},{transform:'scale(1)'}],{duration:450,delay:150});
+  A($('glow'),[{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:1100,delay:250});
+  $('mark').querySelectorAll('.draw').forEach((p,i)=>{const len=p.getTotalLength();p.style.strokeDasharray=len;A(p,[{strokeDashoffset:len},{strokeDashoffset:0}],{duration:600,delay:300+i*90})});
+  $('mark').querySelectorAll('.rise').forEach((p,i)=>A(p,[{transform:'translateY(40px)'},{transform:'none'}],{duration:600,delay:250+i*110,easing:'cubic-bezier(.3,1.3,.5,1)'}));
+  $('mark').querySelectorAll('.pop').forEach((p,i)=>{p.style.transformBox='fill-box';p.style.transformOrigin='center';A(p,[{transform:'scale(0)'},{transform:'scale(1)'}],{duration:450,delay:300+i*110,easing:'cubic-bezier(.3,1.5,.5,1)'})});
+  $('mark').querySelectorAll('.spin').forEach(d=>{const a=d.animate([{transform:'rotate(0deg)'},{transform:'rotate(360deg)'}],{duration:1600*speed,delay:700*speed,iterations:Infinity});anims.push(a)});
+  A($('mark'),[{transform:'scale(1)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:380,delay:1000,fill:'forwards'});
+  A($('word'),[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:400,delay:600});
+  A($('ring'),[{opacity:.9,transform:'translate(-50%,-50%) scale(1)'},{opacity:0,transform:'translate(-50%,-50%) scale(3.2)'}],{duration:900,delay:950,easing:'ease-out'});
+  A($('word'),[{opacity:1},{opacity:0}],{duration:250,delay:1550,fill:'forwards'});
+  A($('glow'),[{opacity:1},{opacity:0}],{duration:400,delay:1600,fill:'forwards'});
+  const m=$('mark').getBoundingClientRect(),pl=$('pill').getBoundingClientRect(),dx=(pl.left+pl.width/2)-(m.left+m.width/2),dy=(pl.top+pl.height/2)-(m.top+m.height/2),sc=pl.height/m.height;
+  A($('mark'),[{transform:'translate(0,0) scale(1)'},{transform:`translate(${dx}px,${dy}px) scale(${sc})`}],{duration:520,delay:1650,easing:'cubic-bezier(.6,0,.2,1)',fill:'forwards'});
+  A($('splash'),[{background:'#000'},{background:'transparent'}],{duration:450,delay:1700});
+  A($('mark'),[{opacity:1},{opacity:0}],{duration:120,delay:2100,fill:'forwards'});
+  A($('pill'),[{opacity:0,transform:'translateX(-50%) scale(.8)'},{opacity:1,transform:'translateX(-50%) scale(1.06)'},{opacity:1,transform:'translateX(-50%) scale(1)'}],{duration:380,delay:2100});
+  A(document.querySelector('.home'),[{opacity:.2,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:500,delay:1750});
+}
+$('logos').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b)return;L=+b.dataset.i;speed=1;renderStatic();play()});
+$('again').onclick=()=>{speed=1;play()};
+$('slow').onclick=()=>{speed=3;play()};
+renderStatic();requestAnimationFrame(play);
+}
+</script>
