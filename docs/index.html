@@ -36,6 +36,7 @@
 :root{color-scheme:dark;--bg:#0b0b0f;--pan:#15151b;--pan2:#1d1d25;--ink:#f3f3f6;--mut:#a3a3b2;--line:#2a2a34;--ac:#5a78f2;--hue:231}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+img{-webkit-touch-callout:none;-webkit-user-drag:none}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
 button{font:inherit;color:inherit}
@@ -329,6 +330,35 @@ body[data-view=home] .hero,body[data-view=home] .acts,body[data-view=home] .thea
 .smhead{display:flex;align-items:center;gap:12px;padding:4px 2px 12px;border-bottom:1px solid var(--line)}
 .smhead img{width:52px;height:52px;border-radius:8px;object-fit:cover;flex:none}
 .smhead b{display:block;font:800 18px/1.2 Archivo,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idbtn{color:var(--ink);background:var(--pan2)}
+.idstage{display:grid;place-items:center;padding:26px 0 6px}
+.idgo{--lv:0;position:relative;width:132px;height:132px;border-radius:30%;border:0;padding:0;cursor:pointer;background:none;box-shadow:0 12px 44px #3d5afe66;display:grid;place-items:center;transform:scale(calc(1 + var(--lv)*.12));transition:transform .08s}
+.idgo svg{width:132px;height:132px;display:block}
+.idgo .rg{position:absolute;inset:0;border-radius:30%;border:2px solid #22d3ee;opacity:0;pointer-events:none}
+#idsheet[data-st=listen] .idgo .rg{animation:idring 1.8s ease-out infinite}
+#idsheet[data-st=listen] .idgo .rg:nth-child(2){animation-delay:.6s}
+#idsheet[data-st=listen] .idgo .rg:nth-child(3){animation-delay:1.2s}
+@keyframes idring{0%{transform:scale(1);opacity:.85}100%{transform:scale(2.1);opacity:0}}
+#idsheet[data-st=think] .idgo .l-disc,#idsheet[data-st=listen] .idgo .l-disc{transform-box:fill-box;transform-origin:center;animation:idspin 1.6s linear infinite}
+@keyframes idspin{to{transform:rotate(360deg)}}
+.idst{text-align:center;font:700 17px Inter,sans-serif;margin:18px 0 0;min-height:24px}
+.idsub{text-align:center;color:var(--mut);font-size:13px;margin:4px 0 0}
+.idcard{display:flex;gap:14px;align-items:center;margin-top:18px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#3d5afe33,#22d3ee1f);border:1px solid #3d5afe55}
+.idcard img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none;background:var(--pan2)}
+.idcard b{display:block;font:800 19px Archivo,sans-serif;letter-spacing:-.01em;margin:2px 0}
+.idcard .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#22d3ee;font-weight:700}
+.idacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.idacts .lbtn{height:40px;padding:0 16px;font-size:14px;text-decoration:none}
+.idlyr{white-space:pre-wrap;font:15px/1.6 Inter,sans-serif;background:var(--pan2);border-radius:14px;padding:14px;margin:12px 0 0;max-height:46vh;overflow:auto}
+.idh{margin-top:20px}
+.idh h4{margin:0 0 6px;font-size:14px;color:var(--mut);font-weight:600}
+.idh button{display:flex;gap:12px;align-items:center;width:100%;padding:8px 4px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;border-radius:10px}
+.idh img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:var(--pan2)}
+.idh b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idset{margin-top:18px;color:var(--mut);font-size:13px}
+.idset summary{cursor:pointer;padding:6px 0}
+.fld{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);font:16px Inter,sans-serif;padding:0 14px;margin:12px 0 0;outline:none}
+.fld:focus{border-color:#3d5afe}
 .smlist{display:flex;flex-direction:column;padding:6px 0}
 .smlist button{display:flex;align-items:center;gap:14px;min-height:50px;padding:6px 4px;border:0;background:none;color:var(--ink);font:500 16px Inter,sans-serif;text-align:left;cursor:pointer;border-radius:10px}
 .smlist button:hover{background:var(--pan2)}
@@ -343,6 +373,8 @@ body[data-view=home] .hero,body[data-view=home] .acts,body[data-view=home] .thea
 /* add sheet, scan progress, toast */
 .sheet-bg{position:fixed;inset:0;z-index:30;background:#000000b3;display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:min(480px,100%);background:var(--pan);border-radius:18px 18px 0 0;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));animation:up .28s cubic-bezier(.2,.8,.2,1)}
+/* tall panels scroll inside the screen */
+.sheet{max-height:calc(100dvh - 12px - env(safe-area-inset-top,0px));overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 @media(min-width:861px){.sheet-bg{align-items:center}.sheet{border-radius:18px;animation:none;padding:20px}.grab{display:none}}
 .grab{width:40px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
 .sheet h3{font:800 24px Archivo,sans-serif;letter-spacing:-.02em;margin:0 0 4px}
@@ -430,7 +462,7 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
 
   <main class="pan main" id="main">
     <section id="homev" aria-label="Inicio">
-      <div class="hhead"><span id="homeMark" class="hmark"></span><h1 id="hello">Hola</h1><button class="ic" id="menuBtn2" title="Más opciones" aria-label="Más opciones"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
+      <div class="hhead"><span id="homeMark" class="hmark"></span><h1 id="hello">Hola</h1><button class="ic idbtn" id="idBtn" title="¿Qué canción suena?" aria-label="Reconocer canción"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-2.1A7 7 0 0 1 5 12z"/><path d="M1.5 9.5v5M22.5 9.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button class="ic" id="menuBtn2" title="Más opciones" aria-label="Más opciones"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button></div>
       <div id="homeBody"></div>
     </section>
     <div class="hero">
@@ -549,6 +581,8 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
   <div class="sheet" role="dialog" aria-label="Más opciones">
     <div class="grab"></div>
     <h3>Más opciones</h3>
+    <button class="opt" id="mId"><span class="oi"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zm-7 9h2a5 5 0 0 0 10 0h2a7 7 0 0 1-6 6.9V21h-2v-2.1A7 7 0 0 1 5 12z"/><path d="M1.5 9.5v5M22.5 9.5v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span style="min-width:0"><b>¿Qué canción suena?</b><span class="ta wrap-t">Rizo escucha unos segundos y te dice el nombre de la canción.</span></span></button>
+    <button class="opt" id="mDl"><span class="oi"><svg viewBox="0 0 24 24"><path d="M10.6 13.4a4 4 0 0 1 0-5.7l3-3a4 4 0 0 1 5.7 5.7l-1.5 1.5-1.4-1.4 1.5-1.5a2 2 0 0 0-2.9-2.9l-3 3a2 2 0 0 0 0 2.9zM4.7 19.3a4 4 0 0 1 0-5.7l1.5-1.5 1.4 1.4-1.5 1.5a2 2 0 0 0 2.9 2.9l3-3a2 2 0 0 0 0-2.9l1.4-1.4a4 4 0 0 1 0 5.7l-3 3a4 4 0 0 1-5.7 0z"/></svg></span><span style="min-width:0"><b>Descargar desde un enlace</b><span class="ta wrap-t">Guarda un archivo de audio de internet directo en tu biblioteca.</span></span></button>
     <button class="opt" id="mEq"><span class="oi"><svg viewBox="0 0 24 24"><path d="M5 3h2v6h2v2H3V9h2zm2 10v8H5v-8zm4-10h2v10h2v2H9v-2h2zm2 14v4h-2v-4zm4-14h2v2h2v2h-6V5h2zm2 6v12h-2V9z"/></svg></span><span style="min-width:0"><b>Ecualizador</b><span class="ta wrap-t">Ajusta graves, medios y agudos a tu gusto.</span></span></button>
     <button class="opt" id="mWatch"><span class="oi"><svg viewBox="0 0 24 24"><path d="M12 3v9.2l3.3-3.3 1.4 1.4L11 16l-5.7-5.7 1.4-1.4L10 12.2V3zM4 18h14v2H4z" transform="translate(1 0)"/></svg></span><span style="min-width:0"><b>Canciones descargadas</b><span class="ta wrap-t">Detecta las canciones nuevas que bajes con otras apps.</span></span></button>
     <button class="opt" id="mAdd"><span class="oi"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></span><span style="min-width:0"><b>Añadir canciones</b><span class="ta wrap-t">Escanea una carpeta o elige canciones sueltas.</span></span></button>
@@ -578,6 +612,33 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
     <button class="cancel" data-close="watchsheet">Cerrar</button>
   </div>
 </div>
+<div class="sheet-bg" id="idsheet" data-st="idle" hidden>
+  <div class="sheet" role="dialog" aria-label="Reconocer canción">
+    <div class="grab"></div>
+    <h3>¿Qué canción suena?</h3>
+    <div class="idstage"><button class="idgo" id="idGo" aria-label="Escuchar"><span class="rg"></span><span class="rg"></span><span class="rg"></span><span id="idLogo"></span></button></div>
+    <p class="idst" id="idSt" role="status" aria-live="polite">Toca para escuchar</p>
+    <p class="idsub" id="idSub">Acerca el teléfono a la música.</p>
+    <div id="idRes"></div>
+    <div class="idh" id="idHist"></div>
+    <details class="idset" id="idSet"><summary>Servicio de reconocimiento</summary>
+      <p class="wrap-t" style="margin:6px 0 0">Rizo usa AudD para reconocer canciones. Sin clave tienes unos pocos intentos al día; con una clave gratuita de <b>dashboard.audd.io</b> tienes muchos más. Pégala aquí:</p>
+      <input class="fld" id="idTok" type="text" autocomplete="off" spellcheck="false" placeholder="Clave de AudD (opcional)">
+    </details>
+    <button class="cancel" data-close="idsheet">Cerrar</button>
+  </div>
+</div>
+<div class="sheet-bg" id="dlsheet" hidden>
+  <div class="sheet" role="dialog" aria-label="Descargar desde un enlace">
+    <div class="grab"></div>
+    <h3>Descargar desde un enlace</h3>
+    <p class="ta wrap-t" style="margin:0">Pega el enlace directo de un archivo de audio (MP3, M4A, FLAC, OGG, WAV…): por ejemplo de una compra en Bandcamp, de Internet Archive o de Jamendo. Se guarda en <b>Música/Rizo</b> con su calidad original y aparece sola en tu biblioteca.</p>
+    <input class="fld" id="dlUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…/cancion.mp3">
+    <div class="lacts" style="justify-content:flex-start;margin-top:12px"><button class="lbtn" id="dlGo">Descargar</button><button class="lbtn sec" id="dlPaste">Pegar</button></div>
+    <p class="ta wrap-t" id="dlMsg" style="margin:12px 0 0" role="status" aria-live="polite"></p>
+    <button class="cancel" data-close="dlsheet">Cerrar</button>
+  </div>
+</div>
 <div class="sheet-bg" id="setsheet" hidden>
   <div class="sheet" role="dialog" aria-label="Ajustes">
     <div class="grab"></div>
@@ -586,6 +647,7 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
     <button class="opt" id="calOpen"><span class="oi"><svg viewBox="0 0 24 24"><path d="M7 3h10a4 4 0 0 1 0 8H7a4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4h10a2 2 0 1 0 0-4zm-2 9h14v2H5zm3 4h8v2H8z"/></svg></span><span style="min-width:0"><b>Ajustar la isla al notch</b><span class="ta wrap-t">Arrástrala sobre la cámara de tu teléfono. Se guarda para siempre.</span></span></button>
     <button class="opt" id="fsOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></span><span style="min-width:0"><b>Pantalla completa</b><span class="ta wrap-t">Oculta la barra de estado para que la isla pueda ir sobre la cámara (Android).</span></span><span class="swt" id="fsSw"></span></button>
     <button class="opt" id="silOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zm4-3h2v10H7zm4 4h2v2h-2zm4-6h2v14h-2zm4 4h2v6h-2z"/></svg></span><span style="min-width:0"><b>Saltar silencios</b><span class="ta wrap-t">Pasa a la siguiente cuando una canción termina en silencio y empieza la próxima justo donde arranca la música.</span></span><span class="swt" id="silSw"></span></button>
+    <button class="opt" id="ovOpt" hidden><span class="oi"><svg viewBox="0 0 24 24"><path d="M7 3h10a4 4 0 0 1 0 8H7a4 4 0 0 1 0-8zm0 2a2 2 0 1 0 0 4h10a2 2 0 1 0 0-4zm-2 9h14v2H5zm3 4h8v2H8z"/></svg></span><span style="min-width:0"><b>Isla en el notch fuera de Rizo</b><span class="ta wrap-t" id="ovTxt">Al salir de la app o cerrarla con música, la isla aparece sobre la cámara con la canción y sus controles.</span></span><span class="swt" id="ovSw"></span></button>
     <button class="opt pipb" id="apOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 5h18v8h-2V7H5v10h6v2H3zm10 9h8v6h-8z"/></svg></span><span style="min-width:0"><b>Isla flotante al salir</b><span class="ta wrap-t">Se abre sola al minimizar la app mientras suena música, si tu navegador lo permite.</span></span><span class="swt" id="apSw"></span></button>
     <button class="opt" id="anOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M2 13c3-7 6-7 8 0s5 7 8 0 3-4 4-2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span style="min-width:0"><b>Animaciones siempre activas</b><span class="ta wrap-t">Las ondas, la isla y la apertura se mueven aunque el teléfono pida reducir animaciones.</span></span><span class="swt" id="anSw"></span></button>
     <button class="opt" id="hdOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h14V7zm2 2h2v2h2V9h2v6h-2v-2H9v2H7zm8 0h2.5a2.5 2.5 0 0 1 0 5H15z"/></svg></span><span style="min-width:0"><b>Portadas en HD</b><span class="ta wrap-t">Si una portada es de baja calidad, busca una sola vez la original en alta resolución (Apple Music) y la guarda.</span></span><span class="swt" id="hdSw"></span></button>
@@ -609,6 +671,7 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
     <p class="ta wrap-t" style="margin:0">Se guardan en la app para que sigan ahí la próxima vez.</p>
     <button class="opt" id="scanDir"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 5a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v2H3zm0 6h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zm9 2v3.3A2.5 2.5 0 1 0 13.5 19v-4H16v-2z"/></svg></span><span style="min-width:0"><b>Escanear carpeta</b><span class="ta wrap-t" id="scanHint">Elige una carpeta y se añaden todas sus canciones, también las de sus subcarpetas.</span></span></button>
     <button class="opt" id="pickFiles"><span class="oi"><svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg></span><span style="min-width:0"><b>Elegir canciones</b><span class="ta wrap-t">Selecciona una o varias canciones sueltas.</span></span></button>
+    <button class="opt" id="aDl"><span class="oi"><svg viewBox="0 0 24 24"><path d="M10.6 13.4a4 4 0 0 1 0-5.7l3-3a4 4 0 0 1 5.7 5.7l-1.5 1.5-1.4-1.4 1.5-1.5a2 2 0 0 0-2.9-2.9l-3 3a2 2 0 0 0 0 2.9zM4.7 19.3a4 4 0 0 1 0-5.7l1.5-1.5 1.4 1.4-1.5 1.5a2 2 0 0 0 2.9 2.9l3-3a2 2 0 0 0 0-2.9l1.4-1.4a4 4 0 0 1 0 5.7l-3 3a4 4 0 0 1-5.7 0z"/></svg></span><span style="min-width:0"><b>Descargar desde un enlace</b><span class="ta wrap-t">Pega el enlace de un archivo de audio y se guarda en tu biblioteca.</span></span></button>
     <button class="cancel" id="sheetX">Cancelar</button>
   </div>
 </div>
@@ -622,7 +685,7 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
 <script>
 {
 const $=id=>document.getElementById(id),$$=s=>document.querySelectorAll(s);
-const au=$('au'),seek=$('seek'),vol=$('vol');
+const au=(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())?nativeAudio($('au')):$('au'),seek=$('seek'),vol=$('vol');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>!isFinite(s)||!s?'0:00':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -630,6 +693,10 @@ let tracks=[],cur=null,ctxIds=[],view='home',q='',shuffle=false,repeat=0,nid=1;
 let favs=new Set(store.get('onda-favs',['Ruta Nocturna|Demo']));let recent=[];
 const key=t=>t.title+'|'+t.artist.split(' ·')[0];
 const byId=id=>tracks.find(t=>t.id===id);
+/* inside the Android app (APK) the native bridge gives access to the phone's music, camera cut-out and media controls */
+const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const RZ=NATIVE?window.Capacitor.Plugins.Rizo:null;
+let nativeRows=new Map(),nativeCut=null,nativeDenied=false,nativeBusy=false,nativeWatching=false;
 const fileKey=t=>t.demo?'demo:'+t.title:t.fname+'|'+t.size;
 let hidden=new Set(store.get('onda-hidden',[]));
 /* the phone's "remove animations" setting only applies if the user turns off «Animaciones siempre activas» */
@@ -967,8 +1034,9 @@ const tagQ=[];let tagging=0,ra=0;
 const softAll=()=>{if(!ra)ra=requestAnimationFrame(()=>{ra=0;render()})};
 function tagPump(){while(tagging<2&&tagQ.length){const t=tagQ.shift();tagging++;applyTags(t).finally(()=>{tagging--;tagPump()})}}
 async function applyTags(t){
-  if(!t.blob||!byId(t.id))return;
-  const tg=await readTags(t.blob),upd={tagged:true};
+  if(!byId(t.id))return;
+  const blob=t.blob||(t.url?await fetch(t.url).then(r=>r.ok?r.blob():null).catch(()=>null):null);if(!blob)return;
+  const tg=await readTags(blob),upd={tagged:true};
   if(tg.title){t.title=upd.title=tg.title}
   if(tg.artist){t.artist=upd.artist=tg.artist}
   upd.hdv=2;
@@ -1040,6 +1108,7 @@ async function walk(dir,path,out,quiet){
 }
 async function scanFolder(){
   closeSheet();
+  if(NATIVE){nativeLibrary(false,true);return}
   if(isIOS){ /* iPhone's picker can't return a folder's contents */
     toast('En iPhone no se pueden elegir carpetas: selecciona todas las canciones a la vez.');$('file').click();return;
   }
@@ -1067,7 +1136,7 @@ $('sheetX').onclick=closeSheet;
 $('pickFiles').onclick=()=>{closeSheet();$('file').click()};
 $('scanDir').onclick=scanFolder;
 try{navigator.storage?.persist?.()}catch(e){}
-const libReady=dbAll().then(rows=>{if(rows&&rows.length){rows.sort((a,b)=>a.added-b.added).forEach(r=>addTrack(r.blob,r.name,r.k,r.dur,r.artist,r.size,r));ctxIds=tracks.map(t=>t.id)}restoreSession();render();importInbox();checkWatched(false)}).catch(()=>{});
+const libReady=dbAll().then(async rows=>{if(rows&&rows.length){rows.filter(r=>{if(r.native){nativeRows.set(r.k,r);return false}return!!r.blob}).sort((a,b)=>a.added-b.added).forEach(r=>addTrack(r.blob,r.name,r.k,r.dur,r.artist,r.size,r));ctxIds=tracks.map(t=>t.id)}if(NATIVE){await nativeLibrary(true);await nativeAttach()}restoreSession();if(!byId(cur)&&tracks.length)load(tracks[0].id);render();importInbox();checkWatched(false)}).catch(()=>{});
 $('file').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';addFiles(f,false)});
 $('dir').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length)showScan('Buscando canciones…',f.filter(isAudio).length,0);addFiles(f,true)});
 let dragN=0;
@@ -1090,9 +1159,10 @@ function anaSync(){}
 document.addEventListener('visibilitychange',()=>{last=performance.now();if(document.hidden)return;if(eqCtx&&!au.paused&&eqCtx.state!=='running')eqCtx.resume().catch(()=>{});setTimeout(()=>{islUpdate();syncIcons()},150);if(performance.now()-lastWatch>20000)setTimeout(()=>{(window.requestIdleCallback||setTimeout)(()=>checkWatched(false))},4000)});
 /* system media controls: lock screen, notification shade, iPhone Dynamic Island */
 function setMeta(t){
+  nativeMedia();
   try{if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.artist,album:'Rizo',artwork:[{src:big(t),sizes:'1200x1200',type:'image/jpeg'},{src:t.cover,sizes:'300x300',type:'image/jpeg'}]})}catch(e){}
 }
-function setPos(){try{if(au.duration&&isFinite(au.duration)&&navigator.mediaSession?.setPositionState)navigator.mediaSession.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.min(au.currentTime,au.duration)})}catch(e){}}
+function setPos(){nativeMedia();try{if(au.duration&&isFinite(au.duration)&&navigator.mediaSession?.setPositionState)navigator.mediaSession.setPositionState({duration:au.duration,playbackRate:au.playbackRate||1,position:Math.min(au.currentTime,au.duration)})}catch(e){}}
 function load(id){resumeAt=0;cur=id;const t=byId(id);au.src=t.url;pendingStart=true;skipping=false;render();setMeta(t);wantTrim(t);wantTrim(nextTrack());if(lyrMode){lyrState=null;renderLyr()}}
 /* in-app notch island */
 let started=false,islT=0;
@@ -1107,6 +1177,13 @@ function notchGeom(){
   const W=innerWidth,portrait=innerHeight>W,T=insetTop(),cal=store.get(NKEY,null);
   if(!portrait)return null;
   if(cal)return{...cal,src:'manual',T};
+  if(NATIVE&&nativeCut&&nativeCut.rects&&nativeCut.rects.length){
+    const r=nativeCut.rects.reduce((a,b)=>a.top<=b.top?a:b),w=r.right-r.left,h0=r.bottom-r.top;
+    if(r.top<80&&w>0&&h0>0){
+      const shape=Math.abs(w-h0)<8?'circle':(w>h0*3?'wide':'pill'),h=Math.round(shape==='circle'?h0+10:h0+6);
+      return{x:(r.left+r.right)/2,y:Math.max(0,Math.round(r.top+h0/2-h/2)),hw:Math.round(w),h,shape,src:'la cámara exacta (Android)',T};
+    }
+  }
   if(isIOS&&T>=56)return{x:W/2,y:Math.round(T-48),hw:126,h:37,shape:'pill',src:'Isla Dinámica de iPhone',T};
   if(isIOS&&T>=40)return{x:W/2,y:0,hw:W<=380?209:(W>=414&&W<428?230:162),h:Math.round(T-12),shape:'wide',src:'notch de iPhone',T};
   if(!isIOS&&T>=18&&(document.fullscreenElement||matchMedia('(display-mode: fullscreen)').matches)){const h=Math.round(Math.min(36,Math.max(24,T*.78)));return{x:W/2,y:Math.max(0,Math.round((T-h)/2)),hw:Math.round(h*.72),h,shape:'circle',src:'cámara circular de Android (centrada)',T}}
@@ -1130,7 +1207,8 @@ function applyNotch(){if(calib)return;nGeom=notchGeom();setIsl(nGeom)}
 function openSettings(){
   const g=notchGeom();
   $('ndet').textContent=g?(g.src==='manual'?'La isla usa tu ajuste manual.':'Detecté: '+g.src+'. La isla se coloca ahí automáticamente.'):(isIOS?'Instala la app en la pantalla de inicio para que la isla se coloque sobre la Isla Dinámica o el notch.':'Tu navegador no informa dónde está la cámara: activa la pantalla completa o ajústala a mano.');
-  $('fsOpt').hidden=isIOS||!document.documentElement.requestFullscreen||!mobile()||matchMedia('(display-mode: fullscreen)').matches;$('calOpen').hidden=!mobile();$('ndet').hidden=!mobile();$('silSw').classList.toggle('on',silOn());$('anSw').classList.toggle('on',store.get('onda-anim',true));$('apSw').classList.toggle('on',store.get('onda-autopip',true));$('hdSw').classList.toggle('on',hdOn());$('fsSw').classList.toggle('on',!!store.get('onda-fs',false));
+  $('fsOpt').hidden=NATIVE||isIOS||!document.documentElement.requestFullscreen||!mobile()||matchMedia('(display-mode: fullscreen)').matches;$('calOpen').hidden=!mobile();$('ndet').hidden=!mobile();$('silSw').classList.toggle('on',silOn());$('anSw').classList.toggle('on',store.get('onda-anim',true));$('apSw').classList.toggle('on',store.get('onda-autopip',true));$('hdSw').classList.toggle('on',hdOn());$('fsSw').classList.toggle('on',!!store.get('onda-fs',false));
+  if(NATIVE){$('calOpen').hidden=true;$('ndet').hidden=true;$('ovOpt').hidden=false;$$('.pipb').forEach(b=>b.hidden=true);ovRefresh()}
   $('setsheet').hidden=false;
 }
 $('menuBtn').onclick=()=>{$('menusheet').hidden=false};
@@ -1191,7 +1269,7 @@ let lp=0;$('isl').addEventListener('pointerdown',()=>{if(calib)return;clearTimeo
 addEventListener('orientationchange',()=>setTimeout(()=>{applyNotch();islUpdate()},300));
 function islUpdate(){
   if(calib){$('isl').hidden=false;return}
-  const show=mobile()&&started&&!!byId(cur)&&$('full').hidden,was=!$('isl').hidden;
+  const show=!NATIVE&&mobile()&&started&&!!byId(cur)&&$('full').hidden,was=!$('isl').hidden;
   $('isl').hidden=!show;document.body.classList.toggle('has-isl',show);
   if(!show)islClose();else if(!was)fx('enter',700);
 }
@@ -1228,8 +1306,8 @@ function step(dir,auto){
 }
 const prev=()=>{if(au.currentTime>3)au.currentTime=0;else step(-1)};
 const act={play:()=>au.paused?start():au.pause(),next:()=>step(1),prev,pip:()=>startPip(),
-  shuf:()=>{shuffle=!shuffle;$$('[data-act=shuf]').forEach(b=>b.classList.toggle('on',shuffle))},
-  rep:()=>{repeat=(repeat+1)%3;$$('[data-act=rep]').forEach(b=>{b.classList.toggle('on',repeat>0);b.querySelector('.one').hidden=repeat!==2;b.title=['Repetir: no','Repetir: lista','Repetir: canción'][repeat]+' (R)'})}};
+  shuf:()=>{shuffle=!shuffle;nativeModeSync();$$('[data-act=shuf]').forEach(b=>b.classList.toggle('on',shuffle))},
+  rep:()=>{repeat=(repeat+1)%3;nativeModeSync();$$('[data-act=rep]').forEach(b=>{b.classList.toggle('on',repeat>0);b.querySelector('.one').hidden=repeat!==2;b.title=['Repetir: no','Repetir: lista','Repetir: canción'][repeat]+' (R)'})}};
 $$('[data-act]').forEach(b=>b.addEventListener('click',()=>act[b.dataset.act]()));
 const PLAY='<path d="M8 5v14l11-7z"/>',PAUSE='<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
 const syncIcons=()=>{$$('.pico').forEach(s=>s.innerHTML=au.paused?PLAY:PAUSE);$('rows').classList.toggle('paused',au.paused);$('isl').classList.toggle('playing',!au.paused)};
@@ -1431,22 +1509,25 @@ async function analyzeTrim(t){
     t.env={r:R,lv:norm(lv),bs:norm(bs)};
   }catch(e){t.trim={s:0,e:0};t.env=null}
   t.anDone=true;
+  if(NATIVE&&t.native&&t.trim)RZ.playerTrim({k:t.k,s:t.trim.s||0,e:t.trim.e||0}).catch(()=>{});
   if(t.k)dbTx('readwrite',s=>{const g=s.get(t.k);g.onsuccess=()=>{if(g.result){g.result.trim=t.trim;g.result.env=t.env;g.result.anv=2;s.put(g.result)}}});
 }
 function applyStartTrim(late){
+  if(au.native&&au.native.on)return;
   const t=byId(cur);if(!silOn()||!t||!t.trim||!pendingStart)return;
   if(!au.duration||!isFinite(au.duration))return;
   if(t.trim.s&&au.currentTime<t.trim.s-.15){try{au.currentTime=t.trim.s}catch(e){}}
   pendingStart=false;
 }
 function checkEndTrim(){
+  if(au.native&&au.native.on)return;
   if(skipping||au.paused||!silOn())return;
   const t=byId(cur);if(!t||!t.trim||!t.trim.e)return;
   if(au.currentTime>=t.trim.e&&au.duration-au.currentTime>.3){skipping=true;step(1,true)}
 }
 $('hdOpt').onclick=()=>{const on=!hdOn();store.set('onda-hd',on);$('hdSw').classList.toggle('on',on);if(on)tracks.forEach(hdQueue);toast(on?'Portadas en HD activado.':'Portadas en HD desactivado.')};
 $('anOpt').onclick=()=>{const on=!store.get('onda-anim',true);store.set('onda-anim',on);$('anSw').classList.toggle('on',on);reduce=calm();document.documentElement.classList.toggle('calm',reduce);toast(on?'Animaciones siempre activas.':'Las animaciones siguen el ajuste del teléfono.')};
-$('silOpt').onclick=()=>{const on=!silOn();store.set('onda-sil',on);$('silSw').classList.toggle('on',on);toast(on?'Saltar silencios activado.':'Saltar silencios desactivado.')};
+$('silOpt').onclick=()=>{const on=!silOn();store.set('onda-sil',on);nativeModeSync();$('silSw').classList.toggle('on',on);toast(on?'Saltar silencios activado.':'Saltar silencios desactivado.')};
 
 /* ---------- Equalizer (10 bands). Audio goes through Web Audio only while the EQ is on. ---------- */
 const EQF=[32,64,125,250,500,1000,2000,4000,8000,16000],EQL=['32','64','125','250','500','1k','2k','4k','8k','16k'];
@@ -1463,6 +1544,7 @@ function eqRoute(){
   }catch(e){eqCtx=null;return false}
 }
 function eqApply(){
+  if(NATIVE){RZ.playerEq({on:!!eq.on,gains:eq.g.map(Number)}).catch(()=>{});return}
   if(eq.on&&eq.g.some(v=>v)&&!eqCtx&&!eqRoute())return;
   if(!eqCtx)return;
   const t=eqCtx.currentTime,mx=eq.on?Math.max(0,...eq.g):0;
@@ -1555,6 +1637,7 @@ async function checkWatched(manual){
 }
 setInterval(()=>{if(!document.hidden)checkWatched(false)},90000);
 async function openWatch(){
+  if(NATIVE){$('wInfo').textContent='Rizo revisa la música de tu teléfono y añade sola cada canción nueva que descargues, de cualquier app.';$('wList').innerHTML='';$('wActs').hidden=true;$('wShare').textContent='';$('watchsheet').hidden=false;return}
   const can=!!window.showDirectoryPicker,android=/Android/i.test(navigator.userAgent);
   $('wInfo').textContent=can?'Las carpetas que vigilas se revisan cada vez que abres la app y cada minuto y medio mientras está abierta. Las canciones nuevas se añaden solas.':'Este navegador no permite vigilar carpetas.';
   $('wActs').hidden=!can;
@@ -1651,7 +1734,7 @@ let resumeAt=0,lastCoverSaved=null;
 function saveLast(){const t=byId(cur);if(!t||!started)return;store.set('onda-last',{k:trackKey(t),pos:+(au.currentTime||0).toFixed(1),dur:au.duration||t.dur||0});if(t.pal)store.set('onda-lastpal',t.pal.slice(0,2));if(t.cover!==lastCoverSaved&&t.cover&&t.cover.length<150000){lastCoverSaved=t.cover;store.set('onda-lastcover',t.cover)}}
 function restoreSession(){
   const keys=store.get('onda-recent',[]);recent=keys.map(k=>tracks.find(t=>trackKey(t)===k)).filter(Boolean).map(t=>t.id);
-  const L=store.get('onda-last',null);if(!L)return;
+  const L=store.get('onda-last',null);if(!L||(au.native&&au.native.on))return;
   const t=tracks.find(x=>trackKey(x)===L.k);if(!t)return;
   load(t.id);resumeAt=L.pos>2&&(!L.dur||L.pos<L.dur-3)?L.pos:0;
 }
@@ -1709,7 +1792,7 @@ function runSplash(){
   ready.then(()=>{
     /* where the mark lands: the notch island on phones, the sidebar logo on larger screens */
     const m=mk.getBoundingClientRect();let tx,ty,th;
-    const g=mobile()?(nGeom||notchGeom()):null;
+    const g=mobile()&&!NATIVE?(nGeom||notchGeom()):null;
     if(g){tx=g.x;ty=g.y+g.h/2;th=g.h}
     else{const r=(mobile()&&view==='home'?$('homeMark'):$('logoMark')).getBoundingClientRect();tx=r.left+r.width/2;ty=r.top+r.height/2;th=r.height||36}
     const dx=tx-(m.left+m.width/2),dy=ty-(m.top+m.height/2),sc=th/m.height;
@@ -1777,6 +1860,319 @@ document.addEventListener('contextmenu',e=>{const el=songEl(e);if(!el)return;e.p
 /* a long press must not also play the song */
 document.addEventListener('click',e=>{if(lpFired&&songEl(e)){e.stopPropagation();e.preventDefault();lpFired=false}},true);
 if(mobile()&&!store.get('onda-lphint',false))setTimeout(()=>{if($('toast').hidden){toast('Consejo: mantén presionada una canción para ver más opciones.');store.set('onda-lphint',true)}},6000);
+
+/* ---------- Android app: the phone's music library, new downloads, deletion, media controls ---------- */
+function addNativeTrack(it){
+  const k='ms:'+it.id,row=nativeRows.get(k),fname=it.name||('audio-'+it.id);
+  const base=fname.replace(/\.[^.]+$/,''),hue=[...base].reduce((a,c)=>(a*31+c.charCodeAt(0))%360,7);
+  const t={id:nid++,k,native:true,msid:it.id,fname,size:it.size,blob:null,title:it.title||base,artist:it.artist||'Artista desconocido',url:window.Capacitor.convertFileSrc(it.path),dur:(it.duration||0)/1000,hue,cover:null};
+  if(row&&row.tagged){if(row.title)t.title=row.title;if(row.artist)t.artist=row.artist;if(row.art){t.cover=row.art;t.art=true}if(row.hue!=null)t.hue=row.hue;if(row.pal)t.pal=row.pal;if(row.hd)setHD(t,row.hd);if(row.hdUrl)t.hdUrl=row.hdUrl;t.artSize=row.artSize||0;t.hdTried=!!row.hdTried}
+  if(row&&row.anv===2){t.trim=row.trim;t.env=row.env;t.anDone=true}
+  t.seed=nid*7919;t.cover??=cover(t.hue,t.title,t.seed);t.pal??=palOf.get(t.cover)||hpal(t.hue);
+  t.fh={remove:async()=>{const r=await RZ.deleteAudio({id:it.id});if(!r||!r.deleted)throw new Error('cancelado')}};
+  tracks.push(t);
+  if(!row){nativeRows.set(k,{k,native:true});dbPut({k,name:fname,native:true,added:(it.added||0)*1000,size:it.size})}
+  if(!(row&&row.tagged&&row.hdv>=2)){tagQ.push(t);tagPump()}else hdQueue(t);
+  return t;
+}
+async function nativeLibrary(first,manual){
+  if(!RZ||nativeBusy)return;nativeBusy=true;
+  try{
+    let g={granted:false};try{g=await RZ.requestAudio()}catch(e){}
+    if(!g.granted){nativeDenied=true;setTimeout(()=>toast('Rizo necesita permiso para ver la música de tu teléfono.','Permitir',()=>nativeLibrary(false,true)),first?1800:0);return}
+    nativeDenied=false;
+    let items=[];try{items=(await RZ.listAudio()).items||[]}catch(e){if(manual)toast('No se pudo leer la música del teléfono.');return}
+    const known=new Set([...tracks.filter(t=>!t.demo).map(fileKey),...hidden]);
+    let added=0,firstNew=null;
+    for(const it of items){const fk=(it.name||'')+'|'+it.size;if(known.has(fk))continue;known.add(fk);const t=addNativeTrack(it);added++;firstNew??=t.id}
+    /* songs deleted outside the app disappear from the player too */
+    const present=new Set(items.map(it=>'ms:'+it.id)),gone=tracks.filter(t=>t.native&&!present.has(t.k)&&t.id!==cur);
+    if(gone.length){const g2=new Set(gone.map(t=>t.id));tracks=tracks.filter(t=>!g2.has(t.id));ctxIds=ctxIds.filter(x=>!g2.has(x));recent=recent.filter(x=>!g2.has(x))}
+    /* once there is real music the sample songs step aside */
+    if(tracks.some(t=>t.native)&&tracks.some(t=>t.demo)){const keep=tracks.filter(t=>!t.demo);if(byId(cur)?.demo){cur=null}tracks=keep;ctxIds=ctxIds.filter(byId)}
+    if(!first){
+      if(added){ctxIds=tracks.map(t=>t.id);if(!byId(cur))load(firstNew);render();toast(`${added} ${added===1?'canción nueva detectada':'canciones nuevas detectadas'}`,'Reproducir',()=>{playId(firstNew,tracks.map(t=>t.id));if(mobile())openFull()})}
+      else{if(gone.length)render();if(manual)toast(items.length?'Tu música está al día: no hay canciones nuevas.':'No encontré música en tu teléfono.')}
+    }
+    if(!nativeWatching){nativeWatching=true;RZ.addListener('audioChanged',()=>nativeLibrary(false));RZ.watchAudio().catch(()=>{});setTimeout(()=>RZ.requestNotifications().catch(()=>{}),2500)}
+  }finally{nativeBusy=false}
+}
+function nativeMedia(){
+  if(!RZ)return;const t=byId(cur);if(!t)return;
+  if(au.native&&au.native.on){
+    nativeSyncQueue();
+    const sig=t.k+'|'+t.title+'|'+t.artist+'|'+(t.cover||'').length+'|'+(t.pal?JSON.stringify(t.pal[0]):'');
+    if(sig!==nativeMetaSig){nativeMetaSig=sig;const pl=t.pal||hpal(t.hue);RZ.playerMeta({k:t.k,title:t.title,artist:t.artist,art:t.cover&&t.cover.startsWith('data:')?t.cover:null,a:hslHex(pl[0]),b:hslHex(pl[1]||pl[0])}).catch(()=>{})}
+    return;
+  }
+  RZ.updateMedia({title:t.title,artist:t.artist,art:t.cover&&t.cover.startsWith('data:')?t.cover:null,playing:!au.paused,position:au.currentTime||0,duration:(isFinite(au.duration)&&au.duration)||t.dur||0}).catch(()=>{});
+}
+async function nativeCutout(){
+  if(!RZ)return;
+  try{nativeCut=await RZ.getCutout()}catch(e){nativeCut=null}
+  if(nativeCut)window.__ondaInset=Math.max(0,(nativeCut.safeTop||0)-(nativeCut.webTop||0));
+  applyNotch();islUpdate();
+}
+if(NATIVE){
+  document.documentElement.classList.add('native');
+  RZ.addListener('mediaAction',e=>{const a=e&&e.action;if(a==='play')start();else if(a==='pause')au.pause();else if(a==='next')step(1);else if(a==='prev')prev();else if(a==='seek'){try{au.currentTime=e.position}catch(x){}setPos()}});
+  nativeCutout();addEventListener('resize',()=>setTimeout(nativeCutout,250));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!nativeDenied)setTimeout(()=>nativeLibrary(false),1200)});
+  /* wording for the app */
+  const sd=$('scanDir');sd.querySelector('b').textContent='Buscar música en el teléfono';sd.querySelector('.ta').textContent='Rizo carga sola tu música y detecta las canciones nuevas que descargues.';
+  $('wActs').hidden=true;
+}
+
+/* ---------- Android app: native player. The music lives outside the app window, so it keeps
+   playing when the app is closed; the interface is its remote control. ---------- */
+let nativeMetaSig='';
+function hslHex(c){
+  if(!c)return'#3d5afe';const h=c.h,s=Math.min(c.s,90)/100,l=Math.min(Math.max(c.l,45),68)/100;
+  const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));
+  return'#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('');
+}
+function nativeAudio(real){
+  const P=()=>window.Capacitor.Plugins.Rizo,T=new EventTarget();
+  const S={on:false,k:null,playing:false,pos:0,at:0,dur:0,ready:0,vol:1,muted:false,qsig:'',tick:0};
+  const fire=n=>T.dispatchEvent(new Event(n));
+  ['play','pause','ended','timeupdate','seeked','loadstart','loadedmetadata','durationchange','error','canplay'].forEach(n=>real.addEventListener(n,()=>{if(!S.on)fire(n)}));
+  const pos=()=>S.playing?Math.min(S.dur||1e9,S.pos+(performance.now()-S.at)/1000):S.pos;
+  const retick=()=>{clearInterval(S.tick);S.tick=0;if(S.on&&S.playing)S.tick=setInterval(()=>fire('timeupdate'),250)};
+  const off=()=>{if(!S.on)return;S.on=false;S.playing=false;S.k=null;S.qsig='';retick();P().playerCmd({cmd:'stop'}).catch(()=>{})};
+  S.retick=retick;S.fire=fire;S.pos_=pos;
+  return{
+    native:S,fire,
+    get paused(){return S.on?!S.playing:real.paused},
+    get currentTime(){return S.on?pos():real.currentTime},
+    set currentTime(v){if(!S.on){real.currentTime=v;return}S.pos=Math.max(0,Math.min(+v||0,S.dur||1e9));S.at=performance.now();P().playerCmd({cmd:'seek',value:S.pos}).catch(()=>{});fire('seeked');fire('timeupdate')},
+    get duration(){return S.on?(S.dur||NaN):real.duration},
+    get readyState(){return S.on?S.ready:real.readyState},
+    get volume(){return S.on?S.vol:real.volume},
+    set volume(v){S.vol=v;real.volume=v;P().playerCmd({cmd:'volume',value:S.muted?0:v}).catch(()=>{})},
+    get muted(){return S.on?S.muted:real.muted},
+    set muted(m){S.muted=!!m;real.muted=!!m;P().playerCmd({cmd:'volume',value:m?0:S.vol}).catch(()=>{})},
+    get playbackRate(){return 1},set playbackRate(v){},
+    get src(){return S.on?((tracks.find(x=>x.k===S.k)||{}).url||''):real.src},
+    set src(u){
+      const t=tracks.find(x=>x.url===u);
+      if(t&&t.native&&t.msid!=null){
+        real.pause();if(real.getAttribute('src'))real.removeAttribute('src');
+        if(S.on&&S.k===t.k)return; /* the native player is already on this song (it moved on by itself) */
+        S.on=true;S.k=t.k;S.playing=false;S.pos=0;S.at=performance.now();S.dur=t.dur||0;S.ready=0;retick();
+        nativeQueue(t,'load');fire('loadstart');
+      }else{off();real.src=u}
+    },
+    removeAttribute(a){if(a==='src')off();real.removeAttribute(a)},
+    getAttribute:a=>a==='src'&&S.on?'native':real.getAttribute(a),
+    play(){if(!S.on)return real.play();S.playing=true;S.at=performance.now();P().playerCmd({cmd:'play'}).catch(()=>{});fire('play');retick();return Promise.resolve()},
+    pause(){if(!S.on){real.pause();return}if(!S.playing)return;S.pos=pos();S.playing=false;P().playerCmd({cmd:'pause'}).catch(()=>{});fire('pause');retick()},
+    load(){if(!S.on)real.load()},
+    canPlayType:m=>real.canPlayType(m),
+    addEventListener:(a,b,c)=>T.addEventListener(a,b,c),removeEventListener:(a,b,c)=>T.removeEventListener(a,b,c)
+  };
+}
+/* the queue the native player follows on its own when the app is closed: the songs of the phone, in the app's order */
+function nativeList(t){
+  const list=(ctxIds.length?ctxIds:tracks.map(x=>x.id)).map(byId).filter(x=>x&&x.native&&x.msid!=null);
+  return list.includes(t)?list:[t];
+}
+function nativeQueue(t,mode,play){
+  const S=au.native,list=nativeList(t),sig=list.map(x=>x.k).join('|'),idx=list.indexOf(t);
+  if(mode==='load'&&sig===S.qsig){RZ.playerCmd({cmd:'jump',value:idx,play:!!play,pos:0}).catch(()=>{});return}
+  if(mode==='sync'&&sig===S.qsig)return;
+  S.qsig=sig;
+  const o={items:list.map(x=>({k:x.k,id:x.msid,title:x.title||'',artist:x.artist||'',s:(x.trim&&x.trim.s)||0,e:(x.trim&&x.trim.e)||0})),index:idx,position:0,repeat,shuffle,silence:silOn()};
+  if(mode==='load')o.play=!!play;
+  RZ.playerSet(o).catch(()=>{});
+}
+function nativeSyncQueue(){const S=au.native,t=byId(cur);if(S&&S.on&&t&&t.native&&t.k===S.k)nativeQueue(t,'sync')}
+function nativeModeSync(){if(RZ)RZ.playerMode({repeat,shuffle,silence:silOn()}).catch(()=>{})}
+/* events from the native player: play/pause from the notification, the island or the headphones, next song, position */
+function nativePlayerEvent(e){
+  const S=au.native;if(!S||!e)return;
+  if(!e.k){if(S.on&&(e.type==='stop')){S.on=false;S.playing=false;S.k=null;S.qsig='';S.retick();au.fire('pause')}return}
+  if(e.k!==S.k){
+    const t=tracks.find(x=>x.k===e.k);if(!t)return;
+    S.on=true;S.k=t.k;S.ready=0;S.dur=e.duration||t.dur||0;load(t.id);
+    recent=[t.id,...recent.filter(x=>x!==t.id)].slice(0,20);
+  }
+  if(!S.on)return;
+  const was=S.playing;
+  /* while a song is loading the app's own play/pause wins, so the buttons don't flicker */
+  if(!((e.type==='track'||e.type==='queue')&&!e.playing&&S.playing)){S.playing=!!e.playing;S.pos=e.position||0;S.at=performance.now()}
+  if(e.duration>0&&(e.duration!==S.dur||!S.ready)){S.dur=e.duration;S.ready=1;au.fire('durationchange');au.fire('loadedmetadata')}
+  if(e.type==='seek')au.fire('seeked');
+  if(was!==S.playing){if(S.playing&&!started){started=true;renderNow();islUpdate()}au.fire(S.playing?'play':'pause')}
+  S.retick();au.fire('timeupdate');
+  if(S.playing)ovAskOnce();
+}
+async function nativeAttach(){
+  let st=null;try{st=await RZ.playerState()}catch(e){}
+  if(!st||!st.k)return false;
+  const t=tracks.find(x=>x.k===st.k);if(!t)return false;
+  const S=au.native;S.on=true;S.k=t.k;S.qsig='';
+  S.playing=!!st.playing;S.pos=st.position||0;S.at=performance.now();S.dur=st.duration||t.dur||0;S.ready=S.dur?1:0;
+  if(typeof st.repeat==='number'&&st.repeat!==repeat){while(repeat!==st.repeat)act.rep()}
+  if(typeof st.shuffle==='boolean'&&st.shuffle!==shuffle)act.shuf();
+  load(t.id);started=true;renderNow();
+  au.fire(S.playing?'play':'pause');au.fire('loadedmetadata');S.retick();au.fire('timeupdate');
+  return true;
+}
+/* island over the camera outside the app: Android's "display over other apps" permission */
+async function ovRefresh(){
+  if(!RZ)return;let st={granted:false,enabled:true};try{st=await RZ.overlayStatus()}catch(e){}
+  $('ovSw').classList.toggle('on',!!(st.granted&&st.enabled));
+  $('ovTxt').textContent=st.granted?'Al salir de la app o cerrarla con música, la isla aparece sobre la cámara con la canción y sus controles.':'Necesita el permiso de Android "Mostrar sobre otras apps". Toca para darlo.';
+  return st;
+}
+function ovExplain(){
+  confirmSheet('La isla sobre la cámara','Para que la isla aparezca sobre la cámara cuando salgas de Rizo o la cierres, Android pide el permiso "Mostrar sobre otras apps". En la pantalla que se abre, activa Rizo y vuelve.','Dar permiso',()=>RZ.overlayRequest().catch(()=>{}));
+}
+let ovAsked=false;
+async function ovAskOnce(){
+  if(ovAsked||!RZ)return;ovAsked=true;
+  let st;try{st=await RZ.overlayStatus()}catch(e){return}
+  if(!st.granted&&!st.asked)setTimeout(ovExplain,2500);
+}
+if(NATIVE){
+  RZ.addListener('player',nativePlayerEvent);
+  RZ.playerEq({on:!!eq.on,gains:eq.g.map(Number)}).catch(()=>{});
+  nativeModeSync();
+  setInterval(nativeSyncQueue,3000);
+  $('ovOpt').onclick=async()=>{
+    const st=await ovRefresh();if(!st)return;
+    if(!st.granted){$('setsheet').hidden=true;ovExplain();return}
+    await RZ.overlaySet({on:!st.enabled});ovRefresh();toast(!st.enabled?'La isla aparecerá sobre la cámara al salir de Rizo.':'La isla ya no aparecerá fuera de Rizo.');
+  };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('setsheet').hidden)ovRefresh()});
+}
+
+/* ---------- ¿Qué canción suena? (reconocer por el micrófono) ---------- */
+const ID={rec:null,stream:null,ctx:null,an:null,raf:0,busy:false,timer:0,cancel:false,resume:false};
+const ID_MSG={idle:'Toca para escuchar',listen:'Escuchando…',think:'Buscando la canción…'};
+function idState(st,msg,sub){
+  $('idsheet').dataset.st=st;$('idSt').textContent=msg||ID_MSG[st]||'';
+  $('idSub').textContent=sub!=null?sub:st==='listen'?'Acerca el teléfono a la música. Toca otra vez para cancelar.':st==='think'?'Un momento…':st==='idle'?'Acerca el teléfono a la música.':'';
+}
+function openId(auto){
+  $('menusheet').hidden=true;$('idsheet').hidden=false;
+  if(!$('idLogo').firstChild)$('idLogo').innerHTML=logoSVG(true);
+  $('idTok').value=store.get('rizo-audd','');renderIdHist();
+  if(!ID.busy){idState('idle');if(auto)idListen()}
+}
+function idClean(){
+  cancelAnimationFrame(ID.raf);$('idGo').style.setProperty('--lv',0);
+  if(ID.stream)ID.stream.getTracks().forEach(t=>t.stop());ID.stream=null;
+  if(ID.ctx)ID.ctx.close().catch(()=>{});ID.ctx=ID.an=null;
+  if(ID.resume){ID.resume=false;start()}
+}
+function idCancel(){ID.cancel=true;clearTimeout(ID.timer);if(ID.rec&&ID.rec.state==='recording')ID.rec.stop();else{idClean();ID.busy=false;idState('idle')}}
+function idMeter(){
+  if(!ID.an)return;const d=new Uint8Array(ID.an.fftSize);
+  const f=()=>{ID.an.getByteTimeDomainData(d);let s=0;for(const v of d){const x=(v-128)/128;s+=x*x}$('idGo').style.setProperty('--lv',Math.min(1,Math.sqrt(s/d.length)*4).toFixed(3));ID.raf=requestAnimationFrame(f)};f();
+}
+async function idListen(){
+  if(ID.busy){if($('idsheet').dataset.st==='listen')idCancel();return}
+  ID.busy=true;ID.cancel=false;$('idRes').innerHTML='';
+  if(RZ){let g={granted:true};try{g=await RZ.requestMic()}catch(e){}if(!g.granted){ID.busy=false;idState('idle','Rizo necesita el micrófono','Dale permiso para que pueda escuchar la canción.');return}}
+  let st;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){ID.busy=false;idState('idle','No pude usar el micrófono','Revisa que Rizo tenga permiso de micrófono.');return}
+  ID.stream=st;
+  /* Rizo se calla mientras escucha, para no reconocerse a sí misma */
+  if(!au.paused){ID.resume=true;au.pause()}
+  try{ID.ctx=new AudioContext();ID.an=ID.ctx.createAnalyser();ID.an.fftSize=1024;ID.ctx.createMediaStreamSource(st).connect(ID.an);idMeter()}catch(e){}
+  const mime=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus','audio/webm'].find(m=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||'';
+  let rec;
+  try{rec=new MediaRecorder(st,mime?{mimeType:mime,audioBitsPerSecond:128000}:undefined)}
+  catch(e){idClean();ID.busy=false;idState('idle','Este teléfono no permite grabar aquí','');return}
+  const chunks=[];ID.rec=rec;
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=async()=>{
+    idClean();
+    if(ID.cancel){ID.busy=false;idState('idle');return}
+    idState('think');
+    try{await idSend(new Blob(chunks,{type:(rec.mimeType||mime||'audio/webm').split(';')[0]}))}
+    finally{ID.busy=false;if($('idsheet').dataset.st==='think')idState('idle')}
+  };
+  rec.start(500);idState('listen');
+  ID.timer=setTimeout(()=>{if(rec.state==='recording')rec.stop()},9000);
+}
+const blobB64=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=ko;r.readAsDataURL(b)});
+async function idSend(blob){
+  const tok=store.get('rizo-audd','').trim();let j;
+  try{
+    if(RZ){const r=await RZ.recognize({audio:await blobB64(blob),mime:blob.type||'audio/webm',token:tok});j=JSON.parse(r.body)}
+    else{const fd=new FormData();if(tok)fd.append('api_token',tok);fd.append('return','apple_music,spotify');fd.append('file',blob,'muestra.'+(/mp4/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':'webm'));j=await (await fetch('https://api.audd.io/',{method:'POST',body:fd})).json()}
+  }catch(e){idState('idle','No pude conectarme',navigator.onLine===false?'Necesitas internet para reconocer canciones.':'Inténtalo de nuevo en un momento.');return}
+  if(!j||j.status==='error'){
+    const c=j&&j.error&&+j.error.error_code;
+    if(c===900||c===901||c===902){$('idSet').open=true;idState('idle','Se acabaron los intentos de hoy','Pega abajo tu clave gratuita de AudD para seguir reconociendo canciones.')}
+    else idState('idle','No pude reconocerla','Inténtalo otra vez, más cerca de la música.');
+    return;
+  }
+  if(!j.result){idState('idle','No la reconocí','Acércate a la música e inténtalo de nuevo.');return}
+  const r=idNorm(j.result);
+  if(!r.art)r.art=await idArt(r);
+  const H=store.get('rizo-heard',[]).filter(x=>!(normS(x.title)===normS(r.title)&&normS(x.artist)===normS(r.artist)));
+  H.unshift(r);store.set('rizo-heard',H.slice(0,30));
+  idShow(r);renderIdHist();
+}
+function idNorm(x){
+  const am=x.apple_music||{},sp=x.spotify||{},q=encodeURIComponent((x.artist||'')+' '+(x.title||''));
+  const art=(am.artwork&&am.artwork.url&&am.artwork.url.replace('{w}x{h}','600x600'))||(sp.album&&sp.album.images&&sp.album.images[0]&&sp.album.images[0].url)||null;
+  return{title:x.title||'Sin título',artist:x.artist||'',album:x.album||'',year:(x.release_date||'').slice(0,4),art,t:Date.now(),
+    links:{song:x.song_link||null,spotify:(sp.external_urls&&sp.external_urls.spotify)||null,apple:am.url||null,yt:'https://music.youtube.com/search?q='+q}};
+}
+async function idArt(r){
+  try{const j=await (await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(r.artist+' '+r.title)}&media=music&entity=song&limit=1`)).json();const a=j.results&&j.results[0]&&j.results[0].artworkUrl100;return a?a.replace(/\/\d+x\d+(bb)?\.(jpg|png|webp)$/,'/600x600bb.jpg'):null}catch(e){return null}
+}
+const idLocal=r=>{const nt=normS(cleanT(r.title)),na=normS(cleanT(r.artist));return nt&&tracks.find(t=>{const xt=normS(cleanT(t.title)),xa=normS(cleanT(t.artist));return xt&&(xt===nt||xt.includes(nt)||nt.includes(xt))&&(!na||!xa||xa.includes(na)||na.includes(xa))})};
+function idShow(r){
+  const loc=idLocal(r),L=r.links||{},a=(u,txt)=>u?`<a class="lbtn sec" href="${esc(u)}" target="_blank" rel="noopener">${txt}</a>`:'';
+  $('idRes').innerHTML=`<div class="idcard"><img src="${esc(r.art||cover(231,r.title,7))}" alt=""><div style="min-width:0"><span class="k">${loc?'Está en tu biblioteca':'Es esta canción'}</span><b>${esc(r.title)}</b><span class="ta" style="display:block">${esc(r.artist)}</span>${r.album?`<span class="ta" style="display:block">${esc(r.album)}${r.year?' · '+esc(r.year):''}</span>`:''}</div></div>
+  <div class="idacts">${loc?`<button class="lbtn" data-idplay="${loc.id}">Reproducir en Rizo</button>`:''}<button class="lbtn ${loc?'sec':''}" id="idLyrB">Ver letra</button>${a(L.spotify,'Spotify')}${a(L.apple,'Apple Music')}${a(L.yt,'YouTube Music')}${a(L.song,'Más plataformas')}</div><div class="idlyr" id="idLyr" hidden></div>`;
+  $('idLyrB').onclick=()=>idLyrics(r);
+  idState('done','¡La encontré!','');
+}
+async function idLyrics(r){
+  const box=$('idLyr');box.hidden=false;box.textContent='Buscando la letra…';
+  const clean=x=>(x||'').replace(/^\[[^\]]*\]\s?/gm,'').trim();
+  try{
+    let j=await fetch(`${LR}/get?artist_name=${encodeURIComponent(r.artist)}&track_name=${encodeURIComponent(r.title)}`).then(x=>x.ok?x.json():null);
+    if(!j||!(j.plainLyrics||j.syncedLyrics)){const s=await fetch(`${LR}/search?q=${encodeURIComponent(r.artist+' '+r.title)}`).then(x=>x.ok?x.json():[]);j=(s||[]).find(x=>x.plainLyrics||x.syncedLyrics)}
+    box.textContent=j?(j.plainLyrics||clean(j.syncedLyrics)):(j&&j.instrumental?'Es instrumental.':'No encontré la letra de esta canción.');
+  }catch(e){box.textContent='Necesitas internet para buscar la letra.'}
+}
+function renderIdHist(){
+  const H=store.get('rizo-heard',[]);
+  $('idHist').innerHTML=H.length?`<h4>Reconocidas antes</h4>${H.slice(0,10).map((r,i)=>`<button data-idh="${i}"><img src="${esc(r.art||cover(231,r.title,7))}" alt="" loading="lazy"><span style="min-width:0"><b>${esc(r.title)}</b><span class="ta" style="display:block">${esc(r.artist)} · ${new Date(r.t).toLocaleDateString('es',{day:'numeric',month:'short'})}</span></span></button>`).join('')}`:'';
+}
+$('idGo').onclick=()=>idListen();
+$('idBtn').onclick=()=>openId(true);
+$('mId').onclick=()=>openId(false);
+$('idTok').onchange=()=>store.set('rizo-audd',$('idTok').value.trim());
+$('idHist').onclick=e=>{const b=e.target.closest('[data-idh]');if(!b)return;const r=store.get('rizo-heard',[])[+b.dataset.idh];if(r){idShow(r);$('idsheet').querySelector('.sheet').scrollTop=0}};
+$('idRes').addEventListener('click',e=>{const b=e.target.closest('[data-idplay]');if(!b)return;$('idsheet').hidden=true;playId(+b.dataset.idplay,tracks.map(x=>x.id));if(mobile())openFull()});
+$('idsheet').addEventListener('click',e=>{if(e.target.closest('[data-close="idsheet"]')&&ID.busy&&$('idsheet').dataset.st==='listen')idCancel()});
+
+/* ---------- Descargar desde un enlace directo ---------- */
+const DL_BLOCK=/(^|\.)(youtube\.com|youtu\.be|youtube-nocookie\.com|googlevideo\.com|spotify\.com|deezer\.com|tidal\.com|apple\.com|soundcloud\.com|tiktok\.com|instagram\.com|facebook\.com|amazon\.[a-z.]+)$/i;
+function openDl(){$('menusheet').hidden=true;closeSheet();$('dlsheet').hidden=false;$('dlMsg').textContent=NATIVE?'':'En la versión web el archivo se abre en el navegador para descargarlo; después añádelo con "Añadir canciones".'}
+async function dlGo(){
+  const raw=$('dlUrl').value.trim(),m=$('dlMsg');let u;
+  try{u=new URL(raw);if(!/^https?:$/.test(u.protocol))throw 0}catch(e){m.textContent='Ese enlace no es válido. Debe empezar con https://';return}
+  if(DL_BLOCK.test(u.hostname)){m.textContent='Rizo no descarga de YouTube, Spotify ni otras plataformas de streaming: sus canciones están protegidas por derechos de autor. Usa enlaces directos a archivos que tengas permitido descargar.';return}
+  if(!NATIVE){window.open(u.href,'_blank','noopener');m.textContent='Se abrió en el navegador. Cuando termine de bajar, añádela con "Añadir canciones".';return}
+  m.textContent='Revisando el enlace…';$('dlGo').disabled=true;
+  try{const r=await RZ.download({url:u.href});m.textContent=`Descargando “${r.name}”. Aparecerá sola en tu biblioteca al terminar.`;$('dlUrl').value='';toast('Descarga iniciada: '+r.name)}
+  catch(e){const msg=String(e&&e.message||e);m.textContent=/NO_AUDIO/.test(msg)?'Ese enlace no lleva a un archivo de audio (es una página). Necesitas el enlace directo al archivo, el que termina en .mp3, .m4a, .flac…':msg}
+  finally{$('dlGo').disabled=false}
+}
+$('dlGo').onclick=dlGo;
+$('dlUrl').onkeydown=e=>{if(e.key==='Enter')dlGo()};
+$('dlPaste').onclick=async()=>{try{$('dlUrl').value=(await navigator.clipboard.readText()).trim()}catch(e){$('dlUrl').focus();$('dlMsg').textContent='Mantén presionado el campo y elige "Pegar".'}};
+$('mDl').onclick=openDl;$('aDl').onclick=openDl;
 
 /* ---------- Waves ---------- */
 let reduce=calm();

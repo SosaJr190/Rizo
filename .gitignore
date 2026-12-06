@@ -1,2 +1,15 @@
 *.zip
 node_modules/
+*.apk
+native/node_modules/
+native/www/
+native/android/.gradle/
+native/android/build/
+native/android/app/build/
+native/android/local.properties
+native/android/capacitor-cordova-android-plugins/build/
+native/android/app/src/main/assets/public/
+
+# Llave de firma: se guarda fuera del repositorio
+*.keystore
+*.jks

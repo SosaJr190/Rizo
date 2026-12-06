@@ -1,0 +1,657 @@
+package app.rizo.player;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.PendingIntent;
+import android.app.RecoverableSecurityException;
+import android.content.ContentResolver;
+import android.content.ContentUris;
+import android.content.Context;
+import android.content.Intent;
+import android.database.ContentObserver;
+import android.database.Cursor;
+import android.graphics.Rect;
+import android.net.Uri;
+import android.os.Build;
+import android.os.Handler;
+import android.os.Looper;
+import android.provider.MediaStore;
+import android.view.DisplayCutout;
+import android.view.View;
+import android.view.WindowInsets;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.IntentSenderRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.ContextCompat;
+import com.getcapacitor.JSArray;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.PermissionState;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+import java.util.Collections;
+import android.app.DownloadManager;
+import android.os.Environment;
+import android.util.Base64;
+import android.webkit.URLUtil;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.nio.charset.StandardCharsets;
+
+/**
+ * Puente entre la app web de Rizo y Android:
+ * permiso de música, biblioteca del teléfono (MediaStore), aviso de audios nuevos,
+ * eliminar archivos, posición exacta de la cámara y controles de reproducción del sistema.
+ */
+@CapacitorPlugin(
+    name = "Rizo",
+    permissions = {
+        @Permission(alias = "audio", strings = { Manifest.permission.READ_MEDIA_AUDIO }),
+        @Permission(alias = "storage", strings = { Manifest.permission.READ_EXTERNAL_STORAGE }),
+        @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS }),
+        @Permission(alias = "mic", strings = { Manifest.permission.RECORD_AUDIO })
+    }
+)
+public class RizoPlugin extends Plugin {
+
+    static RizoPlugin instance;
+
+    private final Handler handler = new Handler(Looper.getMainLooper());
+    private ContentObserver observer;
+    private Runnable pendingChange;
+    private ActivityResultLauncher<IntentSenderRequest> deleteLauncher;
+    private PluginCall deleteCall;
+    private Uri deleteUri;
+
+    private final RizoPlayer.Listener playerListener = type -> {
+        RizoPlayer p = RizoPlayer.peek();
+        if (p == null) return;
+        notifyListeners("player", playerState(p, type), true);
+    };
+
+    private static JSObject playerState(RizoPlayer p, String type) {
+        JSObject o = new JSObject();
+        RizoPlayer.Item it = p.current();
+        o.put("type", type);
+        o.put("k", it != null ? it.k : null);
+        o.put("index", p.index);
+        o.put("playing", p.isPlaying());
+        o.put("position", p.positionMs() / 1000.0);
+        o.put("duration", p.durationMs() / 1000.0);
+        o.put("repeat", p.repeat);
+        o.put("shuffle", p.shuffle);
+        return o;
+    }
+
+    @Override
+    public void load() {
+        instance = this;
+        RizoPlayer.get(getContext()).addListener(playerListener);
+        deleteLauncher = getActivity().registerForActivityResult(
+            new ActivityResultContracts.StartIntentSenderForResult(),
+            result -> {
+                if (deleteCall == null) return;
+                boolean ok = result.getResultCode() == Activity.RESULT_OK;
+                // En Android 10 el sistema solo concede el permiso: hay que volver a borrar.
+                if (ok && Build.VERSION.SDK_INT == 29 && deleteUri != null) {
+                    try {
+                        ok = getContext().getContentResolver().delete(deleteUri, null, null) > 0;
+                    } catch (Exception e) {
+                        ok = false;
+                    }
+                }
+                JSObject r = new JSObject();
+                r.put("deleted", ok);
+                deleteCall.resolve(r);
+                deleteCall = null;
+                deleteUri = null;
+            }
+        );
+    }
+
+    @Override
+    protected void handleOnDestroy() {
+        if (observer != null) {
+            getContext().getContentResolver().unregisterContentObserver(observer);
+            observer = null;
+        }
+        if (instance == this) instance = null;
+        RizoPlayer p = RizoPlayer.peek();
+        if (p != null) p.removeListener(playerListener);
+    }
+
+    private String audioAlias() {
+        return Build.VERSION.SDK_INT >= 33 ? "audio" : "storage";
+    }
+
+    // ---------- permisos ----------
+
+    @PluginMethod
+    public void requestAudio(PluginCall call) {
+        if (getPermissionState(audioAlias()) == PermissionState.GRANTED) {
+            JSObject r = new JSObject();
+            r.put("granted", true);
+            call.resolve(r);
+            return;
+        }
+        requestPermissionForAlias(audioAlias(), call, "audioPermissionResult");
+    }
+
+    @PermissionCallback
+    private void audioPermissionResult(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("granted", getPermissionState(audioAlias()) == PermissionState.GRANTED);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void requestNotifications(PluginCall call) {
+        if (Build.VERSION.SDK_INT < 33 || getPermissionState("notifications") == PermissionState.GRANTED) {
+            JSObject r = new JSObject();
+            r.put("granted", true);
+            call.resolve(r);
+            return;
+        }
+        requestPermissionForAlias("notifications", call, "notificationsPermissionResult");
+    }
+
+    @PermissionCallback
+    private void notificationsPermissionResult(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("granted", getPermissionState("notifications") == PermissionState.GRANTED);
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void requestMic(PluginCall call) {
+        if (getPermissionState("mic") == PermissionState.GRANTED) {
+            JSObject r = new JSObject();
+            r.put("granted", true);
+            call.resolve(r);
+            return;
+        }
+        requestPermissionForAlias("mic", call, "micPermissionResult");
+    }
+
+    @PermissionCallback
+    private void micPermissionResult(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("granted", getPermissionState("mic") == PermissionState.GRANTED);
+        call.resolve(r);
+    }
+
+    // ---------- reproductor nativo (sigue sonando con la app cerrada) ----------
+
+    private RizoPlayer player() {
+        return RizoPlayer.get(getContext());
+    }
+
+    private void onMain(Runnable r) {
+        handler.post(r);
+    }
+
+    @PluginMethod
+    public void playerSet(PluginCall call) {
+        JSArray arr = call.getArray("items");
+        final java.util.List<RizoPlayer.Item> items = new java.util.ArrayList<>();
+        try {
+            for (int i = 0; i < arr.length(); i++) {
+                org.json.JSONObject o = arr.getJSONObject(i);
+                RizoPlayer.Item it = new RizoPlayer.Item();
+                it.k = o.getString("k");
+                it.id = o.getLong("id");
+                it.title = o.optString("title", "");
+                it.artist = o.optString("artist", "");
+                it.s = o.optDouble("s", 0);
+                it.e = o.optDouble("e", 0);
+                items.add(it);
+            }
+        } catch (Exception e) {
+            call.reject("Cola no válida");
+            return;
+        }
+        final int index = call.getInt("index", 0);
+        final double pos = call.getDouble("position", 0.0);
+        final Boolean play = call.getBoolean("play", null);
+        final Integer repeat = call.getInt("repeat");
+        final Boolean shuffle = call.getBoolean("shuffle");
+        final Boolean silence = call.getBoolean("silence");
+        onMain(() -> {
+            RizoPlayer p = player();
+            if (repeat != null) p.repeat = repeat;
+            if (shuffle != null) p.shuffle = shuffle;
+            if (silence != null) p.silence = silence;
+            p.setQueue(items, index, pos, play);
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void playerCmd(PluginCall call) {
+        final String cmd = call.getString("cmd", "");
+        final double value = call.getDouble("value", 0.0);
+        final Boolean play = call.getBoolean("play", false);
+        final double pos = call.getDouble("pos", 0.0);
+        onMain(() -> {
+            RizoPlayer p = player();
+            switch (cmd) {
+                case "play": p.play(); break;
+                case "pause": p.pause(); break;
+                case "toggle": p.toggle(); break;
+                case "seek": p.seek(value); break;
+                case "next": p.next(false); break;
+                case "prev": p.prev(); break;
+                case "jump": p.jump((int) value, pos, play != null && play); break;
+                case "volume": p.setVolume((float) value); break;
+                case "stop": if (p.active()) p.stop(); break;
+            }
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void playerMode(PluginCall call) {
+        final Integer repeat = call.getInt("repeat");
+        final Boolean shuffle = call.getBoolean("shuffle");
+        final Boolean silence = call.getBoolean("silence");
+        onMain(() -> {
+            RizoPlayer p = player();
+            if (repeat != null) p.repeat = repeat;
+            if (shuffle != null) p.shuffle = shuffle;
+            if (silence != null) p.silence = silence;
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void playerMeta(PluginCall call) {
+        final String k = call.getString("k", "");
+        final String title = call.getString("title");
+        final String artist = call.getString("artist");
+        final String art = call.getString("art");
+        final String a = call.getString("a");
+        final String b = call.getString("b");
+        onMain(() -> {
+            player().setMeta(k, title, artist, art, a, b);
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void playerTrim(PluginCall call) {
+        final String k = call.getString("k", "");
+        final double s = call.getDouble("s", 0.0), e = call.getDouble("e", 0.0);
+        onMain(() -> {
+            player().setTrim(k, s, e);
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void playerEq(PluginCall call) {
+        final boolean on = call.getBoolean("on", false);
+        double[] g = null;
+        try {
+            JSArray arr = call.getArray("gains");
+            if (arr != null && arr.length() == 10) {
+                g = new double[10];
+                for (int i = 0; i < 10; i++) g[i] = arr.getDouble(i);
+            }
+        } catch (Exception ignored) {}
+        final double[] gains = g;
+        onMain(() -> {
+            player().setEq(on, gains);
+            call.resolve();
+        });
+    }
+
+    @PluginMethod
+    public void playerState(PluginCall call) {
+        onMain(() -> call.resolve(playerState(player(), "state")));
+    }
+
+    // ---------- isla sobre la cámara fuera de la app ----------
+
+    @PluginMethod
+    public void overlayStatus(PluginCall call) {
+        JSObject r = new JSObject();
+        r.put("granted", IslandOverlay.permitted(getContext()));
+        r.put("enabled", IslandOverlay.enabled(getContext()));
+        r.put("asked", getContext().getSharedPreferences(IslandOverlay.PREFS, 0).getBoolean("asked", false));
+        call.resolve(r);
+    }
+
+    @PluginMethod
+    public void overlayRequest(PluginCall call) {
+        getContext().getSharedPreferences(IslandOverlay.PREFS, 0).edit().putBoolean("asked", true).apply();
+        try {
+            Intent i = new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getContext().getPackageName()));
+            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("No se pudo abrir el ajuste");
+        }
+    }
+
+    @PluginMethod
+    public void overlaySet(PluginCall call) {
+        boolean on = call.getBoolean("on", true);
+        getContext().getSharedPreferences(IslandOverlay.PREFS, 0).edit().putBoolean("island", on).putBoolean("asked", true).apply();
+        call.resolve();
+    }
+
+    // ---------- reconocer canción (AudD) ----------
+
+    /** Envía unos segundos grabados al servicio de reconocimiento y devuelve su respuesta tal cual. */
+    @PluginMethod
+    public void recognize(PluginCall call) {
+        final String audio = call.getString("audio", "");
+        final String mime = call.getString("mime", "audio/webm");
+        final String token = call.getString("token", "");
+        new Thread(() -> {
+            HttpURLConnection c = null;
+            try {
+                byte[] data = Base64.decode(audio, Base64.DEFAULT);
+                String b = "----rizo" + System.currentTimeMillis();
+                c = (HttpURLConnection) new URL("https://api.audd.io/").openConnection();
+                c.setConnectTimeout(15000);
+                c.setReadTimeout(30000);
+                c.setDoOutput(true);
+                c.setRequestMethod("POST");
+                c.setRequestProperty("Content-Type", "multipart/form-data; boundary=" + b);
+                try (OutputStream o = c.getOutputStream()) {
+                    if (!token.isEmpty()) field(o, b, "api_token", token);
+                    field(o, b, "return", "apple_music,spotify");
+                    String ext = mime.contains("mp4") ? "m4a" : mime.contains("ogg") ? "ogg" : "webm";
+                    o.write(("--" + b + "\r\nContent-Disposition: form-data; name=\"file\"; filename=\"muestra." + ext + "\"\r\nContent-Type: " + mime + "\r\n\r\n").getBytes(StandardCharsets.UTF_8));
+                    o.write(data);
+                    o.write(("\r\n--" + b + "--\r\n").getBytes(StandardCharsets.UTF_8));
+                }
+                InputStream in = c.getResponseCode() < 400 ? c.getInputStream() : c.getErrorStream();
+                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                while (in != null && (n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                JSObject r = new JSObject();
+                r.put("body", bo.toString("UTF-8"));
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("Sin conexión con el servicio de reconocimiento");
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }).start();
+    }
+
+    private static void field(OutputStream o, String b, String name, String value) throws java.io.IOException {
+        o.write(("--" + b + "\r\nContent-Disposition: form-data; name=\"" + name + "\"\r\n\r\n" + value + "\r\n").getBytes(StandardCharsets.UTF_8));
+    }
+
+    // ---------- descargar un archivo de audio desde un enlace directo ----------
+
+    /**
+     * Comprueba que el enlace sea un archivo de audio y lo baja a Música/Rizo con el gestor de
+     * descargas de Android. Al terminar, el aviso de audios nuevos lo añade solo a la biblioteca.
+     */
+    @PluginMethod
+    public void download(PluginCall call) {
+        final String url = call.getString("url", "");
+        new Thread(() -> {
+            HttpURLConnection c = null;
+            try {
+                c = (HttpURLConnection) new URL(url).openConnection();
+                c.setInstanceFollowRedirects(true);
+                c.setConnectTimeout(15000);
+                c.setReadTimeout(15000);
+                c.setRequestMethod("HEAD");
+                int code = c.getResponseCode();
+                String type = c.getContentType();
+                String disp = c.getHeaderField("Content-Disposition");
+                String finalUrl = c.getURL().toString();
+                if (code >= 400) {
+                    call.reject("El enlace no responde (" + code + ")");
+                    return;
+                }
+                String name = URLUtil.guessFileName(finalUrl, disp, type);
+                String low = name.toLowerCase();
+                boolean audioExt = low.matches(".*\\.(mp3|m4a|aac|flac|ogg|oga|opus|wav|weba|webm)$");
+                boolean audioType = type != null && type.toLowerCase().startsWith("audio/");
+                if (!audioType && !audioExt) {
+                    call.reject("NO_AUDIO");
+                    return;
+                }
+                if (!audioExt) {
+                    String t = type.toLowerCase();
+                    String ext = t.contains("mp4") || t.contains("m4a") || t.contains("aac") ? ".m4a"
+                        : t.contains("ogg") || t.contains("opus") ? ".ogg"
+                        : t.contains("flac") ? ".flac"
+                        : t.contains("wav") ? ".wav"
+                        : t.contains("webm") ? ".webm" : ".mp3";
+                    name = name.replaceAll("\\.[^.]*$", "") + ext;
+                }
+                DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url))
+                    .setTitle(name)
+                    .setDescription("Descargando en Rizo")
+                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
+                    .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "Rizo/" + name);
+                if (type != null) req.setMimeType(type);
+                DownloadManager dm = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
+                long id = dm.enqueue(req);
+                JSObject r = new JSObject();
+                r.put("id", id);
+                r.put("name", name);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("No se pudo descargar: " + e.getMessage());
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }).start();
+    }
+
+    // ---------- biblioteca del teléfono ----------
+
+    private Uri audioCollection() {
+        return Build.VERSION.SDK_INT >= 29
+            ? MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
+            : MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;
+    }
+
+    @PluginMethod
+    public void listAudio(PluginCall call) {
+        if (getPermissionState(audioAlias()) != PermissionState.GRANTED) {
+            call.reject("Sin permiso para leer la música", "NO_PERMISSION");
+            return;
+        }
+        getBridge().execute(() -> {
+            JSArray items = new JSArray();
+            Uri collection = audioCollection();
+            String[] projection = {
+                MediaStore.Audio.Media._ID,
+                MediaStore.Audio.Media.DISPLAY_NAME,
+                MediaStore.Audio.Media.TITLE,
+                MediaStore.Audio.Media.ARTIST,
+                MediaStore.Audio.Media.ALBUM,
+                MediaStore.Audio.Media.DURATION,
+                MediaStore.Audio.Media.SIZE,
+                MediaStore.Audio.Media.DATA,
+                MediaStore.Audio.Media.DATE_ADDED,
+                MediaStore.Audio.Media.MIME_TYPE
+            };
+            // Música (no tonos ni notificaciones) de al menos 15 segundos.
+            String selection = MediaStore.Audio.Media.IS_MUSIC + " != 0 AND " + MediaStore.Audio.Media.DURATION + " >= 15000";
+            ContentResolver resolver = getContext().getContentResolver();
+            try (Cursor c = resolver.query(collection, projection, selection, null, MediaStore.Audio.Media.DATE_ADDED + " ASC")) {
+                if (c != null) {
+                    while (c.moveToNext()) {
+                        long id = c.getLong(0);
+                        String path = c.getString(7);
+                        if (path == null) continue;
+                        JSObject o = new JSObject();
+                        o.put("id", id);
+                        o.put("name", c.getString(1));
+                        o.put("title", clean(c.getString(2)));
+                        o.put("artist", clean(c.getString(3)));
+                        o.put("album", clean(c.getString(4)));
+                        o.put("duration", c.getLong(5));
+                        o.put("size", c.getLong(6));
+                        o.put("path", path);
+                        o.put("added", c.getLong(8));
+                        o.put("mime", c.getString(9));
+                        items.put(o);
+                    }
+                }
+                JSObject r = new JSObject();
+                r.put("items", items);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("No se pudo leer la música: " + e.getMessage());
+            }
+        });
+    }
+
+    private static String clean(String s) {
+        if (s == null) return "";
+        return "<unknown>".equals(s) ? "" : s;
+    }
+
+    /** Avisa a la app cuando cambia la música del teléfono (por ejemplo, un audio nuevo descargado). */
+    @PluginMethod
+    public void watchAudio(PluginCall call) {
+        if (observer == null) {
+            observer = new ContentObserver(handler) {
+                @Override
+                public void onChange(boolean selfChange) {
+                    if (pendingChange != null) handler.removeCallbacks(pendingChange);
+                    pendingChange = () -> notifyListeners("audioChanged", new JSObject());
+                    handler.postDelayed(pendingChange, 2000);
+                }
+            };
+            getContext().getContentResolver().registerContentObserver(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, true, observer);
+        }
+        call.resolve();
+    }
+
+    /** Elimina un audio del teléfono; Android muestra su propia confirmación. */
+    @PluginMethod
+    public void deleteAudio(PluginCall call) {
+        Long id = call.getLong("id");
+        if (id == null) {
+            call.reject("Falta el id");
+            return;
+        }
+        Uri uri = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, id);
+        ContentResolver resolver = getContext().getContentResolver();
+        try {
+            if (Build.VERSION.SDK_INT >= 30) {
+                PendingIntent pi = MediaStore.createDeleteRequest(resolver, Collections.singletonList(uri));
+                deleteCall = call;
+                deleteUri = null;
+                deleteLauncher.launch(new IntentSenderRequest.Builder(pi.getIntentSender()).build());
+                return;
+            }
+            JSObject r = new JSObject();
+            r.put("deleted", resolver.delete(uri, null, null) > 0);
+            call.resolve(r);
+        } catch (SecurityException e) {
+            if (Build.VERSION.SDK_INT == 29 && e instanceof RecoverableSecurityException) {
+                deleteCall = call;
+                deleteUri = uri;
+                deleteLauncher.launch(
+                    new IntentSenderRequest.Builder(((RecoverableSecurityException) e).getUserAction().getActionIntent().getIntentSender()).build()
+                );
+            } else {
+                call.reject("Android no permitió eliminar el archivo");
+            }
+        } catch (Exception e) {
+            call.reject("No se pudo eliminar: " + e.getMessage());
+        }
+    }
+
+    // ---------- cámara frontal (notch) ----------
+
+    /** Devuelve los rectángulos exactos de la cámara/notch en píxeles CSS, relativos al WebView. */
+    @PluginMethod
+    public void getCutout(PluginCall call) {
+        getActivity().runOnUiThread(() -> {
+            float d = getContext().getResources().getDisplayMetrics().density;
+            View web = getBridge().getWebView();
+            int[] loc = new int[2];
+            web.getLocationOnScreen(loc);
+            JSObject r = new JSObject();
+            JSArray rects = new JSArray();
+            float safeTop = 0;
+            if (Build.VERSION.SDK_INT >= 28) {
+                WindowInsets wi = getActivity().getWindow().getDecorView().getRootWindowInsets();
+                DisplayCutout dc = wi == null ? null : wi.getDisplayCutout();
+                if (dc != null) {
+                    safeTop = dc.getSafeInsetTop() / d;
+                    for (Rect rc : dc.getBoundingRects()) {
+                        JSObject o = new JSObject();
+                        o.put("left", (rc.left - loc[0]) / d);
+                        o.put("top", (rc.top - loc[1]) / d);
+                        o.put("right", (rc.right - loc[0]) / d);
+                        o.put("bottom", (rc.bottom - loc[1]) / d);
+                        rects.put(o);
+                    }
+                }
+            }
+            r.put("rects", rects);
+            r.put("safeTop", safeTop);
+            r.put("webTop", loc[1] / d);
+            r.put("density", d);
+            call.resolve(r);
+        });
+    }
+
+    // ---------- reproducción: notificación, pantalla de bloqueo y segundo plano ----------
+
+    @PluginMethod
+    public void updateMedia(PluginCall call) {
+        Context ctx = getContext();
+        Intent i = new Intent(ctx, MediaService.class);
+        i.setAction(MediaService.ACTION_UPDATE);
+        i.putExtra("title", call.getString("title", "Rizo"));
+        i.putExtra("artist", call.getString("artist", ""));
+        i.putExtra("art", call.getString("art", null));
+        i.putExtra("playing", Boolean.TRUE.equals(call.getBoolean("playing", false)));
+        i.putExtra("position", (long) (call.getDouble("position", 0.0) * 1000));
+        i.putExtra("duration", (long) (call.getDouble("duration", 0.0) * 1000));
+        try {
+            if (MediaService.running) ctx.startService(i);
+            else if (i.getBooleanExtra("playing", false)) ContextCompat.startForegroundService(ctx, i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("No se pudo actualizar la notificación: " + e.getMessage());
+        }
+    }
+
+    @PluginMethod
+    public void stopMedia(PluginCall call) {
+        if (MediaService.running) {
+            Intent i = new Intent(getContext(), MediaService.class);
+            i.setAction(MediaService.ACTION_STOP);
+            try {
+                getContext().startService(i);
+            } catch (Exception ignored) {}
+        }
+        call.resolve();
+    }
+
+    /** Lo llama el servicio cuando el usuario pulsa un control en la notificación o la pantalla de bloqueo. */
+    static void emit(String action, long positionMs) {
+        RizoPlugin p = instance;
+        if (p == null) return;
+        JSObject o = new JSObject();
+        o.put("action", action);
+        o.put("position", positionMs / 1000.0);
+        p.notifyListeners("mediaAction", o, true);
+    }
+}

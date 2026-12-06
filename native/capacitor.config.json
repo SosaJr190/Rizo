@@ -1,0 +1,10 @@
+{
+  "appId": "app.rizo.player",
+  "appName": "Rizo",
+  "webDir": "www",
+  "backgroundColor": "#0b0b0fff",
+  "android": {
+    "backgroundColor": "#0b0b0fff",
+    "allowMixedContent": false
+  }
+}
