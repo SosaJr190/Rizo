@@ -436,6 +436,60 @@ public class RizoPlugin extends Plugin {
         }).start();
     }
 
+    /** Reconocimiento sin clave: envía la huella del audio (no el audio) al servicio de Shazam. */
+    @PluginMethod
+    public void shazam(PluginCall call) {
+        final String uri = call.getString("uri", "");
+        final int samplems = call.getInt("samplems", 0);
+        final String tz = call.getString("timezone", java.util.TimeZone.getDefault().getID());
+        new Thread(() -> {
+            HttpURLConnection c = null;
+            try {
+                java.util.Locale loc = java.util.Locale.getDefault();
+                String lang = loc.getLanguage().isEmpty() ? "es" : loc.getLanguage();
+                String country = loc.getCountry().isEmpty() ? "US" : loc.getCountry();
+                String u = "https://amp.shazam.com/discovery/v5/" + lang + "/" + country + "/iphone/-/tag/" +
+                    java.util.UUID.randomUUID().toString().toUpperCase() + "/" + java.util.UUID.randomUUID().toString().toUpperCase() +
+                    "?sync=true&webv3=true&sampling=true&connected=&shazamapiversion=v3&sharehub=true&hubv5minorversion=v5.1&hidelb=true&video=v3";
+                org.json.JSONObject sig = new org.json.JSONObject().put("uri", uri).put("samplems", samplems);
+                org.json.JSONObject body = new org.json.JSONObject()
+                    .put("timezone", tz)
+                    .put("signature", sig)
+                    .put("timestamp", System.currentTimeMillis())
+                    .put("context", new org.json.JSONObject())
+                    .put("geolocation", new org.json.JSONObject());
+                c = (HttpURLConnection) new URL(u).openConnection();
+                c.setConnectTimeout(15000);
+                c.setReadTimeout(20000);
+                c.setDoOutput(true);
+                c.setRequestMethod("POST");
+                c.setRequestProperty("Content-Type", "application/json");
+                c.setRequestProperty("Accept", "*/*");
+                c.setRequestProperty("Accept-Language", lang);
+                c.setRequestProperty("X-Shazam-Platform", "IPHONE");
+                c.setRequestProperty("X-Shazam-AppVersion", "14.1.0");
+                c.setRequestProperty("User-Agent", "Dalvik/2.1.0 (Linux; U; Android " + Build.VERSION.RELEASE + "; " + Build.MODEL + ")");
+                try (OutputStream o = c.getOutputStream()) {
+                    o.write(body.toString().getBytes(StandardCharsets.UTF_8));
+                }
+                int code = c.getResponseCode();
+                InputStream in = code < 400 ? c.getInputStream() : c.getErrorStream();
+                ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                byte[] buf = new byte[8192];
+                int n;
+                while (in != null && (n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                JSObject r = new JSObject();
+                r.put("status", code);
+                r.put("body", bo.toString("UTF-8"));
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("Sin conexión con el servicio de reconocimiento");
+            } finally {
+                if (c != null) c.disconnect();
+            }
+        }).start();
+    }
+
     private static void field(OutputStream o, String b, String name, String value) throws java.io.IOException {
         o.write(("--" + b + "\r\nContent-Disposition: form-data; name=\"" + name + "\"\r\n\r\n" + value + "\r\n").getBytes(StandardCharsets.UTF_8));
     }

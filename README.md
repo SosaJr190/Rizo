@@ -26,7 +26,3 @@ cd android && ./gradlew assembleDebug   # APK en app/build/outputs/apk/debug/
 
 `native/android/rizo-debug.keystore` es una llave solo de prueba (contraseña `android`) para que
 cada APK se instale encima del anterior. Para publicar en la Play Store hará falta una llave propia.
-
-## Descargar la app de Android
-
-Desde el teléfono abre **https://sosajr190.github.io/Rizo/Rizo.apk**, descarga el archivo e instálalo (si Android lo pide, permite instalar apps de esta fuente). Cada versión nueva se instala encima de la anterior sin perder tu música.

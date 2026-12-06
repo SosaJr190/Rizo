@@ -2077,6 +2077,118 @@ if(NATIVE){
 }
 
 /* ---------- ¿Qué canción suena? (reconocer por el micrófono) ---------- */
+/* Shazam-compatible audio signature (port of the open-source SongRec / ShazamIO algorithm).
+   Input: mono 16 kHz samples as 16-bit integers. Output: {uri, samplems}. */
+function shazamSig(pcm){
+  const N=2048,BINS=1025,RB=256,MAXS=12*16000;
+  const win=new Float64Array(N);for(let n=0;n<N;n++)win[n]=0.5-0.5*Math.cos(2*Math.PI*(n+1)/(N+1));
+  /* radix-2 FFT tables */
+  const rev=new Uint16Array(N);for(let i=0,j=0;i<N;i++){rev[i]=j;let b=N>>1;while(j&b){j^=b;b>>=1}j|=b}
+  const cs=new Float64Array(N/2),sn=new Float64Array(N/2);for(let i=0;i<N/2;i++){cs[i]=Math.cos(-2*Math.PI*i/N);sn[i]=Math.sin(-2*Math.PI*i/N)}
+  const re=new Float64Array(N),im=new Float64Array(N);
+  function power(x){
+    for(let i=0;i<N;i++){re[rev[i]]=x[i];im[rev[i]]=0}
+    for(let size=2;size<=N;size<<=1){const h=size>>1,st=N/size;for(let i=0;i<N;i+=size)for(let j=0,k=0;j<h;j++,k+=st){const a=i+j,b=a+h,tr=re[b]*cs[k]-im[b]*sn[k],ti=re[b]*sn[k]+im[b]*cs[k];re[b]=re[a]-tr;im[b]=im[a]-ti;re[a]+=tr;im[a]+=ti}}
+    const o=new Float64Array(BINS);for(let i=0;i<BINS;i++)o[i]=Math.max((re[i]*re[i]+im[i]*im[i])/131072,1e-10);return o;
+  }
+  const ring=new Float64Array(N);let rpos=0;
+  const ffts=[],spread=[];for(let i=0;i<RB;i++){ffts.push(new Float64Array(BINS));spread.push(new Float64Array(BINS))}
+  let fpos=0,fn=0,spos=0,sn_=0;
+  const md=(a,n)=>((a%n)+n)%n;
+  const bands=[[],[],[],[]];
+  const ex=new Float64Array(N);
+  const NB1=[-10,-7,-4,-3,1,2,5,8],NB2=[-53,-45,165,172,179,186,193,200,214,221,228,235,242,249];
+  let processed=0;
+  for(let p=0;p+128<=pcm.length&&processed<MAXS;p+=128){
+    for(let i=0;i<128;i++)ring[rpos+i]=pcm[p+i];
+    rpos=(rpos+128)%N;processed+=128;
+    for(let i=0;i<N;i++)ex[i]=ring[(rpos+i)%N]*win[i];
+    ffts[fpos]=power(ex);fpos=(fpos+1)%RB;fn++;
+    /* peak spreading */
+    const f=ffts[md(fpos-1,RB)],o=new Float64Array(BINS);
+    for(let i=0;i<BINS-3;i++)o[i]=Math.max(f[i],f[i+1],f[i+2]);
+    for(let i=BINS-3;i<BINS;i++)o[i]=f[i];
+    const i1=md(spos-1,RB),i2=md(spos-3,RB),i3=md(spos-6,RB),a1=spread[i1],a2=spread[i2],a3=spread[i3];
+    const r1=new Float64Array(BINS),r2=new Float64Array(BINS),r3=new Float64Array(BINS);
+    for(let i=0;i<BINS;i++){r1[i]=Math.max(o[i],a1[i]);r2[i]=Math.max(r1[i],a2[i]);r3[i]=Math.max(r2[i],a3[i])}
+    spread[i1]=r1;spread[i2]=r2;spread[i3]=r3;
+    spread[spos]=o;spos=(spos+1)%RB;sn_++;
+    if(sn_<46)continue;
+    /* peak recognition */
+    const f46=ffts[md(fpos-46,RB)],s49=spread[md(spos-49,RB)];
+    for(let b=10;b<1015;b++){
+      const v=f46[b];
+      if(!(v>=1/64&&v>=s49[b-1]))continue;
+      let mx=0;for(const d of NB1)mx=Math.max(s49[b+d],mx);
+      if(!(v>mx))continue;
+      let mx2=mx;for(const d of NB2)mx2=Math.max(spread[md(spos+d,RB)][b-1],mx2);
+      if(!(v>mx2))continue;
+      const fftNum=sn_-46,lg=x=>Math.log(Math.max(1/64,x))*1477.3+6144;
+      const m=lg(v),mb=lg(f46[b-1]),ma=lg(f46[b+1]),v1=m*2-mb-ma;
+      if(!(v1>0))continue;
+      const corr=b*64+(ma-mb)*32/v1,hz=corr*(16000/2/1024/64);
+      let band;
+      if(hz>250&&hz<520)band=0;else if(hz>520&&hz<1450)band=1;else if(hz>1450&&hz<3500)band=2;else continue;
+      bands[band].push([fftNum,Math.trunc(m),Math.trunc(corr)]);
+    }
+  }
+  /* binary message */
+  const parts=[];let clen=0;
+  bands.forEach((pk,band)=>{
+    if(!pk.length)return;
+    const bytes=[];let prev=0;
+    const u32=x=>bytes.push(x&255,(x>>>8)&255,(x>>>16)&255,(x>>>24)&255),u16=x=>bytes.push(x&255,(x>>>8)&255);
+    for(const[fnum,mag,bin]of pk){if(fnum-prev>=255){bytes.push(255);u32(fnum);prev=fnum}bytes.push(fnum-prev);u16(mag);u16(bin);prev=fnum}
+    const pad=(4-bytes.length%4)%4,blk=new Uint8Array(8+bytes.length+pad),dv=new DataView(blk.buffer);
+    dv.setUint32(0,0x60030040+band,true);dv.setUint32(4,bytes.length,true);blk.set(bytes,8);
+    parts.push(blk);clen+=blk.length;
+  });
+  const out=new Uint8Array(48+8+clen),dv=new DataView(out.buffer);
+  dv.setUint32(0,0xcafe2580,true);dv.setUint32(8,clen+8,true);dv.setUint32(12,0x94119c00,true);
+  dv.setUint32(28,3<<27,true);dv.setUint32(40,Math.trunc(processed+16000*0.24),true);dv.setUint32(44,(15<<19)+0x40000,true);
+  dv.setUint32(48,0x40000000,true);dv.setUint32(52,clen+8,true);
+  let off=56;for(const b of parts){out.set(b,off);off+=b.length}
+  let c=~0;for(let i=8;i<out.length;i++){c^=out[i];for(let k=0;k<8;k++)c=(c>>>1)^(0xEDB88320&-(c&1))}
+  dv.setUint32(4,(~c)>>>0,true);
+  let bin='';for(let i=0;i<out.length;i+=8192)bin+=String.fromCharCode.apply(null,out.subarray(i,i+8192));
+  return{uri:'data:audio/vnd.shazam.sig;base64,'+btoa(bin),samplems:Math.trunc(processed/16000*1000)};
+}
+
+/* the recording, as 16 kHz mono 16-bit samples (what the fingerprint needs) */
+async function toPcm16k(blob){
+  const AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+  let buf;try{buf=await ac.decodeAudioData(await blob.arrayBuffer())}finally{ac.close().catch(()=>{})}
+  const oc=new OfflineAudioContext(1,Math.max(1,Math.ceil(buf.duration*16000)),16000),src=oc.createBufferSource();
+  src.buffer=buf;src.connect(oc.destination);src.start();
+  const r=(await oc.startRendering()).getChannelData(0),pcm=new Int16Array(r.length);
+  let peak=0;for(let i=0;i<r.length;i++)peak=Math.max(peak,Math.abs(r[i]));
+  const g=peak>0&&peak<.5?.5/peak:1; /* quiet room: bring the level up a little */
+  for(let i=0;i<r.length;i++)pcm[i]=Math.max(-32768,Math.min(32767,Math.round(r[i]*g*32767)));
+  return pcm;
+}
+/* Shazam's answer → the same shape Rizo uses for every result */
+function shzNorm(j){
+  const t=j&&j.track;if(!t)return null;
+  const meta=((t.sections||[]).find(x=>x.type==='SONG')||{}).metadata||[];
+  const find=re=>(meta.find(m=>re.test(m.title||''))||{}).text||'';
+  const provs=(t.hub&&t.hub.providers)||[],acts=[].concat(...((t.hub&&t.hub.options)||[]).map(o=>o.actions||[]));
+  const pUri=type=>{const p=provs.find(x=>x.type===type);return p&&p.actions&&p.actions.find(a=>/^https?:/.test(a.uri||''))?.uri||null};
+  const apple=(acts.find(a=>/music\.apple\.com|itunes\.apple\.com/.test(a.uri||''))||{}).uri||null;
+  const q=encodeURIComponent((t.subtitle||'')+' '+(t.title||''));
+  const lyr=(t.sections||[]).find(x=>x.type==='LYRICS');
+  return{title:t.title||'Sin título',artist:t.subtitle||'',album:find(/album|álbum/i),year:(find(/lanza|released|año|year/i).match(/\d{4}/)||[''])[0],
+    art:(t.images&&(t.images.coverarthq||t.images.coverart))||null,t:Date.now(),lyrics:lyr&&lyr.text&&lyr.text.length?lyr.text.join('\n'):null,
+    links:{song:t.url||null,spotify:pUri('SPOTIFY')||'https://open.spotify.com/search/'+q,apple,yt:'https://music.youtube.com/search?q='+q}};
+}
+async function idShazam(blob){
+  const pcm=await toPcm16k(blob);
+  if(pcm.length<16000*2)throw new Error('corto');
+  const sg=shazamSig(pcm);
+  const r=await RZ.shazam({uri:sg.uri,samplems:sg.samplems,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Mexico_City'});
+  if(r.status>=400)throw new Error('http '+r.status);
+  const j=JSON.parse(r.body);
+  return j.matches&&j.matches.length?shzNorm(j):false; /* false = listened fine, but no match */
+}
 const ID={rec:null,stream:null,ctx:null,an:null,raf:0,busy:false,timer:0,cancel:false,resume:false};
 const ID_MSG={idle:'Toca para escuchar',listen:'Escuchando…',think:'Buscando la canción…'};
 function idState(st,msg,sub){
@@ -2084,7 +2196,7 @@ function idState(st,msg,sub){
   $('idSub').textContent=sub!=null?sub:st==='listen'?'Acerca el teléfono a la música. Toca otra vez para cancelar.':st==='think'?'Un momento…':st==='idle'?'Acerca el teléfono a la música.':'';
 }
 function openId(auto){
-  $('menusheet').hidden=true;$('idsheet').hidden=false;
+  $('menusheet').hidden=true;$('idsheet').hidden=false;if(NATIVE)$('idSet').hidden=true;
   if(!$('idLogo').firstChild)$('idLogo').innerHTML=logoSVG(true);
   $('idTok').value=store.get('rizo-audd','');renderIdHist();
   if(!ID.busy){idState('idle');if(auto)idListen()}
@@ -2130,6 +2242,12 @@ async function idListen(){
 const blobB64=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=ko;r.readAsDataURL(b)});
 async function idSend(blob){
   const tok=store.get('rizo-audd','').trim();let j;
+  if(RZ&&RZ.shazam){
+    let r;try{r=await idShazam(blob)}catch(e){r=null}
+    if(r===false){idState('idle','No la reconocí','Acércate a la música e inténtalo de nuevo.');return}
+    if(r){if(!r.art)r.art=await idArt(r);idSave(r);return}
+    if(!tok){idState('idle','No pude conectarme',navigator.onLine===false?'Necesitas internet para reconocer canciones.':'Inténtalo de nuevo en un momento.');return}
+  }
   try{
     if(RZ){const r=await RZ.recognize({audio:await blobB64(blob),mime:blob.type||'audio/webm',token:tok});j=JSON.parse(r.body)}
     else{const fd=new FormData();if(tok)fd.append('api_token',tok);fd.append('return','apple_music,spotify');fd.append('file',blob,'muestra.'+(/mp4/.test(blob.type)?'m4a':/ogg/.test(blob.type)?'ogg':'webm'));j=await (await fetch('https://api.audd.io/',{method:'POST',body:fd})).json()}
@@ -2143,6 +2261,9 @@ async function idSend(blob){
   if(!j.result){idState('idle','No la reconocí','Acércate a la música e inténtalo de nuevo.');return}
   const r=idNorm(j.result);
   if(!r.art)r.art=await idArt(r);
+  idSave(r);
+}
+function idSave(r){
   const H=store.get('rizo-heard',[]).filter(x=>!(normS(x.title)===normS(r.title)&&normS(x.artist)===normS(r.artist)));
   H.unshift(r);store.set('rizo-heard',H.slice(0,30));
   idShow(r);renderIdHist();
@@ -2165,7 +2286,7 @@ function idShow(r){
   idState('done','¡La encontré!','');
 }
 async function idLyrics(r){
-  const box=$('idLyr');box.hidden=false;box.textContent='Buscando la letra…';
+  const box=$('idLyr');box.hidden=false;if(r.lyrics){box.textContent=r.lyrics;return}box.textContent='Buscando la letra…';
   const clean=x=>(x||'').replace(/^\[[^\]]*\]\s?/gm,'').trim();
   try{
     let j=await fetch(`${LR}/get?artist_name=${encodeURIComponent(r.artist)}&track_name=${encodeURIComponent(r.title)}`).then(x=>x.ok?x.json():null);

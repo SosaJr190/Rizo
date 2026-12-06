@@ -1,5 +1,11 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.3.0
+- **Reconocer canciones sin clave ni límite** (en la app de Android): Rizo calcula en el teléfono la
+  huella del audio con el algoritmo abierto de SongRec/ShazamIO y la consulta al servicio de Shazam.
+  Es un servicio no oficial: puede cambiar sin aviso y la Play Store podría objetarlo.
+  La versión web sigue usando AudD (un navegador no puede consultar a Shazam).
+
 ## Hecho en la versión 1.2.1 (6/12/2026)
 - **Todas las canciones siguen sonando con la app cerrada**, también las agregadas a mano y las de ejemplo:
   Rizo guarda una copia propia (una sola vez, en segundo plano) que reproduce el reproductor nativo.
