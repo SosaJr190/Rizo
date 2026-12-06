@@ -36,7 +36,8 @@ final class RizoPlayer {
 
     static final class Item {
         String k;
-        long id;
+        long id = -1;
+        String path;
         String title = "";
         String artist = "";
         double s;
@@ -279,6 +280,7 @@ final class RizoPlayer {
     }
 
     private Uri uriOf(Item it) {
+        if (it.path != null && !it.path.isEmpty()) return Uri.fromFile(new java.io.File(it.path));
         Uri coll = Build.VERSION.SDK_INT >= 29
             ? MediaStore.Audio.Media.getContentUri(MediaStore.VOLUME_EXTERNAL)
             : MediaStore.Audio.Media.EXTERNAL_CONTENT_URI;

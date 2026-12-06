@@ -1,6 +1,10 @@
 # Pendientes de Rizo
 
-## Hecho en la versión 1.2.0 (6/12/2026)
+## Hecho en la versión 1.2.1 (6/12/2026)
+- **Todas las canciones siguen sonando con la app cerrada**, también las agregadas a mano y las de ejemplo:
+  Rizo guarda una copia propia (una sola vez, en segundo plano) que reproduce el reproductor nativo.
+
+## Hecho en la versión 1.2.0
 - **La música sigue sonando al cerrar la app.** El audio de las canciones del teléfono lo reproduce
   un reproductor nativo de Android (`RizoPlayer.java`) que vive fuera de la ventana de la app.
   Sigue la cola, repetir, aleatorio, saltar silencios y el ecualizador aunque la app esté cerrada.

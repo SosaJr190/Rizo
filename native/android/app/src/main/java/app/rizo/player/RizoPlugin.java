@@ -205,7 +205,9 @@ public class RizoPlugin extends Plugin {
                 org.json.JSONObject o = arr.getJSONObject(i);
                 RizoPlayer.Item it = new RizoPlayer.Item();
                 it.k = o.getString("k");
-                it.id = o.getLong("id");
+                it.id = o.optLong("id", -1);
+                String path = o.optString("path", "");
+                it.path = path.isEmpty() ? null : path;
                 it.title = o.optString("title", "");
                 it.artist = o.optString("artist", "");
                 it.s = o.optDouble("s", 0);
@@ -314,6 +316,50 @@ public class RizoPlugin extends Plugin {
     @PluginMethod
     public void playerState(PluginCall call) {
         onMain(() -> call.resolve(playerState(player(), "state")));
+    }
+
+    // ---------- canciones agregadas a mano: copia propia de Rizo para el reproductor nativo ----------
+
+    private java.io.File songFile(String name) {
+        java.io.File dir = new java.io.File(getContext().getFilesDir(), "songs");
+        if (!dir.exists()) dir.mkdirs();
+        String safe = name.replaceAll("[^A-Za-z0-9._-]", "_");
+        if (safe.length() > 120) safe = safe.substring(safe.length() - 120);
+        return new java.io.File(dir, safe);
+    }
+
+    @PluginMethod
+    public void fileInfo(PluginCall call) {
+        java.io.File f = songFile(call.getString("name", "x"));
+        JSObject r = new JSObject();
+        r.put("path", f.getAbsolutePath());
+        r.put("exists", f.exists());
+        r.put("size", f.exists() ? f.length() : 0);
+        call.resolve(r);
+    }
+
+    /** Escribe un trozo (base64) del archivo; el primero con append=false lo crea de nuevo. */
+    @PluginMethod
+    public void fileWrite(PluginCall call) {
+        java.io.File f = songFile(call.getString("name", "x"));
+        boolean append = call.getBoolean("append", false);
+        try (java.io.FileOutputStream o = new java.io.FileOutputStream(f, append)) {
+            o.write(Base64.decode(call.getString("data", ""), Base64.DEFAULT));
+            JSObject r = new JSObject();
+            r.put("path", f.getAbsolutePath());
+            r.put("size", f.length());
+            call.resolve(r);
+        } catch (Exception e) {
+            call.reject("No se pudo guardar la canción: " + e.getMessage());
+        }
+    }
+
+    @PluginMethod
+    public void fileDelete(PluginCall call) {
+        java.io.File f = songFile(call.getString("name", "x"));
+        JSObject r = new JSObject();
+        r.put("deleted", f.exists() && f.delete());
+        call.resolve(r);
     }
 
     // ---------- isla sobre la cámara fuera de la app ----------

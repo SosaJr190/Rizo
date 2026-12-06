@@ -1111,7 +1111,7 @@ $('sheetX').onclick=closeSheet;
 $('pickFiles').onclick=()=>{closeSheet();$('file').click()};
 $('scanDir').onclick=scanFolder;
 try{navigator.storage?.persist?.()}catch(e){}
-const libReady=dbAll().then(async rows=>{if(rows&&rows.length){rows.filter(r=>{if(r.native){nativeRows.set(r.k,r);return false}return!!r.blob}).sort((a,b)=>a.added-b.added).forEach(r=>addTrack(r.blob,r.name,r.k,r.dur,r.artist,r.size,r));ctxIds=tracks.map(t=>t.id)}if(NATIVE){await nativeLibrary(true);await nativeAttach()}restoreSession();if(!byId(cur)&&tracks.length)load(tracks[0].id);render();importInbox();checkWatched(false)}).catch(()=>{});
+const libReady=dbAll().then(async rows=>{if(rows&&rows.length){rows.filter(r=>{if(r.native){nativeRows.set(r.k,r);return false}return!!r.blob}).sort((a,b)=>a.added-b.added).forEach(r=>addTrack(r.blob,r.name,r.k,r.dur,r.artist,r.size,r));ctxIds=tracks.map(t=>t.id)}if(NATIVE){await nativeLibrary(true);await nativeAttach();setTimeout(exportAll,4000)}restoreSession();if(!byId(cur)&&tracks.length)load(tracks[0].id);render();importInbox();checkWatched(false)}).catch(()=>{});
 $('file').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';addFiles(f,false)});
 $('dir').addEventListener('change',e=>{const f=[...e.target.files];e.target.value='';if(f.length)showScan('Buscando canciones…',f.filter(isAudio).length,0);addFiles(f,true)});
 let dragN=0;
@@ -1484,7 +1484,7 @@ async function analyzeTrim(t){
     t.env={r:R,lv:norm(lv),bs:norm(bs)};
   }catch(e){t.trim={s:0,e:0};t.env=null}
   t.anDone=true;
-  if(NATIVE&&t.native&&t.trim)RZ.playerTrim({k:t.k,s:t.trim.s||0,e:t.trim.e||0}).catch(()=>{});
+  if(NATIVE&&t.trim)RZ.playerTrim({k:kOf(t),s:t.trim.s||0,e:t.trim.e||0}).catch(()=>{});
   if(t.k)dbTx('readwrite',s=>{const g=s.get(t.k);g.onsuccess=()=>{if(g.result){g.result.trim=t.trim;g.result.env=t.env;g.result.anv=2;s.put(g.result)}}});
 }
 function applyStartTrim(late){
@@ -1876,8 +1876,8 @@ function nativeMedia(){
   if(!RZ)return;const t=byId(cur);if(!t)return;
   if(au.native&&au.native.on){
     nativeSyncQueue();
-    const sig=t.k+'|'+t.title+'|'+t.artist+'|'+(t.cover||'').length+'|'+(t.pal?JSON.stringify(t.pal[0]):'');
-    if(sig!==nativeMetaSig){nativeMetaSig=sig;const pl=t.pal||hpal(t.hue);RZ.playerMeta({k:t.k,title:t.title,artist:t.artist,art:t.cover&&t.cover.startsWith('data:')?t.cover:null,a:hslHex(pl[0]),b:hslHex(pl[1]||pl[0])}).catch(()=>{})}
+    const sig=kOf(t)+'|'+t.title+'|'+t.artist+'|'+(t.cover||'').length+'|'+(t.pal?JSON.stringify(t.pal[0]):'');
+    if(sig!==nativeMetaSig){nativeMetaSig=sig;const pl=t.pal||hpal(t.hue);RZ.playerMeta({k:kOf(t),title:t.title,artist:t.artist,art:t.cover&&t.cover.startsWith('data:')?t.cover:null,a:hslHex(pl[0]),b:hslHex(pl[1]||pl[0])}).catch(()=>{})}
     return;
   }
   RZ.updateMedia({title:t.title,artist:t.artist,art:t.cover&&t.cover.startsWith('data:')?t.cover:null,playing:!au.paused,position:au.currentTime||0,duration:(isFinite(au.duration)&&au.duration)||t.dur||0}).catch(()=>{});
@@ -1901,6 +1901,28 @@ if(NATIVE){
 /* ---------- Android app: native player. The music lives outside the app window, so it keeps
    playing when the app is closed; the interface is its remote control. ---------- */
 let nativeMetaSig='';
+/* every song can be played by the native player: phone songs directly, songs added by hand and the
+   samples from a private copy that Rizo keeps (made once, in the background) */
+const kOf=t=>t.k||('demo:'+t.title);
+const nativeOK=t=>!!t&&((t.native&&t.msid!=null)||!!t.npath);
+const canNative=t=>!!t&&(nativeOK(t)||(!t.native&&/^blob:/.test(t.url||'')));
+function npName(t){const ext=((t.fname||'').match(/\.([a-z0-9]{2,5})$/i)||[,'wav'])[1].toLowerCase();return kOf(t).replace(/[^A-Za-z0-9._-]/g,'_')+'.'+ext}
+const npBusy=new Map();
+function exportTrack(t){
+  if(t.npath)return Promise.resolve(true);
+  if(npBusy.has(t))return npBusy.get(t);
+  const pr=(async()=>{
+    try{
+      const name=npName(t),blob=t.blob||await fetch(t.url).then(r=>r.blob());
+      const info=await RZ.fileInfo({name});
+      if(!(info.exists&&info.size===blob.size)){const CH=768*1024;for(let o=0;o<blob.size;o+=CH)await RZ.fileWrite({name,data:await blobB64(blob.slice(o,o+CH)),append:o>0})}
+      t.npath=info.path;return true;
+    }catch(e){return false}finally{npBusy.delete(t)}
+  })();
+  npBusy.set(t,pr);return pr;
+}
+let exporting=false;
+async function exportAll(){if(exporting)return;exporting=true;try{for(const t of tracks.slice()){if(canNative(t)&&!nativeOK(t)){await exportTrack(t);await new Promise(r=>setTimeout(r,150))}}}finally{exporting=false}}
 function hslHex(c){
   if(!c)return'#3d5afe';const h=c.h,s=Math.min(c.s,90)/100,l=Math.min(Math.max(c.l,45),68)/100;
   const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));
@@ -1927,20 +1949,26 @@ function nativeAudio(real){
     get muted(){return S.on?S.muted:real.muted},
     set muted(m){S.muted=!!m;real.muted=!!m;P().playerCmd({cmd:'volume',value:m?0:S.vol}).catch(()=>{})},
     get playbackRate(){return 1},set playbackRate(v){},
-    get src(){return S.on?((tracks.find(x=>x.k===S.k)||{}).url||''):real.src},
+    get src(){return S.on?((tracks.find(x=>kOf(x)===S.k)||{}).url||''):real.src},
     set src(u){
       const t=tracks.find(x=>x.url===u);
-      if(t&&t.native&&t.msid!=null){
+      if(canNative(t)){
         real.pause();if(real.getAttribute('src'))real.removeAttribute('src');
-        if(S.on&&S.k===t.k)return; /* the native player is already on this song (it moved on by itself) */
-        S.on=true;S.k=t.k;S.playing=false;S.pos=0;S.at=performance.now();S.dur=t.dur||0;S.ready=0;retick();
-        nativeQueue(t,'load');fire('loadstart');
+        const k=kOf(t);
+        if(S.on&&S.k===k)return; /* the native player is already on this song (it moved on by itself) */
+        S.on=true;S.k=k;S.playing=false;S.want=false;S.pos=0;S.at=performance.now();S.dur=t.dur||0;S.ready=0;retick();
+        const go=()=>{if(S.k!==k)return;S.loading=false;nativeQueue(t,'load',S.want)};
+        if(nativeOK(t)){S.loading=false;go()}
+        else{S.loading=true;exportTrack(t).then(ok=>{if(S.k!==k)return;if(ok){go();return}
+          /* could not copy it: play it inside the app as before */
+          S.loading=false;S.on=false;S.k=null;const w=S.want;S.playing=false;retick();real.src=u;if(w)real.play().catch(()=>{})})}
+        fire('loadstart');
       }else{off();real.src=u}
     },
     removeAttribute(a){if(a==='src')off();real.removeAttribute(a)},
     getAttribute:a=>a==='src'&&S.on?'native':real.getAttribute(a),
-    play(){if(!S.on)return real.play();S.playing=true;S.at=performance.now();P().playerCmd({cmd:'play'}).catch(()=>{});fire('play');retick();return Promise.resolve()},
-    pause(){if(!S.on){real.pause();return}if(!S.playing)return;S.pos=pos();S.playing=false;P().playerCmd({cmd:'pause'}).catch(()=>{});fire('pause');retick()},
+    play(){if(!S.on)return real.play();S.playing=true;S.want=true;S.at=performance.now();if(!S.loading)P().playerCmd({cmd:'play'}).catch(()=>{});fire('play');retick();return Promise.resolve()},
+    pause(){if(!S.on){real.pause();return}if(!S.playing)return;S.pos=pos();S.playing=false;S.want=false;if(!S.loading)P().playerCmd({cmd:'pause'}).catch(()=>{});fire('pause');retick()},
     load(){if(!S.on)real.load()},
     canPlayType:m=>real.canPlayType(m),
     addEventListener:(a,b,c)=>T.addEventListener(a,b,c),removeEventListener:(a,b,c)=>T.removeEventListener(a,b,c)
@@ -1948,27 +1976,27 @@ function nativeAudio(real){
 }
 /* the queue the native player follows on its own when the app is closed: the songs of the phone, in the app's order */
 function nativeList(t){
-  const list=(ctxIds.length?ctxIds:tracks.map(x=>x.id)).map(byId).filter(x=>x&&x.native&&x.msid!=null);
+  const list=(ctxIds.length?ctxIds:tracks.map(x=>x.id)).map(byId).filter(nativeOK);
   return list.includes(t)?list:[t];
 }
 function nativeQueue(t,mode,play){
-  const S=au.native,list=nativeList(t),sig=list.map(x=>x.k).join('|'),idx=list.indexOf(t);
+  const S=au.native,list=nativeList(t),sig=list.map(kOf).join('|'),idx=list.indexOf(t);
   if(mode==='load'&&sig===S.qsig){RZ.playerCmd({cmd:'jump',value:idx,play:!!play,pos:0}).catch(()=>{});return}
   if(mode==='sync'&&sig===S.qsig)return;
   S.qsig=sig;
-  const o={items:list.map(x=>({k:x.k,id:x.msid,title:x.title||'',artist:x.artist||'',s:(x.trim&&x.trim.s)||0,e:(x.trim&&x.trim.e)||0})),index:idx,position:0,repeat,shuffle,silence:silOn()};
+  const o={items:list.map(x=>({k:kOf(x),id:x.native?x.msid:-1,path:x.npath||'',title:x.title||'',artist:x.artist||'',s:(x.trim&&x.trim.s)||0,e:(x.trim&&x.trim.e)||0})),index:idx,position:0,repeat,shuffle,silence:silOn()};
   if(mode==='load')o.play=!!play;
   RZ.playerSet(o).catch(()=>{});
 }
-function nativeSyncQueue(){const S=au.native,t=byId(cur);if(S&&S.on&&t&&t.native&&t.k===S.k)nativeQueue(t,'sync')}
+function nativeSyncQueue(){const S=au.native,t=byId(cur);if(S&&S.on&&!S.loading&&nativeOK(t)&&kOf(t)===S.k)nativeQueue(t,'sync')}
 function nativeModeSync(){if(RZ)RZ.playerMode({repeat,shuffle,silence:silOn()}).catch(()=>{})}
 /* events from the native player: play/pause from the notification, the island or the headphones, next song, position */
 function nativePlayerEvent(e){
   const S=au.native;if(!S||!e)return;
   if(!e.k){if(S.on&&(e.type==='stop')){S.on=false;S.playing=false;S.k=null;S.qsig='';S.retick();au.fire('pause')}return}
   if(e.k!==S.k){
-    const t=tracks.find(x=>x.k===e.k);if(!t)return;
-    S.on=true;S.k=t.k;S.ready=0;S.dur=e.duration||t.dur||0;load(t.id);
+    const t=tracks.find(x=>kOf(x)===e.k);if(!t)return;
+    S.on=true;S.k=e.k;S.ready=0;S.dur=e.duration||t.dur||0;load(t.id);
     recent=[t.id,...recent.filter(x=>x!==t.id)].slice(0,20);
   }
   if(!S.on)return;
@@ -1984,8 +2012,8 @@ function nativePlayerEvent(e){
 async function nativeAttach(){
   let st=null;try{st=await RZ.playerState()}catch(e){}
   if(!st||!st.k)return false;
-  const t=tracks.find(x=>x.k===st.k);if(!t)return false;
-  const S=au.native;S.on=true;S.k=t.k;S.qsig='';
+  const t=tracks.find(x=>kOf(x)===st.k);if(!t)return false;
+  const S=au.native;S.on=true;S.k=st.k;S.qsig='';
   S.playing=!!st.playing;S.pos=st.position||0;S.at=performance.now();S.dur=st.duration||t.dur||0;S.ready=S.dur?1:0;
   if(typeof st.repeat==='number'&&st.repeat!==repeat){while(repeat!==st.repeat)act.rep()}
   if(typeof st.shuffle==='boolean'&&st.shuffle!==shuffle)act.shuf();
@@ -2014,6 +2042,7 @@ if(NATIVE){
   RZ.playerEq({on:!!eq.on,gains:eq.g.map(Number)}).catch(()=>{});
   nativeModeSync();
   setInterval(nativeSyncQueue,3000);
+  setInterval(()=>{if(tracks.some(t=>canNative(t)&&!nativeOK(t)))exportAll()},20000);
   $('ovOpt').onclick=async()=>{
     const st=await ovRefresh();if(!st)return;
     if(!st.granted){$('setsheet').hidden=true;ovExplain();return}
