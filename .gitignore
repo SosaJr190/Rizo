@@ -9,3 +9,7 @@ native/android/app/build/
 native/android/local.properties
 native/android/capacitor-cordova-android-plugins/build/
 native/android/app/src/main/assets/public/
+
+# Llave de firma: no se sube a GitHub
+*.keystore
+*.jks
