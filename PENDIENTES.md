@@ -1,5 +1,8 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.6.3
+- «Continuar escuchando» en una sola línea; sin «te quedaste en»; título y artista se cortan con «…» en vez de desbordarse.
+
 ## Hecho en la versión 1.6.2
 - El botón «Reconocer» del panel rápido (y su notificación) usa el mismo símbolo del botón de la app.
 - El saludo usa Archivo ancha (la letra del logotipo): palabra ligera + palabra gruesa.

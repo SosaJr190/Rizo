@@ -491,6 +491,8 @@ html.calm #hello::after{animation:none}
 .hwel .lacts{align-items:center;gap:16px}
 .hcont{border-radius:8px;background:linear-gradient(120deg,color-mix(in srgb,var(--p1) 20%,var(--pan2)),var(--pan2) 70%);border:1px solid #ffffff10}
 .hcont b{font-size:22px}
+.hcont .k,.hcont b,.hcont .ta{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hcont .k{letter-spacing:.08em}
 .sheet{border-radius:14px 14px 0 0}
 .sheet h3{font-size:26px}
 .opt{border-radius:10px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
@@ -1832,7 +1834,7 @@ function renderHome(){
   const sec=(title,list)=>list.length?`<h2 class="hsec">${title}</h2><div class="hscroll" data-list="${list.map(x=>x.id).join(',')}">${list.map(card).join('')}</div>`:'';
   let html='';
   if(t&&hasLast){
-    html+=`<button class="hcont" id="hcont"><img src="${t.cover}" alt=""><span style="min-width:0;flex:1"><span class="k">${au.paused?'Continuar escuchando':'Sonando ahora'}</span><b>${esc(t.title)}</b><span class="ta">${esc(t.artist)}${pos>1?' · te quedaste en '+fmt(pos):''}</span><span class="hbar"><i id="hbarI" style="width:${dur?Math.min(100,pos/dur*100):0}%"></i></span></span><span class="pp" aria-hidden="true"><svg viewBox="0 0 24 24" class="pico">${au.paused?'<path d="M8 5v14l11-7z"/>':'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'}</svg></span></button>`;
+    html+=`<button class="hcont" id="hcont"><img src="${t.cover}" alt=""><span style="min-width:0;flex:1"><span class="k">${au.paused?'Continuar escuchando':'Sonando ahora'}</span><b>${esc(t.title)}</b><span class="ta">${esc(t.artist)}</span><span class="hbar"><i id="hbarI" style="width:${dur?Math.min(100,pos/dur*100):0}%"></i></span></span><span class="pp" aria-hidden="true"><svg viewBox="0 0 24 24" class="pico">${au.paused?'<path d="M8 5v14l11-7z"/>':'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>'}</svg></span></button>`;
   }else if(!own.length){
     html+=`<div class="hwel"><b>Tu música, sin prisa.</b><p>Escanea la carpeta donde guardas tus canciones; Rizo les pone portada, letra y su propio color.</p><div class="lacts" style="justify-content:flex-start"><button class="lbtn" data-add>Añadir mi música</button><button class="lbtn link" id="hdemo">o escucha los ejemplos</button></div></div>`;
   }
