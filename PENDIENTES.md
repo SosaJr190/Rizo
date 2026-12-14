@@ -1,5 +1,9 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.6.1
+- Bajo el saludo, un trazo corto con un punto (en lugar del rulo).
+- El buscador ya no abre el teclado solo: se abre al tocar el campo.
+
 ## Hecho en la versión 1.6.0
 - **Reconocer encima de cualquier app**: botón «Reconocer» de Rizo en el panel rápido (junto al Wi‑Fi).
   Escucha con el micrófono sin salir de TikTok, Instagram, etc., y avisa con una notificación
