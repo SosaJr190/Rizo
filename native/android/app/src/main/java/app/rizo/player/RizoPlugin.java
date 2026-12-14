@@ -362,37 +362,6 @@ public class RizoPlugin extends Plugin {
         call.resolve(r);
     }
 
-    // ---------- isla sobre la cámara fuera de la app ----------
-
-    @PluginMethod
-    public void overlayStatus(PluginCall call) {
-        JSObject r = new JSObject();
-        r.put("granted", IslandOverlay.permitted(getContext()));
-        r.put("enabled", IslandOverlay.enabled(getContext()));
-        r.put("asked", getContext().getSharedPreferences(IslandOverlay.PREFS, 0).getBoolean("asked", false));
-        call.resolve(r);
-    }
-
-    @PluginMethod
-    public void overlayRequest(PluginCall call) {
-        getContext().getSharedPreferences(IslandOverlay.PREFS, 0).edit().putBoolean("asked", true).apply();
-        try {
-            Intent i = new Intent(android.provider.Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:" + getContext().getPackageName()));
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            getContext().startActivity(i);
-            call.resolve();
-        } catch (Exception e) {
-            call.reject("No se pudo abrir el ajuste");
-        }
-    }
-
-    @PluginMethod
-    public void overlaySet(PluginCall call) {
-        boolean on = call.getBoolean("on", true);
-        getContext().getSharedPreferences(IslandOverlay.PREFS, 0).edit().putBoolean("island", on).putBoolean("asked", true).apply();
-        call.resolve();
-    }
-
     // ---------- reconocer canción (AudD) ----------
 
     /** Envía unos segundos grabados al servicio de reconocimiento y devuelve su respuesta tal cual. */

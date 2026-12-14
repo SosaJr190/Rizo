@@ -25,7 +25,7 @@ import androidx.core.content.ContextCompat;
 /**
  * Servicio de reproducción. Mientras suena música mantiene vivo el reproductor nativo
  * (RizoPlayer) aunque se cierre la app, publica la canción en la notificación y en la
- * pantalla de bloqueo y muestra la isla sobre la cámara cuando la app está en segundo plano.
+ * pantalla de bloqueo (el propio sistema del teléfono muestra ahí lo que suena).
  *
  * Si la canción actual no es del teléfono (un archivo elegido a mano), el audio lo
  * reproduce la app web y aquí solo se reflejan su estado y sus controles (modo "web").
@@ -46,7 +46,6 @@ public class MediaService extends Service implements RizoPlayer.Listener {
     static volatile boolean running = false;
 
     private RizoPlayer player;
-    private IslandOverlay island;
     private MediaSessionCompat session;
     private boolean foreground = false;
     private boolean everForeground = false;
@@ -71,7 +70,6 @@ public class MediaService extends Service implements RizoPlayer.Listener {
         running = true;
         player = RizoPlayer.get(this);
         player.addListener(this);
-        island = new IslandOverlay(this, player);
         session = new MediaSessionCompat(this, "Rizo");
         session.setCallback(
             new MediaSessionCompat.Callback() {
@@ -173,7 +171,6 @@ public class MediaService extends Service implements RizoPlayer.Listener {
             webPosition = intent.getLongExtra("position", 0);
             webDuration = intent.getLongExtra("duration", 0);
         }
-        if (ACTION_VISIBILITY.equals(action)) island.update();
         publish();
         return START_NOT_STICKY;
     }
@@ -285,11 +282,9 @@ public class MediaService extends Service implements RizoPlayer.Listener {
             } catch (SecurityException ignored) {}
         }
         setNoisy(playing);
-        island.update();
     }
 
     private void stopAll() {
-        island.release();
         setNoisy(false);
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
         try {
@@ -314,7 +309,6 @@ public class MediaService extends Service implements RizoPlayer.Listener {
     public void onDestroy() {
         running = false;
         if (player != null) player.removeListener(this);
-        if (island != null) island.release();
         setNoisy(false);
         if (session != null) {
             session.setActive(false);

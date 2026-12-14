@@ -3,6 +3,8 @@ package app.rizo.player;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.WindowManager;
+import android.webkit.WebSettings;
+import android.webkit.WebView;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
@@ -14,16 +16,14 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(RizoPlugin.class);
         super.onCreate(savedInstanceState);
+        fixedLayout();
         immersive();
     }
 
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) {
-            immersive();
-            saveCutout();
-        }
+        if (hasFocus) immersive();
     }
 
     @Override
@@ -38,27 +38,29 @@ public class MainActivity extends BridgeActivity {
         super.onStop();
     }
 
-    /** Guarda dónde está la cámara para que la isla quede justo encima aun con la app cerrada. */
-    private void saveCutout() {
-        if (Build.VERSION.SDK_INT < 28) return;
+    /**
+     * El diseño no cambia con el tamaño de letra ni el zoom del teléfono. Sin esto, si el
+     * teléfono tiene la letra del sistema grande, Android agranda todo el texto de la app y
+     * se desborda como un sitio web que hay que deslizar hacia los lados.
+     */
+    private void fixedLayout() {
         try {
-            android.view.WindowInsets wi = getWindow().getDecorView().getRootWindowInsets();
-            android.view.DisplayCutout dc = wi != null ? wi.getDisplayCutout() : null;
-            android.graphics.Rect best = null;
-            if (dc != null) for (android.graphics.Rect r : dc.getBoundingRects()) if (best == null || r.top < best.top) best = r;
-            if (best != null) {
-                int[] loc = new int[2];
-                getWindow().getDecorView().getLocationOnScreen(loc);
-                best = new android.graphics.Rect(best);
-                best.offset(loc[0], loc[1]);
-            }
-            IslandOverlay.saveCutout(this, best);
+            WebView wv = getBridge().getWebView();
+            WebSettings ws = wv.getSettings();
+            ws.setTextZoom(100);
+            ws.setSupportZoom(false);
+            ws.setBuiltInZoomControls(false);
+            ws.setDisplayZoomControls(false);
+            ws.setUseWideViewPort(true);
+            ws.setLoadWithOverviewMode(false);
+            wv.setInitialScale(0);
+            wv.setHorizontalScrollBarEnabled(false);
         } catch (Exception ignored) {}
     }
 
     /**
-     * La app usa toda la pantalla, incluida la zona de la cámara, para que la isla quede
-     * justo sobre ella. La barra de estado se oculta y reaparece deslizando desde arriba.
+     * La app usa toda la pantalla: la barra de estado se oculta y reaparece deslizando desde
+     * arriba. El contenido respeta la zona de la cámara con los márgenes seguros de la página.
      */
     private void immersive() {
         if (Build.VERSION.SDK_INT >= 28) {

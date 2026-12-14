@@ -10,5 +10,8 @@ html = (dst/'index.html').read_text()
 html, n = re.subn(r"if\('serviceWorker' in navigator\).*?\n", "", html)
 assert n == 1, 'no encontré el registro del service worker'
 html = html.replace('<link rel="manifest" href="manifest.webmanifest">', '')
+# inside the app the page never zooms: it always fits the phone's width
+html = html.replace('content="width=device-width,initial-scale=1,viewport-fit=cover"', 'content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"')
+assert 'user-scalable=no' in html
 (dst/'index.html').write_text(html)
 print('www listo')

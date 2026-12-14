@@ -6,6 +6,10 @@ src = src.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '
 title_end = src.index('</title>') + len('</title>')
 style_start = src.index('<style>'); body_start = src.index('</style>') + len('</style>')
 head = src[title_end:body_start]
+# fonts travel with the app (they work offline and inside the APK)
+import re as _re, shutil
+head, nf = _re.subn(r'<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2[^"]*" rel="stylesheet">', '<link rel="stylesheet" href="fonts/fonts.css">', head)
+assert nf == 1, 'no encontré el enlace de Google Fonts'
 body = src[body_start:]
 page = f'''<!doctype html>
 <html lang="es">
@@ -41,6 +45,9 @@ if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWor
 </html>
 '''
 out = pathlib.Path('docs'); (out/'icons').mkdir(parents=True, exist_ok=True)
+if (out/'fonts').exists(): shutil.rmtree(out/'fonts')
+shutil.copytree('fonts-src', out/'fonts')
+FONTS = ["fonts/fonts.css"] + ["fonts/" + f.name for f in sorted(pathlib.Path('fonts-src').glob('*.woff2'))]
 (out/'index.html').write_text(page)
 (out/'manifest.webmanifest').write_text('''{
   "name": "Rizo — Reproductor de música",
@@ -72,8 +79,8 @@ out = pathlib.Path('docs'); (out/'icons').mkdir(parents=True, exist_ok=True)
   ]
 }
 ''')
-(out/'sw.js').write_text('''const CACHE='rizo-v3';
-const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-64.png'];
+(out/'sw.js').write_text('''const CACHE='rizo-v4';
+const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-64.png','''+','.join(repr(f) for f in FONTS)+'''];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 // songs shared from other apps ("Compartir → Rizo") arrive here as a POST

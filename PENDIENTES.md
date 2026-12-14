@@ -1,5 +1,15 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.4.0
+- **Sin isla en el notch**: se quitó por completo (y el permiso de "mostrar sobre otras apps").
+  Los controles fuera de la app los da el sistema: notificación y pantalla de bloqueo.
+- **La app ya no se abre "como sitio web"**: el tamaño de letra del sistema ya no agranda la interfaz
+  (WebView con textZoom 100, sin zoom ni desplazamiento lateral).
+- **Diseño más humano**: tipografías Fraunces (títulos y letras), Bricolage Grotesque (interfaz) y
+  DM Mono (datos); paleta cálida, grano sutil, subrayado a mano, textos con más voz.
+  Las fuentes van dentro de la app (funcionan sin internet).
+- Por probar en un teléfono real: que se vea a tamaño correcto con letra del sistema grande.
+
 ## Hecho en la versión 1.3.0
 - **Reconocer canciones sin clave ni límite** (en la app de Android): Rizo calcula en el teléfono la
   huella del audio con el algoritmo abierto de SongRec/ShazamIO y la consulta al servicio de Shazam.
@@ -15,14 +25,13 @@
   un reproductor nativo de Android (`RizoPlayer.java`) que vive fuera de la ventana de la app.
   Sigue la cola, repetir, aleatorio, saltar silencios y el ecualizador aunque la app esté cerrada.
   Al reabrir Rizo, la interfaz se une a la canción que está sonando.
-- **La isla del notch solo aparece fuera de la app** (`IslandOverlay.java`): sobre la cámara, con la
+- *(Quitada en 1.4.0)* **La isla del notch solo aparecía fuera de la app** (`IslandOverlay.java`): sobre la cámara, con la
   portada, ondas y progreso; al tocarla se agranda con controles. Pide una vez el permiso
   "Mostrar sobre otras apps". Dentro de la app ya no se muestra.
 - Pausa al desconectar audífonos y al entrar una llamada; la notificación se puede descartar en pausa.
 
 ## Por probar en un teléfono real
 - Cerrar la app desde recientes con música sonando (debe seguir sonando y pasar de canción sola).
-- Posición exacta de la isla sobre la cámara en tu modelo.
 - Algunas marcas (Xiaomi, Huawei, Oppo) cierran apps en segundo plano para ahorrar batería:
   si la música se corta, en Ajustes → Batería pon Rizo en "Sin restricciones".
 
