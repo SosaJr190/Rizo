@@ -3,10 +3,19 @@
 ## Por hacer
 ### Verificar en teléfono (con la 1.10.0)
 - **Reconocer sobre cualquier app** (p. ej. TikTok): el usuario dice que no funciona aún. Revisar el tile del panel rápido + `RecognizeService` en dispositivo real (el usuario cree que quizá ya vio el detalle).
-- **Posible bug de scroll**: no dejaba arrastrar para subir/bajar desde la mitad de la pantalla (había que deslizar desde arriba/abajo). Revisar si el gesto de cerrar el reproductor (`.full` touchstart/touchend) o el scroll del cuerpo está capturando el arrastre vertical. (El usuario cree que ya vio qué era; confirmar.)
+- ~~**Posible bug de scroll**~~ (arreglado en 1.10.1, confirmar en el teléfono): no dejaba arrastrar para subir/bajar desde la mitad de la pantalla (había que deslizar desde arriba/abajo). Revisar si el gesto de cerrar el reproductor (`.full` touchstart/touchend) o el scroll del cuerpo está capturando el arrastre vertical. (El usuario cree que ya vio qué era; confirmar.)
 - **Sonidos**: aún sin probar.
 
 - **Rendimiento en el Motorola G15**: debería detectarse como «Gama baja» (Ajustes → Rendimiento). Confirmar que ya no se traba.
+
+## Hecho en la versión 1.10.1
+- **Arreglado el scroll que no respondía al arrastrar** (desde arriba o desde la mitad de la pantalla): en el teléfono
+  `body{overflow:auto}` y `html,body{overflow-x:hidden}` convertían a body en una caja de scroll sin nada que
+  desplazar, y Chrome se quedaba con el arrastre. Ahora body es `overflow:visible` / `overflow-x:clip` y se desplaza
+  la página entera. Probado con arrastres táctiles a varias alturas (antes 0 px, ahora se mueve en todas).
+- **Descargar desde el panel de reconocimiento**: cuando Rizo encuentra una canción que no está en tu biblioteca,
+  el panel muestra «Descárgala gratis y legal» con Bandcamp, Internet Archive, Jamendo y Free Music Archive, que
+  abren la búsqueda de esa canción en el navegador. También aparece al tocar «Ver en Rizo» en la notificación.
 
 ## Hecho en la versión 1.10.0
 - **Optimización por gama**: Rizo detecta el teléfono (RAM real, frecuencia máxima del procesador, chip y

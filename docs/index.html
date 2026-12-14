@@ -156,7 +156,7 @@ input[type=range]::-moz-range-thumb{width:12px;height:12px;border:0;border-radiu
 .tab:active{transform:scale(.9)}
 .fqbtn{display:none}
 @media(max-width:860px){
-  body{overflow:auto}html,body{height:auto}
+  body{overflow:visible}html,body{height:auto} /* el que se desplaza es la página entera, no body */
   .app{display:block;height:auto;padding:0 0 calc(150px + env(safe-area-inset-bottom,0px))}
   .now,.chips,.dropzone,.thead,.search{display:none}
   body[data-view=search] .search{display:flex}
@@ -366,6 +366,12 @@ html.calm .idbtn path,html.calm .idbtn::before,html.calm .idbtn::after{animation
 .idcard{display:flex;gap:14px;align-items:center;margin-top:18px;padding:12px;border-radius:16px;background:linear-gradient(135deg,#3d5afe33,#22d3ee1f);border:1px solid #3d5afe55}
 .idcard img{width:92px;height:92px;border-radius:12px;object-fit:cover;flex:none;background:var(--pan2)}
 .idcard b{display:block;font:800 19px var(--f-disp);letter-spacing:-.01em;margin:2px 0}
+.iddl{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.iddl h4{margin:0 0 4px;font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mut)}
+.iddl p{margin:0 0 10px;font-size:13px}
+.iddls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.iddls button{display:flex;align-items:center;gap:9px;min-width:0;padding:8px 10px;border-radius:12px;border:0;background:var(--pan2);color:inherit;font:600 13.5px var(--f-ui);text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iddls .lg{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 12px/1 var(--f-disp);color:#fff;background:var(--c)}
 .idcard .k{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:#22d3ee;font-weight:700}
 .idacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .idacts .lbtn{height:40px;padding:0 16px;font-size:14px;text-decoration:none}
@@ -477,7 +483,8 @@ html.calm .eq i{animation:none;height:10px}html.calm .amb i{animation:none}html.
 :root{--bg:#0e0d0c;--pan:#171614;--pan2:#211f1c;--ink:#f2ede4;--mut:#a59e92;--line:#302d29;
   --f-ui:'Geist',system-ui,sans-serif;--f-disp:'Geist',system-ui,sans-serif;--f-mono:'Geist Mono',ui-monospace,Menlo,monospace}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-@media(max-width:860px){html,body{overflow-x:hidden;max-width:100%}}
+/* sin desplazamiento lateral; «clip» en vez de «hidden» para que body no se vuelva una caja de scroll que se roba el arrastre vertical */
+@media(max-width:860px){html{overflow-x:hidden}body{overflow-x:clip;max-width:100%}}
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;background-size:180px}
 h1,.hsec,.sheet h3,.hwel b,.hcont b,.nt h3,.lmsg b,.idcard b{font-weight:600;letter-spacing:-.02em}
 h1{letter-spacing:-.03em}
@@ -2992,8 +2999,9 @@ const idLocal=r=>{const nt=normS(cleanT(r.title)),na=normS(cleanT(r.artist));ret
 function idShow(r){
   const loc=idLocal(r),L=r.links||{},a=(u,txt)=>u?`<a class="lbtn sec" href="${esc(u)}" target="_blank" rel="noopener">${txt}</a>`:'';
   $('idRes').innerHTML=`<div class="idcard"><img src="${esc(r.art||cover(231,r.title,7))}" alt=""><div style="min-width:0"><span class="k">${loc?'Está en tu biblioteca':'Es esta canción'}</span><b>${esc(r.title)}</b><span class="ta" style="display:block">${esc(r.artist)}</span>${r.album?`<span class="ta" style="display:block">${esc(r.album)}${r.year?' · '+esc(r.year):''}</span>`:''}</div></div>
-  <div class="idacts">${loc?`<button class="lbtn" data-idplay="${loc.id}">Reproducir en Rizo</button>`:''}<button class="lbtn ${loc?'sec':''}" id="idLyrB">Ver letra</button>${a(L.spotify,'Spotify')}${a(L.apple,'Apple Music')}${a(L.yt,'YouTube Music')}${a(L.song,'Más plataformas')}</div><div class="idlyr" id="idLyr" hidden></div>`;
+  <div class="idacts">${loc?`<button class="lbtn" data-idplay="${loc.id}">Reproducir en Rizo</button>`:''}<button class="lbtn ${loc?'sec':''}" id="idLyrB">Ver letra</button>${a(L.spotify,'Spotify')}${a(L.apple,'Apple Music')}${a(L.yt,'YouTube Music')}${a(L.song,'Más plataformas')}</div><div class="idlyr" id="idLyr" hidden></div>${loc?'':`<div class="iddl"><h4>Descárgala gratis y legal</h4><p class="ta wrap-t">Busca «${esc(r.title)}» donde los artistas comparten o venden su música. Se abre en tu navegador; lo que descargues aparece solo en tu biblioteca.</p><div class="iddls">${SITES.map((x,i)=>`<button data-idsite="${i}" style="--c:${x.c}"><span class="lg">${x.l}</span>${x.n}</button>`).join('')}</div></div>`}`;
   $('idLyrB').onclick=()=>idLyrics(r);
+  $('idRes').querySelectorAll('[data-idsite]').forEach(b=>b.onclick=()=>{const x=SITES[+b.dataset.idsite];openSite(x.s(encodeURIComponent((r.artist?r.artist.split(/,| feat\.| ft\.| & /i)[0]+' ':'')+r.title)));toast(`Buscando en ${x.n}…`)});
   idState('done','¡La encontré!','');
 }
 async function idLyrics(r){
@@ -3026,14 +3034,15 @@ $('idsheet').addEventListener('click',e=>{if(e.target.closest('[data-close="idsh
 
 /* ---------- Música gratis y legal: sólo enlaces a páginas que ya existen, se abren en el navegador ---------- */
 const SITES=[
-  {n:'Bandcamp',u:'https://bandcamp.com/discover',d:'Compra o baja gratis lo que el artista ofrece a "pon tu precio".',l:'B',c:'#1da0c3'},
-  {n:'Internet Archive',u:'https://archive.org/details/audio',d:'Grabaciones de dominio público y con licencia libre.',l:'IA',c:'#555a66'},
-  {n:'Jamendo',u:'https://www.jamendo.com/start',d:'Música independiente con licencia Creative Commons.',l:'J',c:'#e8453c'},
-  {n:'Free Music Archive',u:'https://freemusicarchive.org/',d:'Biblioteca de música libre organizada por género.',l:'FM',c:'#3d5afe'}];
+  {n:'Bandcamp',u:'https://bandcamp.com/discover',s:q=>'https://bandcamp.com/search?item_type=t&q='+q,d:'Compra o baja gratis lo que el artista ofrece a "pon tu precio".',l:'B',c:'#1da0c3'},
+  {n:'Internet Archive',u:'https://archive.org/details/audio',s:q=>'https://archive.org/search?query='+q+'&and%5B%5D=mediatype%3A%22audio%22',d:'Grabaciones de dominio público y con licencia libre.',l:'IA',c:'#555a66'},
+  {n:'Jamendo',u:'https://www.jamendo.com/start',s:q=>'https://www.jamendo.com/search?q='+q,d:'Música independiente con licencia Creative Commons.',l:'J',c:'#e8453c'},
+  {n:'Free Music Archive',u:'https://freemusicarchive.org/',s:q=>'https://freemusicarchive.org/search?quicksearch='+q,d:'Biblioteca de música libre organizada por género.',l:'FM',c:'#3d5afe'}];
 const ARROW='<svg viewBox="0 0 24 24"><path d="M7 17 17 7M9 7h8v8"/></svg>';
 $('dlSites').innerHTML=SITES.map((x,i)=>`<button class="site" data-site="${i}" style="--c:${x.c}"><span class="lg">${x.l}</span><span style="min-width:0"><b>${x.n}</b><span class="ta wrap-t">${x.d}</span></span>${ARROW}</button>`).join('');
+async function openSite(u){try{if(RZ&&RZ.openWeb)await RZ.openWeb({url:u});else window.open(u,'_blank','noopener')}catch(err){window.open(u,'_blank','noopener')}}
 $('dlSites').onclick=async e=>{const b=e.target.closest('[data-site]');if(!b)return;const x=SITES[+b.dataset.site];
-  try{if(RZ&&RZ.openWeb)await RZ.openWeb({url:x.u});else window.open(x.u,'_blank','noopener')}catch(err){window.open(x.u,'_blank','noopener')}
+  await openSite(x.u);
   $('dlMsg').textContent=NATIVE?`Se abrió ${x.n} en tu navegador. Lo que descargues ahí aparecerá solo en tu biblioteca.`:`Se abrió ${x.n} en otra pestaña. Cuando lo descargues, añádelo con "Añadir canciones".`};
 function openDl(){$('menusheet').hidden=true;closeSheet();$('dlsheet').hidden=false;$('dlMsg').textContent=''}
 $('mDl').onclick=openDl;$('aDl').onclick=openDl;
