@@ -1,5 +1,12 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.7.0
+- Widgets en los tamaños clásicos: Botón 1×1, Mini 2×1, Pequeño 2×2, Barra 4×1, Mediano 4×2 y Grande 4×4.
+  Al ponerlo se elige el estilo (Claro, Oscuro o Transparente); en Android 12+ se cambia después
+  manteniendo presionado el widget. Los tres estilos llevan las ondas animadas, y al estirar o encoger
+  el widget el diseño se adapta solo. Los widgets de la 1.5/1.6 hay que volver a ponerlos.
+- Por probar en un teléfono real: cada tamaño y estilo.
+
 ## Hecho en la versión 1.6.3
 - «Continuar escuchando» en una sola línea; sin «te quedaste en»; título y artista se cortan con «…» en vez de desbordarse.
 

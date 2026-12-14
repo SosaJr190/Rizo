@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_bg_claro">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:paddingStart="8dp" android:paddingEnd="8dp">
+        <ProgressBar android:id="@+id/w_waves" android:layout_width="match_parent" android:layout_height="match_parent" android:indeterminate="true" android:indeterminateOnly="true" android:indeterminateDrawable="@drawable/widget_waves_anim_dark" android:minWidth="10dp" android:maxWidth="2000dp" android:minHeight="10dp" android:maxHeight="400dp" android:alpha="0.4"/>
+            <ImageView android:id="@+id/w_still" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/widget_waves_still_dark" android:visibility="gone" android:importantForAccessibility="no" android:alpha="0.4"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="horizontal" android:gravity="center_vertical" android:padding="8dp">
+        <ImageView android:id="@+id/w_cover" android:layout_width="wrap_content" android:layout_height="match_parent" android:maxWidth="64dp" android:maxHeight="64dp" android:adjustViewBounds="true" android:scaleType="fitCenter" android:src="@drawable/widget_cover_default" android:contentDescription="Portada"/>
+        <FrameLayout android:id="@+id/w_open" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent"/>
+        <FrameLayout android:id="@+id/w_play" android:layout_width="44dp" android:layout_height="44dp" android:contentDescription="Reproducir o pausar">
+            <ImageView android:id="@+id/w_dot" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_dot" android:tint="#3D5AFE" android:importantForAccessibility="no"/>
+            <ImageView android:id="@+id/w_pp" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="12dp" android:src="@drawable/ic_rz_play" android:importantForAccessibility="no"/>
+        </FrameLayout>
+        <ImageView android:id="@+id/w_next" android:layout_width="40dp" android:layout_height="40dp" android:padding="10dp" android:src="@drawable/ic_rz_next" android:tint="#1A1816" android:contentDescription="Siguiente"/>
+    </LinearLayout>
+</FrameLayout>

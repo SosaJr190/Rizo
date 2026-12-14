@@ -40,18 +40,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
-        <receiver android:name=".RizoWidget$Claro" android:label="Rizo · Claro" android:exported="false">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_claro_info" />
-        </receiver>
-        <receiver android:name=".RizoWidget$Oscuro" android:label="Rizo · Oscuro" android:exported="false">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_oscuro_info" />
-        </receiver>
-        <receiver android:name=".RizoWidget$Transparente" android:label="Rizo · Transparente" android:exported="false">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_transparente_info" />
-        </receiver>
         <!-- Reconocer canciones desde el panel rápido, encima de cualquier app -->
         <service
             android:name=".RecognizeService"
@@ -73,6 +61,38 @@
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
             <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
         </service>
+        <receiver android:name=".RizoWidget$S11" android:label="Rizo · Botón 1×1" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_s11_info" />
+        </receiver>
+        <receiver android:name=".RizoWidget$S21" android:label="Rizo · Mini 2×1" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_s21_info" />
+        </receiver>
+        <receiver android:name=".RizoWidget$S22" android:label="Rizo · Pequeño 2×2" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_s22_info" />
+        </receiver>
+        <receiver android:name=".RizoWidget$S41" android:label="Rizo · Barra 4×1" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_s41_info" />
+        </receiver>
+        <receiver android:name=".RizoWidget$S42" android:label="Rizo · Mediano 4×2" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_s42_info" />
+        </receiver>
+        <receiver android:name=".RizoWidget$S44" android:label="Rizo · Grande 4×4" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/w_s44_info" />
+        </receiver>
+        <activity
+            android:name=".WidgetSetupActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
+        </activity>
     </application>
 
     <!-- Permissions -->

@@ -6,6 +6,7 @@ import android.appwidget.AppWidgetProvider;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Bitmap;
 import android.graphics.BitmapShader;
@@ -17,16 +18,21 @@ import android.graphics.Paint;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.os.Build;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
+import android.util.SizeF;
 import android.view.View;
 import android.widget.RemoteViews;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
- * Widgets de Rizo para la pantalla de inicio: claro, oscuro y transparente.
- * El transparente lleva las ondas de la antigua isla: es una animación vectorial que dibuja
- * el propio lanzador, así que se mueve fluida sin que Rizo tenga que mandar cuadro por cuadro.
+ * Widgets de Rizo para la pantalla de inicio, en los tamaños clásicos (1×1, 2×1, 2×2, 4×1, 4×2 y 4×4).
+ * Al ponerlo se elige el estilo: claro, oscuro o transparente. Los tres llevan las ondas de Rizo:
+ * una animación vectorial que dibuja el propio lanzador, así que se mueve fluida sin gastar batería.
+ * Si el widget se agranda o se achica, el diseño cambia solo al que mejor quepa.
  */
 public abstract class RizoWidget extends AppWidgetProvider {
 
@@ -35,32 +41,39 @@ public abstract class RizoWidget extends AppWidgetProvider {
     static final String ACT_NEXT = "app.rizo.player.W_NEXT";
 
     static final int CLARO = 0, OSCURO = 1, TRANSPARENTE = 2;
+    static final String[] THEME_NAMES = { "claro", "oscuro", "transparente" };
 
-    public static class Claro extends RizoWidget {
-        @Override
-        int theme() {
-            return CLARO;
-        }
+    // un proveedor por tamaño: así cada tamaño aparece por separado en la lista de widgets
+    public static class S11 extends RizoWidget {}
+    public static class S21 extends RizoWidget {}
+    public static class S22 extends RizoWidget {}
+    public static class S41 extends RizoWidget {}
+    public static class S42 extends RizoWidget {}
+    public static class S44 extends RizoWidget {}
+
+    private static final Class<?>[] KINDS = { S11.class, S21.class, S22.class, S41.class, S42.class, S44.class };
+
+    // diseños por tamaño, del más chico al más grande: ancho y alto mínimos en dp
+    private static final String[] SIZES = { "s11", "s21", "s41", "s22", "s42", "s44" };
+    private static final float[][] MIN = { { 0, 0 }, { 105, 0 }, { 210, 0 }, { 105, 108 }, { 210, 108 }, { 210, 245 } };
+
+    private static int layout(Context c, int theme, String size) {
+        return c.getResources().getIdentifier("w_" + THEME_NAMES[theme] + "_" + size, "layout", c.getPackageName());
     }
 
-    public static class Oscuro extends RizoWidget {
-        @Override
-        int theme() {
-            return OSCURO;
-        }
+    // ---------- estilo de cada widget ----------
+
+    private static SharedPreferences prefs(Context c) {
+        return c.getSharedPreferences("rizo_widgets", Context.MODE_PRIVATE);
     }
 
-    public static class Transparente extends RizoWidget {
-        @Override
-        int theme() {
-            return TRANSPARENTE;
-        }
+    static int themeOf(Context c, int id) {
+        return prefs(c).getInt("t" + id, OSCURO);
     }
 
-    abstract int theme();
-
-    private static final Class<?>[] KINDS = { Claro.class, Oscuro.class, Transparente.class };
-    private static final int[] LAYOUTS = { R.layout.widget_claro, R.layout.widget_oscuro, R.layout.widget_transparente };
+    static void setTheme(Context c, int id, int theme) {
+        prefs(c).edit().putInt("t" + id, theme).apply();
+    }
 
     // ---------- lo que está sonando (lo pone MediaService) ----------
 
@@ -116,23 +129,42 @@ public abstract class RizoWidget extends AppWidgetProvider {
 
     // ---------- dibujar ----------
 
-    private static int[] ids(Context c, AppWidgetManager m, Class<?> k) {
-        try {
-            return m.getAppWidgetIds(new ComponentName(c, k));
-        } catch (Exception e) {
-            return new int[0];
+    private static int[] allIds(Context c, AppWidgetManager m) {
+        java.util.ArrayList<Integer> out = new java.util.ArrayList<>();
+        for (Class<?> k : KINDS) {
+            try {
+                for (int id : m.getAppWidgetIds(new ComponentName(c, k))) out.add(id);
+            } catch (Exception ignored) {}
         }
+        int[] r = new int[out.size()];
+        for (int i = 0; i < r.length; i++) r[i] = out.get(i);
+        return r;
     }
 
     static void updateAll(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
-        for (int t = 0; t < KINDS.length; t++) {
-            int[] ids = ids(c, m, KINDS[t]);
-            if (ids.length == 0) continue;
-            try {
-                m.updateAppWidget(ids, build(c, t));
-            } catch (Exception ignored) {}
+        for (int id : allIds(c, m)) update(c, m, id);
+    }
+
+    static void update(Context c, AppWidgetManager m, int id) {
+        try {
+            m.updateAppWidget(id, views(c, m, id, false));
+        } catch (Exception ignored) {}
+    }
+
+    /** Android 12+: un diseño por tamaño y el sistema usa el que quepa. Antes: se elige aquí. */
+    private static RemoteViews views(Context c, AppWidgetManager m, int id, boolean progressOnly) {
+        int theme = themeOf(c, id);
+        if (Build.VERSION.SDK_INT >= 31) {
+            Map<SizeF, RemoteViews> map = new HashMap<>();
+            for (int i = 0; i < SIZES.length; i++) map.put(new SizeF(Math.max(1, MIN[i][0]), Math.max(1, MIN[i][1])), build(c, theme, SIZES[i], progressOnly));
+            return new RemoteViews(map);
         }
+        Bundle o = m.getAppWidgetOptions(id);
+        float wdp = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 250), hdp = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 110);
+        String size = SIZES[0];
+        for (int i = 0; i < SIZES.length; i++) if (wdp >= MIN[i][0] && hdp >= MIN[i][1]) size = SIZES[i];
+        return build(c, theme, size, progressOnly);
     }
 
     private static long posNow() {
@@ -155,15 +187,12 @@ public abstract class RizoWidget extends AppWidgetProvider {
     /** Solo la barra de progreso: sin portada, para que sea ligerito. */
     private static void updateProgress(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
-        int pr = prog();
-        for (int t = 0; t < KINDS.length; t++) {
-            int[] ids = ids(c, m, KINDS[t]);
-            if (ids.length == 0) continue;
-            RemoteViews v = new RemoteViews(c.getPackageName(), LAYOUTS[t]);
-            v.setProgressBar(R.id.w_prog, 1000, pr, false);
+        for (int id : allIds(c, m)) {
             try {
-                m.partiallyUpdateAppWidget(ids, v);
-            } catch (Exception ignored) {}
+                m.partiallyUpdateAppWidget(id, views(c, m, id, true));
+            } catch (Exception e) {
+                update(c, m, id);
+            }
         }
     }
 
@@ -172,47 +201,46 @@ public abstract class RizoWidget extends AppWidgetProvider {
         public void run() {
             if (appCtx == null || !playing) return;
             updateProgress(appCtx);
-            h.postDelayed(this, 2000);
+            h.postDelayed(this, 3000);
         }
     };
 
     private static void tick(Context c) {
         appCtx = c.getApplicationContext();
         h.removeCallbacks(ticker);
-        if (playing) h.postDelayed(ticker, 2000);
+        if (playing) h.postDelayed(ticker, 3000);
     }
 
-    private static RemoteViews build(Context c, int theme) {
-        RemoteViews v = new RemoteViews(c.getPackageName(), LAYOUTS[theme]);
+    static RemoteViews build(Context c, int theme, String size, boolean progressOnly) {
+        RemoteViews v = new RemoteViews(c.getPackageName(), layout(c, theme, size));
+        v.setProgressBar(R.id.w_prog, 1000, prog(), false);
+        if (progressOnly) return v;
         v.setTextViewText(R.id.w_title, title);
         v.setTextViewText(R.id.w_artist, artist.isEmpty() ? " " : artist);
-        v.setImageViewBitmap(R.id.w_cover, cover(c));
+        v.setImageViewBitmap(R.id.w_cover, cover());
         v.setImageViewResource(R.id.w_pp, playing ? R.drawable.ic_rz_pause : R.drawable.ic_rz_play);
-        v.setProgressBar(R.id.w_prog, 1000, prog(), false);
 
         int accent = theme == CLARO ? deepen(colA) : colA;
         v.setInt(R.id.w_dot, "setColorFilter", accent);
+        int wc = theme == CLARO ? deepen(colA) : light(colA);
         if (Build.VERSION.SDK_INT >= 31) {
-            v.setColorStateList(R.id.w_prog, "setProgressTintList", ColorStateList.valueOf(theme == TRANSPARENTE ? Color.WHITE : accent));
+            v.setColorStateList(R.id.w_prog, "setProgressTintList", ColorStateList.valueOf(theme == TRANSPARENTE ? Color.WHITE : wc));
+            v.setColorStateList(R.id.w_waves, "setIndeterminateTintList", ColorStateList.valueOf(wc));
         }
-
-        if (theme == TRANSPARENTE) {
-            // sonando: ondas en movimiento; en pausa: ondas quietas y bajitas
-            v.setViewVisibility(R.id.w_waves, playing ? View.VISIBLE : View.GONE);
-            v.setViewVisibility(R.id.w_still, playing ? View.GONE : View.VISIBLE);
-            int wc = light(colA);
-            if (Build.VERSION.SDK_INT >= 31) v.setColorStateList(R.id.w_waves, "setIndeterminateTintList", ColorStateList.valueOf(wc));
-            v.setInt(R.id.w_still, "setColorFilter", wc);
-        }
+        // sonando: ondas en movimiento; en pausa: ondas quietas y bajitas
+        v.setViewVisibility(R.id.w_waves, playing ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.w_still, playing ? View.GONE : View.VISIBLE);
+        v.setInt(R.id.w_still, "setColorFilter", wc);
 
         PendingIntent open = PendingIntent.getActivity(c, 40,
             new Intent(c, MainActivity.class).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_REORDER_TO_FRONT),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         v.setOnClickPendingIntent(R.id.w_open, open);
+        v.setOnClickPendingIntent(R.id.w_cover, open);
         if (active) {
-            v.setOnClickPendingIntent(R.id.w_prev, act(c, theme, ACT_PREV, 41));
-            v.setOnClickPendingIntent(R.id.w_play, act(c, theme, ACT_TOGGLE, 42));
-            v.setOnClickPendingIntent(R.id.w_next, act(c, theme, ACT_NEXT, 43));
+            v.setOnClickPendingIntent(R.id.w_prev, act(c, ACT_PREV, 41));
+            v.setOnClickPendingIntent(R.id.w_play, act(c, ACT_TOGGLE, 42));
+            v.setOnClickPendingIntent(R.id.w_next, act(c, ACT_NEXT, 43));
         } else {
             // sin nada cargado, cualquier botón abre Rizo
             v.setOnClickPendingIntent(R.id.w_prev, open);
@@ -222,19 +250,19 @@ public abstract class RizoWidget extends AppWidgetProvider {
         return v;
     }
 
-    private static PendingIntent act(Context c, int theme, String a, int code) {
-        Intent i = new Intent(c, KINDS[theme]).setAction(a);
-        return PendingIntent.getBroadcast(c, code + theme * 10, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    private static PendingIntent act(Context c, String a, int code) {
+        Intent i = new Intent(c, S42.class).setAction(a);
+        return PendingIntent.getBroadcast(c, code, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     /** Portada cuadrada con esquinas redondeadas; sin portada, el degradado de la canción. */
-    private static Bitmap cover(Context c) {
+    private static Bitmap cover() {
         if (art != null) return art;
-        int s = 168;
-        float r = 26f;
+        int s = 300;
+        float r = 40f;
         Bitmap out = Bitmap.createBitmap(s, s, Bitmap.Config.ARGB_8888);
         Canvas cv = new Canvas(out);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         RectF rf = new RectF(0, 0, s, s);
         if (artSrc != null && !artSrc.isRecycled()) {
             BitmapShader sh = new BitmapShader(artSrc, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP);
@@ -251,7 +279,7 @@ public abstract class RizoWidget extends AppWidgetProvider {
             // la onda de Rizo
             Paint w = new Paint(Paint.ANTI_ALIAS_FLAG);
             w.setStyle(Paint.Style.STROKE);
-            w.setStrokeWidth(9f);
+            w.setStrokeWidth(16f);
             w.setStrokeCap(Paint.Cap.ROUND);
             w.setColor(Color.WHITE);
             android.graphics.Path path = new android.graphics.Path();
@@ -267,17 +295,17 @@ public abstract class RizoWidget extends AppWidgetProvider {
         return out;
     }
 
-    /** Un tono más profundo para que el botón se lea sobre el fondo blanco. */
-    private static int deepen(int col) {
+    /** Un tono más profundo para que se lea sobre el fondo blanco. */
+    static int deepen(int col) {
         float[] hsv = new float[3];
         Color.colorToHSV(col, hsv);
-        hsv[2] = Math.min(hsv[2], 0.72f);
+        hsv[2] = Math.min(hsv[2], 0.68f);
         hsv[1] = Math.max(hsv[1], 0.45f);
         return Color.HSVToColor(hsv);
     }
 
-    /** Un tono claro de la portada para las ondas sobre el fondo de pantalla. */
-    private static int light(int col) {
+    /** Un tono claro de la portada para las ondas sobre fondo oscuro o el fondo de pantalla. */
+    static int light(int col) {
         float[] hsv = new float[3];
         Color.colorToHSV(col, hsv);
         hsv[1] = Math.min(hsv[1], 0.45f);
@@ -291,9 +319,19 @@ public abstract class RizoWidget extends AppWidgetProvider {
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         RizoPlayer p = RizoPlayer.peek();
         if (active && (p == null || (!p.active() && !MediaService.running))) active = false;
-        try {
-            m.updateAppWidget(ids, build(c, theme()));
-        } catch (Exception ignored) {}
+        for (int id : ids) update(c, m, id);
+    }
+
+    @Override
+    public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle o) {
+        update(c, m, id); // se agrandó o se achicó
+    }
+
+    @Override
+    public void onDeleted(Context c, int[] ids) {
+        SharedPreferences.Editor e = prefs(c).edit();
+        for (int id : ids) e.remove("t" + id);
+        e.apply();
     }
 
     @Override

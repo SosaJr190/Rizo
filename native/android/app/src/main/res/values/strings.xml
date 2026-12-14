@@ -4,7 +4,5 @@
     <string name="title_activity_main">Rizo</string>
     <string name="package_name">app.rizo.player</string>
     <string name="custom_url_scheme">app.rizo.player</string>
-    <string name="widget_claro">Rizo en blanco</string>
-    <string name="widget_oscuro">Rizo en negro</string>
-    <string name="widget_transparente">Rizo sin fondo, con ondas animadas</string>
+    <string name="w_desc">Claro, oscuro o transparente, con ondas animadas</string>
 </resources>
