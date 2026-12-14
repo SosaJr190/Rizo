@@ -1,5 +1,8 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.7.1
+- Widgets: sin música usan el azul eléctrico de Rizo; con una canción, el color de su portada. Al detenerse vuelven al azul.
+
 ## Hecho en la versión 1.7.0
 - Widgets en los tamaños clásicos: Botón 1×1, Mini 2×1, Pequeño 2×2, Barra 4×1, Mediano 4×2 y Grande 4×4.
   Al ponerlo se elige el estilo (Claro, Oscuro o Transparente); en Android 12+ se cambia después

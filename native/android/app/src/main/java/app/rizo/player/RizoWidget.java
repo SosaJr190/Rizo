@@ -84,14 +84,15 @@ public abstract class RizoWidget extends AppWidgetProvider {
     private static Bitmap artSrc;
     private static boolean playing = false;
     private static long position = 0, duration = 0, stamp = 0;
-    private static int colA = 0xFF3D5AFE, colB = 0xFF22D3EE;
+    static final int BRAND_A = 0xFF3D5AFE, BRAND_B = 0xFF22D3EE;
+    private static int colA = BRAND_A, colB = BRAND_B;
 
     private static final Handler h = new Handler(Looper.getMainLooper());
     private static Context appCtx;
 
     static void push(Context c, String t, String a, Bitmap bm, boolean isPlaying, long pos, long dur) {
         RizoPlayer p = RizoPlayer.peek();
-        int ca = p != null ? p.colA : 0xFF3D5AFE, cb = p != null ? p.colB : 0xFF22D3EE;
+        int ca = p != null && p.active() ? p.colA : BRAND_A, cb = p != null && p.active() ? p.colB : BRAND_B;
         boolean changed = !active || isPlaying != playing || !eq(t, title) || !eq(a, artist) || bm != artSrc || ca != colA || cb != colB;
         active = true;
         title = t == null || t.isEmpty() ? "Rizo" : t;
@@ -119,6 +120,9 @@ public abstract class RizoWidget extends AppWidgetProvider {
         artSrc = null;
         art = null;
         position = duration = 0;
+        // sin música, el widget vuelve al azul eléctrico de Rizo
+        colA = BRAND_A;
+        colB = BRAND_B;
         h.removeCallbacks(ticker);
         updateAll(c);
     }
