@@ -33,7 +33,6 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 import java.util.Collections;
-import android.app.DownloadManager;
 import android.os.Environment;
 import android.util.Base64;
 import android.webkit.URLUtil;
@@ -322,6 +321,42 @@ public class RizoPlugin extends Plugin {
         if (resume != null) ed.putBoolean("resume", resume);
         ed.apply();
         call.resolve();
+    }
+
+    /** Datos del teléfono para elegir la calidad de animaciones (gama baja / media / alta). */
+    @PluginMethod
+    public void deviceInfo(PluginCall call) {
+        JSObject r = new JSObject();
+        try {
+            android.app.ActivityManager am = (android.app.ActivityManager) getContext().getSystemService(Context.ACTIVITY_SERVICE);
+            android.app.ActivityManager.MemoryInfo mi = new android.app.ActivityManager.MemoryInfo();
+            am.getMemoryInfo(mi);
+            r.put("ramMb", mi.totalMem / (1024 * 1024));
+            r.put("lowRam", am.isLowRamDevice());
+            r.put("memClass", am.getMemoryClass());
+        } catch (Exception ignored) {}
+        int cores = Runtime.getRuntime().availableProcessors();
+        long maxKhz = 0;
+        for (int i = 0; i < Math.max(cores, 8); i++) {
+            try (java.io.BufferedReader br = new java.io.BufferedReader(new java.io.FileReader("/sys/devices/system/cpu/cpu" + i + "/cpufreq/cpuinfo_max_freq"))) {
+                String l = br.readLine();
+                if (l != null) maxKhz = Math.max(maxKhz, Long.parseLong(l.trim()));
+            } catch (Exception ignored) {}
+        }
+        r.put("cores", cores);
+        r.put("maxMhz", maxKhz / 1000);
+        r.put("sdk", Build.VERSION.SDK_INT);
+        r.put("model", Build.MANUFACTURER + " " + Build.MODEL);
+        r.put("hardware", Build.HARDWARE);
+        if (Build.VERSION.SDK_INT >= 31) {
+            r.put("soc", Build.SOC_MODEL);
+            r.put("perfClass", Build.VERSION.MEDIA_PERFORMANCE_CLASS);
+        }
+        try {
+            android.view.Display d = getActivity().getWindowManager().getDefaultDisplay();
+            r.put("hz", Math.round(d.getRefreshRate()));
+        } catch (Exception ignored) {}
+        call.resolve(r);
     }
 
     /** Temporizador para dormir. */
@@ -615,66 +650,20 @@ public class RizoPlugin extends Plugin {
         o.write(("--" + b + "\r\nContent-Disposition: form-data; name=\"" + name + "\"\r\n\r\n" + value + "\r\n").getBytes(StandardCharsets.UTF_8));
     }
 
-    // ---------- descargar un archivo de audio desde un enlace directo ----------
+    // ---------- música gratis y legal: sólo se abren páginas web en el navegador ----------
 
-    /**
-     * Comprueba que el enlace sea un archivo de audio y lo baja a Música/Rizo con el gestor de
-     * descargas de Android. Al terminar, el aviso de audios nuevos lo añade solo a la biblioteca.
-     */
+    /** Abre una página (Bandcamp, Internet Archive, Jamendo, Free Music Archive…) en el navegador del teléfono. Rizo no descarga nada. */
     @PluginMethod
-    public void download(PluginCall call) {
-        final String url = call.getString("url", "");
-        new Thread(() -> {
-            HttpURLConnection c = null;
-            try {
-                c = (HttpURLConnection) new URL(url).openConnection();
-                c.setInstanceFollowRedirects(true);
-                c.setConnectTimeout(15000);
-                c.setReadTimeout(15000);
-                c.setRequestMethod("HEAD");
-                int code = c.getResponseCode();
-                String type = c.getContentType();
-                String disp = c.getHeaderField("Content-Disposition");
-                String finalUrl = c.getURL().toString();
-                if (code >= 400) {
-                    call.reject("El enlace no responde (" + code + ")");
-                    return;
-                }
-                String name = URLUtil.guessFileName(finalUrl, disp, type);
-                String low = name.toLowerCase();
-                boolean audioExt = low.matches(".*\\.(mp3|m4a|aac|flac|ogg|oga|opus|wav|weba|webm)$");
-                boolean audioType = type != null && type.toLowerCase().startsWith("audio/");
-                if (!audioType && !audioExt) {
-                    call.reject("NO_AUDIO");
-                    return;
-                }
-                if (!audioExt) {
-                    String t = type.toLowerCase();
-                    String ext = t.contains("mp4") || t.contains("m4a") || t.contains("aac") ? ".m4a"
-                        : t.contains("ogg") || t.contains("opus") ? ".ogg"
-                        : t.contains("flac") ? ".flac"
-                        : t.contains("wav") ? ".wav"
-                        : t.contains("webm") ? ".webm" : ".mp3";
-                    name = name.replaceAll("\\.[^.]*$", "") + ext;
-                }
-                DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url))
-                    .setTitle(name)
-                    .setDescription("Descargando en Rizo")
-                    .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
-                    .setDestinationInExternalPublicDir(Environment.DIRECTORY_MUSIC, "Rizo/" + name);
-                if (type != null) req.setMimeType(type);
-                DownloadManager dm = (DownloadManager) getContext().getSystemService(Context.DOWNLOAD_SERVICE);
-                long id = dm.enqueue(req);
-                JSObject r = new JSObject();
-                r.put("id", id);
-                r.put("name", name);
-                call.resolve(r);
-            } catch (Exception e) {
-                call.reject("No se pudo descargar: " + e.getMessage());
-            } finally {
-                if (c != null) c.disconnect();
-            }
-        }).start();
+    public void openWeb(PluginCall call) {
+        String url = call.getString("url", "");
+        if (!url.startsWith("https://")) { call.reject("URL no válida"); return; }
+        try {
+            Intent i = new Intent(Intent.ACTION_VIEW, Uri.parse(url)).addCategory(Intent.CATEGORY_BROWSABLE).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            getContext().startActivity(i);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("No hay navegador: " + e.getMessage());
+        }
     }
 
     // ---------- biblioteca del teléfono ----------

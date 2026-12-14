@@ -1,5 +1,31 @@
 # Pendientes de Rizo
 
+## Por hacer
+### Verificar en teléfono (con la 1.10.0)
+- **Reconocer sobre cualquier app** (p. ej. TikTok): el usuario dice que no funciona aún. Revisar el tile del panel rápido + `RecognizeService` en dispositivo real (el usuario cree que quizá ya vio el detalle).
+- **Posible bug de scroll**: no dejaba arrastrar para subir/bajar desde la mitad de la pantalla (había que deslizar desde arriba/abajo). Revisar si el gesto de cerrar el reproductor (`.full` touchstart/touchend) o el scroll del cuerpo está capturando el arrastre vertical. (El usuario cree que ya vio qué era; confirmar.)
+- **Sonidos**: aún sin probar.
+
+- **Rendimiento en el Motorola G15**: debería detectarse como «Gama baja» (Ajustes → Rendimiento). Confirmar que ya no se traba.
+
+## Hecho en la versión 1.10.0
+- **Optimización por gama**: Rizo detecta el teléfono (RAM real, frecuencia máxima del procesador, chip y
+  clase de rendimiento de Android, vía `RZ.deviceInfo`) y elige gama baja / media-baja / media-alta / alta.
+  Por gama cambia: nitidez de los lienzos (1×–2×), cuadros por segundo de las ondas (30/40/60), puntos por onda
+  (cada 8/6/4/3 px) y número de capas. En gama baja y media-baja se apagan las animaciones de fondo (`html.lite`).
+  Siempre: degradados guardados (no se recrean cada cuadro), sólo se dibujan las ondas visibles en pantalla.
+  Si aun así los cuadros salen lentos varios segundos seguidos, baja un escalón solo y lo recuerda.
+  Ajustes → «Rendimiento» para elegir a mano (Automático → baja → media-baja → media-alta → alta).
+  Medido con el procesador frenado ×6: gama alta 25 fps; gama baja 60 fps con menos de la mitad de trabajo.
+- **Música gratis y legal** (antes «Descargar desde un enlace»): Rizo ya no descarga nada. Muestra Bandcamp,
+  Internet Archive, Jamendo y Free Music Archive y los abre en el navegador (`RZ.openWeb`). Lo que se descargue
+  ahí aparece solo en la biblioteca. Se quitó el método nativo `download` (DownloadManager).
+- **Deslizar entre pestañas**: con el dedo a izquierda/derecha se pasa Inicio ↔ Todas ↔ Buscar ↔ Favoritas ↔ Cola.
+  No se activa sobre carruseles, campos de texto, el reproductor abierto ni en las orillas de la pantalla (gesto
+  «atrás» de Android). En páginas de artista/álbum/lista, deslizar a la derecha regresa.
+- **Título del reproductor en una línea**: si no cabe, se desliza en bucle y se desvanece en las orillas;
+  si cabe, se queda quieto. Sólo usa transform (barato).
+
 ## Hecho en la versión 1.9.0
 - **Android Auto**: Rizo aparece en el auto con Favoritas, Recientes, Listas (las inteligentes y tus álbumes),
   Artistas y Todas las canciones; búsqueda y "Ok Google, pon … en Rizo". Al elegir algo en el auto la app adopta esa cola.
