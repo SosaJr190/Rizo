@@ -36,9 +36,9 @@ public class MediaService extends Service implements RizoPlayer.Listener {
     static final String ACTION_SYNC = "app.rizo.player.SYNC";
     static final String ACTION_STOP = "app.rizo.player.STOP";
     static final String ACTION_VISIBILITY = "app.rizo.player.VISIBILITY";
-    private static final String ACTION_PREV = "app.rizo.player.PREV";
-    private static final String ACTION_TOGGLE = "app.rizo.player.TOGGLE";
-    private static final String ACTION_NEXT = "app.rizo.player.NEXT";
+    static final String ACTION_PREV = "app.rizo.player.PREV";
+    static final String ACTION_TOGGLE = "app.rizo.player.TOGGLE";
+    static final String ACTION_NEXT = "app.rizo.player.NEXT";
     private static final String ACTION_CLOSE = "app.rizo.player.CLOSE";
     private static final String CHANNEL = "rizo_playback";
     private static final int NOTIFICATION_ID = 7;
@@ -282,10 +282,12 @@ public class MediaService extends Service implements RizoPlayer.Listener {
             } catch (SecurityException ignored) {}
         }
         setNoisy(playing);
+        RizoWidget.push(this, title, artist, art, playing, position, duration);
     }
 
     private void stopAll() {
         setNoisy(false);
+        RizoWidget.idle(this);
         ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
         try {
             NotificationManagerCompat.from(this).cancel(NOTIFICATION_ID);

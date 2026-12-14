@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="14dp" android:paddingTop="12dp" android:paddingBottom="8dp" android:background="@drawable/widget_bg_claro">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+        <LinearLayout android:id="@+id/w_open" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:id="@+id/w_cover" android:layout_width="52dp" android:layout_height="52dp" android:scaleType="centerCrop" android:src="@drawable/widget_cover_default" android:contentDescription="Portada"/>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_marginEnd="8dp" android:orientation="vertical">
+                <TextView android:id="@+id/w_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rizo" android:textColor="#1A1816" android:textSize="16sp" android:fontFamily="sans-serif-medium" android:letterSpacing="-0.02" android:maxLines="1" android:ellipsize="end"/>
+                <TextView android:id="@+id/w_artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="1dp" android:text="Toca para empezar" android:textColor="#6E675E" android:textSize="13sp" android:maxLines="1" android:ellipsize="end"/>
+            </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:id="@+id/w_play" android:layout_width="50dp" android:layout_height="50dp" android:contentDescription="Reproducir o pausar">
+            <ImageView android:id="@+id/w_dot" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/widget_dot" android:tint="#3D5AFE" android:importantForAccessibility="no"/>
+            <ImageView android:id="@+id/w_pp" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="13dp" android:src="@drawable/ic_rz_play" android:importantForAccessibility="no"/>
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:orientation="horizontal" android:gravity="center_vertical">
+        <ImageView android:id="@+id/w_prev" android:layout_width="44dp" android:layout_height="44dp" android:padding="11dp" android:src="@drawable/ic_rz_prev" android:tint="#1A1816" android:contentDescription="Anterior"/>
+        <ProgressBar android:id="@+id/w_prog" style="@android:style/Widget.ProgressBar.Horizontal" android:layout_width="0dp" android:layout_weight="1" android:layout_height="4dp" android:layout_marginStart="6dp" android:layout_marginEnd="6dp" android:max="1000" android:progress="0" android:progressDrawable="@drawable/widget_prog_claro"/>
+        <ImageView android:id="@+id/w_next" android:layout_width="44dp" android:layout_height="44dp" android:padding="11dp" android:src="@drawable/ic_rz_next" android:tint="#1A1816" android:contentDescription="Siguiente"/>
+    </LinearLayout>
+</LinearLayout>

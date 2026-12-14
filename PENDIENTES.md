@@ -1,5 +1,13 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.5.0
+- **Tipografía Geist** (moderna y simple) en toda la app; Geist Mono para tiempos y etiquetas.
+- **Ondas en el mini reproductor**: las mismas tres líneas de la isla, con los colores de la portada.
+- **Widgets** (mantén presionada la pantalla de inicio → Widgets → Rizo): Claro, Oscuro y
+  Transparente. El transparente tiene las ondas animadas (en pausa se quedan quietas).
+  Las ondas toman el color de la portada en Android 12 o más nuevo; en versiones anteriores son blancas.
+- Por probar en un teléfono real: los tres widgets y sus botones con la app cerrada.
+
 ## Hecho en la versión 1.4.0
 - **Sin isla en el notch**: se quitó por completo (y el permiso de "mostrar sobre otras apps").
   Los controles fuera de la app los da el sistema: notificación y pantalla de bloqueo.

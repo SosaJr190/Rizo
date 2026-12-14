@@ -40,6 +40,18 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
         </provider>
+        <receiver android:name=".RizoWidget$Claro" android:label="Rizo · Claro" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_claro_info" />
+        </receiver>
+        <receiver android:name=".RizoWidget$Oscuro" android:label="Rizo · Oscuro" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_oscuro_info" />
+        </receiver>
+        <receiver android:name=".RizoWidget$Transparente" android:label="Rizo · Transparente" android:exported="false">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_transparente_info" />
+        </receiver>
     </application>
 
     <!-- Permissions -->

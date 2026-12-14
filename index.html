@@ -1,13 +1,13 @@
 <title>Reproductor de Música</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a music app you'd open daily, calm dark room, colour comes from the music
    IDEA "Rizo": brand colour Eléctrico until music plays, then every track has its own hue; the room takes that colour and the sound is drawn as waves
    PICTURE large cover + layered live waves in the now-playing panel; faint waves under the playlist header
    COLOUR night ground #0b0b0f, panels #15151b, ink #f3f3f6, accent = current track hue (--ac)
-   TYPE Fraunces (soft serif) for display and lyrics + Bricolage Grotesque for the interface + DM Mono for numbers and small labels; Archivo 800 only for the Rizo wordmark
+   TYPE Geist (clean modern sans) for everything + Geist Mono for numbers and small labels; Archivo 800 only for the Rizo wordmark
    TEXTURE ink on dark paper: warm off-white ink, faint grain, small radii on artwork like record sleeves, hand-drawn curl as the brand stroke
    LAYOUT laptop: sidebar | playlist | now playing, persistent player bar along the bottom; phone: one section at a time, mini player above a bottom tab bar, tapping a song opens the full player */
 @property --p1{syntax:'<color>';inherits:true;initial-value:#3d5afe}
@@ -418,23 +418,27 @@ input.seek:hover,input.seek:active{height:8px}
 @media(max-width:760px){.full{grid-template-columns:minmax(0,1fr);gap:14px}.fq{display:none}.fart{align-items:center;text-align:left}.fart img{height:auto;width:min(82vw,360px)}}
 html.calm .eq i{animation:none;height:10px}html.calm .amb i{animation:none}html.calm .full{animation:none!important}
 
+.bw{display:none;position:absolute;right:var(--bwr,104px);top:50%;width:min(24vw,96px);height:30px;transform:translateY(-50%);pointer-events:none;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 22%,#000 82%,transparent);transition:opacity .4s}
+.bar.idle .bw{opacity:.35}
+@media(max-width:860px){.bw{display:block}.bi,.bc{position:relative;z-index:1}.bar .bi>div{padding-right:min(24vw,96px)}}
 /* ---------- human layer: ink on dark paper, type with character, less glow ---------- */
 :root{--bg:#0e0d0c;--pan:#171614;--pan2:#211f1c;--ink:#f2ede4;--mut:#a59e92;--line:#302d29;
-  --f-ui:'Bricolage Grotesque',system-ui,sans-serif;--f-disp:'Fraunces',Georgia,'Times New Roman',serif;--f-mono:'DM Mono',ui-monospace,Menlo,monospace}
+  --f-ui:'Geist',system-ui,sans-serif;--f-disp:'Geist',system-ui,sans-serif;--f-mono:'Geist Mono',ui-monospace,Menlo,monospace}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:860px){html,body{overflow-x:hidden;max-width:100%}}
 body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") repeat;background-size:180px}
 h1,.hsec,.sheet h3,.hwel b,.hcont b,.nt h3,.lmsg b,.idcard b{font-weight:600;letter-spacing:-.02em}
 h1{letter-spacing:-.03em}
-h1 em{font-style:italic;font-weight:500;color:color-mix(in srgb,var(--ac) 42%,var(--ink))}
+h1 em{font-style:normal;font-weight:600;color:color-mix(in srgb,var(--ac) 42%,var(--ink))}
 .hhead{align-items:flex-start}
 .hhead h1{font-size:clamp(34px,4.4vw,48px);line-height:1}
 #hello::after{content:"";display:block;width:124px;height:16px;margin-top:6px;background:var(--ac);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 16'%3E%3Cpath d='M2 10.5c9-5 17-6.5 27-3.6 8 2.3 14 3.5 22 .4 5-2 8.6-3.8 11.6-1.6 2.6 2-.6 6.6-3.8 4.6-2.7-1.7.3-6.6 6.6-6.9 8.3-.4 13.4 4.6 22.6 5 8.8.4 16.5-3.7 24-5.2 4-.8 7.2-.4 9.4.3' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") left center/124px 16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 124 16'%3E%3Cpath d='M2 10.5c9-5 17-6.5 27-3.6 8 2.3 14 3.5 22 .4 5-2 8.6-3.8 11.6-1.6 2.6 2-.6 6.6-3.8 4.6-2.7-1.7.3-6.6 6.6-6.9 8.3-.4 13.4 4.6 22.6 5 8.8.4 16.5-3.7 24-5.2 4-.8 7.2-.4 9.4.3' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") left center/124px 16px no-repeat;animation:curl 1.1s .45s cubic-bezier(.6,0,.2,1) both}
 @keyframes curl{from{width:0}to{width:124px}}
 html.calm #hello::after{animation:none}
 #homeBody{counter-reset:sec}
-.hsec{font-style:italic;font-weight:500;font-size:24px;display:flex;align-items:baseline;gap:10px;margin:14px 0 12px}
-.hsec::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);font:500 11px var(--f-mono);font-style:normal;color:var(--mut);letter-spacing:.06em;position:relative;top:-7px}
+.hsec{font-weight:600;font-size:21px;letter-spacing:-.025em;display:flex;align-items:baseline;gap:10px;margin:14px 0 12px}
+.hsec::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);font:500 11px var(--f-mono);color:var(--mut);letter-spacing:.06em;position:relative;top:-5px}
 .d,.row .n,.prog,.nav .c,.thead,.meta,.kind,.hcont .k,.now h2,.qh,.fh>span:first-child,.idcard .k,.idh h4{font-family:var(--f-mono)}
 .kind,.hcont .k,.now h2,.qh,.fh>span:first-child,.idcard .k,.idh h4{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.1em}
 .fh>span:first-child b{font-weight:500;color:var(--ink)}
@@ -450,7 +454,7 @@ html.calm #hello::after{animation:none}
 .lbtn:active,.addbtn:active,.opt:active{transform:translateY(1px)}
 .lbtn.link{background:none;box-shadow:none;padding:0 2px;height:auto;color:var(--mut);font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
 .hwel{background:transparent;border:1px solid var(--line);border-radius:6px;padding:22px 18px 18px}
-.hwel b{font-size:27px;font-style:italic;font-weight:500;letter-spacing:-.02em}
+.hwel b{font-size:25px;font-weight:600;letter-spacing:-.03em}
 .hwel .lacts{align-items:center;gap:16px}
 .hcont{border-radius:8px;background:linear-gradient(120deg,color-mix(in srgb,var(--p1) 20%,var(--pan2)),var(--pan2) 70%);border:1px solid #ffffff10}
 .hcont b{font-size:22px}
@@ -465,12 +469,12 @@ html.calm #hello::after{animation:none}
 .amb i{opacity:.2}
 .full .amb i{opacity:.3}
 .full{background:#0c0b0a}
-.fart h3{font-size:clamp(30px,8vw,42px);line-height:1.04}
+.fart h3{font-size:clamp(28px,7.6vw,40px);line-height:1.05;font-weight:700;letter-spacing:-.035em}
 .nt p,#far{font:500 11.5px var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-top:9px}
-.ll{font-family:var(--f-disp);font-weight:500;font-size:clamp(25px,6.6vw,34px);line-height:1.24;letter-spacing:-.015em;color:color-mix(in srgb,var(--ink) 28%,transparent)}
-.ll.on{color:var(--ink);transform:none;font-style:italic}
-.lplain{font-family:var(--f-disp);font-weight:400;font-size:21px;line-height:1.6;color:var(--ink)}
-.lmsg b{font-size:30px;font-style:italic;font-weight:500}
+.ll{font-family:var(--f-disp);font-weight:650;font-size:clamp(24px,6.4vw,32px);line-height:1.22;letter-spacing:-.03em;color:color-mix(in srgb,var(--ink) 28%,transparent)}
+.ll.on{color:var(--ink);transform:none}
+.lplain{font-family:var(--f-disp);font-weight:500;font-size:20px;line-height:1.6;letter-spacing:-.01em;color:var(--ink)}
+.lmsg b{font-size:28px;font-weight:600;letter-spacing:-.03em}
 .lmsg p{color:var(--mut)}
 .lmsg .lacts{align-items:center;gap:14px}
 .idlyr{font-family:var(--f-disp);font-size:18px;line-height:1.6;border-radius:8px}
@@ -553,6 +557,7 @@ body:has(#full:not([hidden])) .toast{bottom:auto;top:calc(12px + env(safe-area-i
     </div>
     <div class="bv"><button class="ic" id="mute" title="Silenciar (M)"><svg viewBox="0 0 24 24" id="vico"></svg></button><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volumen"><button class="ic" id="fopen" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></button></div>
     <div class="mprog"><i id="mp"></i></div>
+    <canvas class="bw" id="bw" aria-hidden="true"></canvas>
   </footer>
   <nav class="tabs" aria-label="Secciones">
     <button class="tab" data-view="home"><svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>Inicio</button>
@@ -776,7 +781,7 @@ function cover(hue,title,seed,S=300){
   for(let k=0;k<7;k++){g.beginPath();const y0=90+k*26,a=10+r()*24,f=.012+r()*.02,ph=r()*6;
     for(let x=0;x<=300;x+=4)g.lineTo(x,y0+Math.sin(x*f+ph)*a);g.lineTo(300,300);g.lineTo(0,300);g.closePath();
     g.fillStyle=`hsla(${(hue+k*12)%360},80%,${70-k*7}%,.22)`;g.fill()}
-  g.fillStyle='#fff';g.font='italic 600 34px Fraunces,Georgia,serif';g.textBaseline='top';
+  g.fillStyle='#fff';g.font='700 34px Geist,sans-serif';g.textBaseline='top';
   const words=title.split(' ');let line='',y=26;for(const w of words){if(g.measureText(line+w).width>250&&line){g.fillText(line,24,y);y+=36;line=''}line+=w+' '}g.fillText(line,24,y);
   const url=c.toDataURL('image/jpeg',S>300?.9:.86);if(S===300)palOf.set(url,palFrom(g,300));return url;
 }
@@ -1603,7 +1608,7 @@ const eqX=(f,W)=>EQ_PAD.l+(W-EQ_PAD.l-EQ_PAD.r)*Math.log(f/25)/Math.log(20000/25
 const eqY=(db,H)=>EQ_PAD.t+(H-EQ_PAD.t-EQ_PAD.b)*(1-(db+12)/24);
 function eqDraw(){
   const c=$('eqc');const[g,W,H]=fit(c);if(!W||!H)return;
-  g.font='12px "Bricolage Grotesque",sans-serif';g.textBaseline='middle';
+  g.font='12px Geist,sans-serif';g.textBaseline='middle';
   for(const db of [12,6,0,-6,-12]){const y=eqY(db,H);g.strokeStyle=db?'#ffffff14':'#ffffff33';g.lineWidth=1;g.beginPath();g.moveTo(EQ_PAD.l,y);g.lineTo(W-EQ_PAD.r,y);g.stroke();g.fillStyle='#a3a3b2';g.textAlign='right';g.fillText((db>0?'+':'')+db,EQ_PAD.l-8,y)}
   g.textAlign='center';EQF.forEach((f,i)=>{g.fillStyle=i===eqSel?'#fff':'#a3a3b2';g.fillText(EQL[i],eqX(f,W),H-10)});
   const n=Math.max(2,Math.round(W-EQ_PAD.l-EQ_PAD.r)),resp=eqResponse(n),P=palNow[0],P2=palNow[1];
@@ -1716,12 +1721,12 @@ function pipFrame(){
   const cs=300+Math.round(bass*14),cx=50-(cs-300)/2,cy=50-(cs-300)/2;
   g.save();rr(g,cx,cy,cs,cs,34);g.clip();if(pip.img.complete&&pip.img.naturalWidth)g.drawImage(pip.img,cx,cy,cs,cs);else{g.fillStyle=`hsl(${P.h} 50% 35%)`;g.fillRect(cx,cy,cs,cs)}g.restore();
   const tx=390,tw=PW-tx-40;
-  g.fillStyle='#fff';g.font='600 56px Fraunces,Georgia,serif';g.textBaseline='alphabetic';g.fillText(fitText(g,t?t.title:'Rizo',tw),tx,128);
-  g.fillStyle='rgba(255,255,255,.72)';g.font='500 36px "Bricolage Grotesque",sans-serif';g.fillText(fitText(g,t?t.artist:'',tw),tx,182);
+  g.fillStyle='#fff';g.font='700 56px Geist,sans-serif';g.textBaseline='alphabetic';g.fillText(fitText(g,t?t.title:'Rizo',tw),tx,128);
+  g.fillStyle='rgba(255,255,255,.72)';g.font='500 36px Geist,sans-serif';g.fillText(fitText(g,t?t.artist:'',tw),tx,182);
   const p=au.duration?au.currentTime/au.duration:0;
   g.fillStyle='rgba(255,255,255,.22)';rr(g,tx,232,tw,12,6);g.fill();
   g.fillStyle=`hsl(${P2.h} ${Math.min(P2.s,85)}% 70%)`;rr(g,tx,232,Math.max(12,tw*p),12,6);g.fill();
-  g.fillStyle='rgba(255,255,255,.72)';g.font='600 30px "Bricolage Grotesque",sans-serif';g.fillText(fmt(au.currentTime),tx,292);
+  g.fillStyle='rgba(255,255,255,.72)';g.font='600 30px "Geist Mono",monospace';g.fillText(fmt(au.currentTime),tx,292);
   const d=fmt(au.duration);g.fillText(d,tx+tw-g.measureText(d).width,292);
   if(au.paused){g.fillStyle='rgba(255,255,255,.9)';g.fillRect(tx+tw/2-20,262,13,36);g.fillRect(tx+tw/2+7,262,13,36)}
 }
@@ -2370,12 +2375,25 @@ function tickAudio(now){
   if(!reduce)T+=dt*(au.paused?.6:1.8+lvl*2);
   palEase();
 }
+function miniWaves(){
+  /* the island's waves, now living in the mini player: three thin lines in the cover's colours */
+  const c=$('bw');if(!c.offsetWidth)return;const bb=c.parentNode.querySelector('.btns'),fr0=c.parentNode.getBoundingClientRect();if(bb){const r=fr0.right-bb.getBoundingClientRect().left+4;if(Math.abs(r-(c._r||0))>1){c._r=r;c.style.setProperty('--bwr',r+'px')}}
+  const[g,W,H]=fit(c);if(!W||!H)return;
+  $('bw').parentNode.classList.toggle('idle',au.paused);
+  const A=H*.42*(au.paused?.18:.3+Math.min(1,lvl*.9+bass*.5)*.7);
+  for(let k=2;k>=0;k--){
+    const P=palNow[k%3],ph=T*(1.6+k*.45)+k*1.9,fr=Math.PI*(2.2+k*.7);
+    g.beginPath();
+    for(let i=0;i<=40;i++){const u=i/40,y=H/2+Math.sin(u*fr+ph)*A*(1-k*.22)*Math.sin(Math.PI*u);i?g.lineTo(u*W,y):g.moveTo(u*W,y)}
+    g.lineWidth=k?1.4:2;g.lineCap='round';g.strokeStyle=`hsla(${P.h},${Math.min(P.s,90)}%,${k?68:76}%,${k===0?1:k===1?.6:.35})`;g.stroke();
+  }
+}
 function frame(now){
   if(document.hidden){last=now;requestAnimationFrame(frame);return}
   tickAudio(now);
   if(!$('isl').hidden){waves($('iw'),3,.8,true);$('isl').style.setProperty('--lv',au.paused?0:Math.min(1,bass*.45+lvl*.35).toFixed(3))}
   lyrTick();checkEndTrim();
-  if($('full').hidden){waves($('wv'),4,.55,true);waves($('hw'),3,.35,false);$('ncov').style.transform=`scale(${1+bass*.04})`}
+  if($('full').hidden){miniWaves();waves($('wv'),4,.55,true);waves($('hw'),3,.35,false);$('ncov').style.transform=`scale(${1+bass*.04})`}
   else{waves($('fw'),5,.5,true);$('fcov').style.transform=`scale(${1+bass*.03})`}
   requestAnimationFrame(frame);
 }
