@@ -1,5 +1,14 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.6.0
+- **Reconocer encima de cualquier app**: botón «Reconocer» de Rizo en el panel rápido (junto al Wi‑Fi).
+  Escucha con el micrófono sin salir de TikTok, Instagram, etc., y avisa con una notificación
+  (portada, nombre, artista, «Ver en Rizo», YouTube Music, Spotify). Lo reconocido aparece después
+  en «Reconocidas antes». La huella se calcula en Java (idéntica a la de la app web).
+  Para agregarlo: botón «Añadir al panel rápido» en la hoja de reconocer (Android 13+), o el lápiz ✎ del panel.
+  Limitación: escucha por el micrófono; con audífonos puestos no oye lo que suena en ellos.
+- Nuevo botón de reconocer (onda de Rizo en movimiento, sin micrófono) y ondas en todo el mini reproductor.
+
 ## Hecho en la versión 1.5.0
 - **Tipografía Geist** (moderna y simple) en toda la app; Geist Mono para tiempos y etiquetas.
 - **Ondas en el mini reproductor**: las mismas tres líneas de la isla, con los colores de la portada.

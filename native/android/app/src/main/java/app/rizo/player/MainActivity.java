@@ -18,6 +18,21 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         fixedLayout();
         immersive();
+        heard(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(android.content.Intent intent) {
+        super.onNewIntent(intent);
+        heard(intent);
+    }
+
+    /** Se abrió desde la notificación de una canción reconocida: Rizo la muestra al entrar. */
+    private void heard(android.content.Intent i) {
+        if (i != null && i.getBooleanExtra("rizo_heard", false)) {
+            getSharedPreferences(RecognizeService.PREFS, MODE_PRIVATE).edit().putBoolean("show", true).apply();
+            i.removeExtra("rizo_heard");
+        }
     }
 
     @Override
