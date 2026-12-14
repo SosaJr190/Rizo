@@ -1,5 +1,9 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.6.2
+- El botón «Reconocer» del panel rápido (y su notificación) usa el mismo símbolo del botón de la app.
+- El saludo usa Archivo ancha (la letra del logotipo): palabra ligera + palabra gruesa.
+
 ## Hecho en la versión 1.6.1
 - Bajo el saludo, un trazo corto con un punto (en lugar del rulo).
 - El buscador ya no abre el teclado solo: se abre al tocar el campo.

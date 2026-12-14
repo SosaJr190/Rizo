@@ -1,13 +1,13 @@
 <title>Reproductor de Música</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday: a music app you'd open daily, calm dark room, colour comes from the music
    IDEA "Rizo": brand colour Eléctrico until music plays, then every track has its own hue; the room takes that colour and the sound is drawn as waves
    PICTURE large cover + layered live waves in the now-playing panel; faint waves under the playlist header
    COLOUR night ground #0b0b0f, panels #15151b, ink #f3f3f6, accent = current track hue (--ac)
-   TYPE Geist (clean modern sans) for everything + Geist Mono for numbers and small labels; Archivo 800 only for the Rizo wordmark
+   TYPE Geist (clean modern sans) for everything + Geist Mono for numbers and small labels; Archivo for the Rizo wordmark and, wide, for the greeting
    TEXTURE ink on dark paper: warm off-white ink, faint grain, small radii on artwork like record sleeves, a short dash-and-dot under the greeting as the brand stroke
    LAYOUT laptop: sidebar | playlist | now playing, persistent player bar along the bottom; phone: one section at a time, mini player above a bottom tab bar, tapping a song opens the full player */
 @property --p1{syntax:'<color>';inherits:true;initial-value:#3d5afe}
@@ -451,6 +451,9 @@ h1 em{font-style:normal;font-weight:600;color:color-mix(in srgb,var(--ac) 42%,va
 #hello::after{content:"";display:block;width:60px;height:6px;margin-top:12px;background:linear-gradient(90deg,var(--ac),color-mix(in srgb,var(--ac) 55%,var(--ink)));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6'%3E%3Cpath d='M3 3h34' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='3' r='2.6'/%3E%3C/svg%3E") left center/60px 6px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 6'%3E%3Cpath d='M3 3h34' stroke='%23000' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='47' cy='3' r='2.6'/%3E%3C/svg%3E") left center/60px 6px no-repeat;animation:dash .8s .4s cubic-bezier(.6,0,.2,1) both}
 @keyframes dash{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 html.calm #hello::after{animation:none}
+/* the greeting speaks in the wordmark's typeface, set wide: light word, heavy word */
+#hello{font-family:Archivo,var(--f-ui);font-weight:350;font-stretch:118%;letter-spacing:-.035em;line-height:.98}
+#hello em{display:block;font-weight:800;font-stretch:108%;letter-spacing:-.04em}
 #homeBody{counter-reset:sec}
 .hsec{font-weight:600;font-size:21px;letter-spacing:-.025em;display:flex;align-items:baseline;gap:10px;margin:14px 0 12px}
 .hsec::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);font:500 11px var(--f-mono);color:var(--mut);letter-spacing:.06em;position:relative;top:-5px}
@@ -681,7 +684,7 @@ body:has(#full:not([hidden])) .toast{bottom:auto;top:calc(12px + env(safe-area-i
     <p class="idsub" id="idSub">Acerca el teléfono a la música.</p>
     <div id="idRes"></div>
     <div class="idh" id="idHist"></div>
-    <div class="idqs" id="idQs" hidden><span class="qsi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M6 12.2c1.3-3.4 2.9-3.4 4 0s2.7 3.4 4 0 2.7-3.4 4 0"/></svg></span><b>Reconoce encima de cualquier app</b><p>Pon el botón «Reconocer» en tu panel rápido, junto al Wi‑Fi y el Bluetooth. Así sabes qué suena en TikTok, Instagram o un video sin salir de ahí.</p><button class="lbtn sec" id="idQsAdd">Añadir al panel rápido</button></div>
+    <div class="idqs" id="idQs" hidden><span class="qsi"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12,1a11,11 0,1 1,0 22a11,11 0,1 1,0 -22z M6.21,12.55 L6.43,12.15 L6.65,11.76 L6.86,11.42 L7.05,11.11 L7.23,10.87 L7.38,10.70 L7.49,10.60 L7.52,10.58 L7.47,10.59 L7.36,10.60 L7.28,10.58 L7.28,10.58 L7.36,10.65 L7.50,10.79 L7.67,11.01 L7.86,11.29 L8.06,11.62 L8.28,11.99 L8.50,12.39 L8.73,12.81 L8.96,13.23 L9.20,13.64 L9.45,14.04 L9.72,14.42 L10.01,14.78 L10.34,15.10 L10.73,15.39 L11.20,15.61 L11.74,15.70 L12.30,15.63 L12.79,15.43 L13.19,15.16 L13.52,14.84 L13.82,14.48 L14.09,14.11 L14.34,13.71 L14.58,13.30 L14.82,12.88 L15.05,12.46 L15.27,12.06 L15.49,11.68 L15.69,11.34 L15.89,11.05 L16.06,10.82 L16.20,10.67 L16.29,10.59 L16.31,10.58 L16.24,10.60 L16.13,10.60 L16.07,10.58 L16.09,10.59 L16.18,10.67 L16.32,10.83 L16.50,11.07 L16.69,11.36 L16.90,11.70 L17.12,12.08 L17.34,12.48 L17.57,12.90 L17.80,13.32 L18.03,13.60 L18.33,13.79 L18.68,13.89 L19.04,13.87 L19.37,13.74 L19.65,13.52 L19.85,13.22 L19.94,12.87 L19.93,12.51 L19.80,12.17 L19.58,11.78 L19.35,11.38 L19.12,10.96 L18.89,10.54 L18.64,10.13 L18.38,9.74 L18.10,9.38 L17.79,9.04 L17.43,8.73 L17.00,8.48 L16.48,8.32 L15.92,8.32 L15.40,8.47 L14.96,8.72 L14.60,9.02 L14.29,9.36 L14.01,9.73 L13.75,10.11 L13.50,10.52 L13.26,10.94 L13.03,11.36 L12.81,11.77 L12.59,12.15 L12.38,12.51 L12.18,12.83 L11.99,13.08 L11.84,13.27 L11.72,13.39 L11.67,13.42 L11.70,13.41 L11.80,13.40 L11.90,13.42 L11.91,13.42 L11.85,13.37 L11.72,13.25 L11.56,13.04 L11.37,12.78 L11.17,12.45 L10.96,12.09 L10.74,11.70 L10.51,11.28 L10.28,10.87 L10.04,10.45 L9.79,10.05 L9.53,9.66 L9.25,9.30 L8.93,8.96 L8.56,8.67 L8.10,8.43 L7.57,8.31 L7.01,8.34 L6.50,8.51 L6.08,8.78 L5.74,9.09 L5.43,9.44 L5.16,9.81 L4.90,10.20 L4.66,10.61 L4.42,11.03 L4.19,11.45 L4.07,11.79 L4.06,12.15 L4.16,12.49 L4.36,12.79 L4.65,13.01 L4.99,13.13 L5.35,13.14 L5.69,13.04 L5.99,12.84Z"/></svg></span><b>Reconoce encima de cualquier app</b><p>Pon el botón «Reconocer» en tu panel rápido, junto al Wi‑Fi y el Bluetooth. Así sabes qué suena en TikTok, Instagram o un video sin salir de ahí.</p><button class="lbtn sec" id="idQsAdd">Añadir al panel rápido</button></div>
     <details class="idset" id="idSet"><summary>Servicio de reconocimiento</summary>
       <p class="wrap-t" style="margin:6px 0 0">Rizo usa AudD para reconocer canciones. Sin clave tienes unos pocos intentos al día; con una clave gratuita de <b>dashboard.audd.io</b> tienes muchos más. Pégala aquí:</p>
       <input class="fld" id="idTok" type="text" autocomplete="off" spellcheck="false" placeholder="Clave de AudD (opcional)">

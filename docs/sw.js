@@ -1,5 +1,5 @@
 const CACHE='rizo-v5';
-const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-64.png','fonts/fonts.css','fonts/Archivo-normal-800.woff2','fonts/Geist.woff2','fonts/GeistMono.woff2'];
+const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-64.png','fonts/fonts.css','fonts/Archivo.woff2','fonts/Geist.woff2','fonts/GeistMono.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
 // songs shared from other apps ("Compartir → Rizo") arrive here as a POST
