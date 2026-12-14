@@ -3,7 +3,7 @@
 import shutil, pathlib, re
 src, dst = pathlib.Path('../docs'), pathlib.Path('www')
 if dst.exists(): shutil.rmtree(dst)
-shutil.copytree(src, dst)
+shutil.copytree(src, dst, ignore=shutil.ignore_patterns('descargar'))
 (dst/'sw.js').unlink(missing_ok=True)
 (dst/'.nojekyll').unlink(missing_ok=True)
 html = (dst/'index.html').read_text()

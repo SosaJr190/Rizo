@@ -112,4 +112,14 @@ if not src.exists():
     raise SystemExit('Faltan los iconos: ejecuta primero  node render-icons.js')
 for f in src.glob('*.png'):
     shutil.copy(f, out/'icons'/f.name)
+# página de descarga: docs/descargar/ (GitHub Pages → /descargar/)
+land = pathlib.Path('landing')
+if land.exists():
+    dst = out/'descargar'
+    if dst.exists(): shutil.rmtree(dst)
+    shutil.copytree(land, dst)
+    ver = re.search(r'versionName "([^"]+)"', pathlib.Path('native/android/app/build.gradle').read_text()).group(1)
+    apk = pathlib.Path('Rizo.apk')
+    size = f"{apk.stat().st_size/1048576:.1f} MB" if apk.exists() else "APK"
+    (dst/'index.html').write_text((dst/'index.html').read_text().replace('{{VERSION}}', ver).replace(' · APK · {{SIZE}}', ' · ' + size if apk.exists() else '').replace('{{SIZE}}', size))
 print('ok')

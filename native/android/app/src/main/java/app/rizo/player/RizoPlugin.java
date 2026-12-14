@@ -87,6 +87,11 @@ public class RizoPlugin extends Plugin {
         o.put("repeat", p.repeat);
         o.put("shuffle", p.shuffle);
         o.put("sleepLeft", p.sleepLeft());
+        if ("extqueue".equals(type)) {
+            JSArray ks = new JSArray();
+            for (RizoPlayer.Item x : p.queue) ks.put(x.k);
+            o.put("keys", ks);
+        }
         o.put("sleepEnd", p.sleepEnd);
         return o;
     }
@@ -257,6 +262,66 @@ public class RizoPlugin extends Plugin {
             }
             call.resolve();
         });
+    }
+
+    /** Guarda un archivo (el respaldo) en Descargas/Rizo; en Android 9 o anterior abre "Compartir". */
+    @PluginMethod
+    public void saveFile(PluginCall call) {
+        String data = call.getString("data", "");
+        String name = call.getString("name", "rizo.json");
+        String mime = call.getString("mime", "application/octet-stream");
+        try {
+            byte[] bytes = Base64.decode(data, Base64.DEFAULT);
+            if (Build.VERSION.SDK_INT >= 29) {
+                android.content.ContentValues v = new android.content.ContentValues();
+                v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+                v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+                v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Rizo");
+                Uri uri = getContext().getContentResolver().insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                if (uri == null) throw new Exception("sin uri");
+                try (OutputStream o = getContext().getContentResolver().openOutputStream(uri)) {
+                    o.write(bytes);
+                }
+                JSObject r = new JSObject();
+                r.put("where", "Descargas/Rizo");
+                call.resolve(r);
+                return;
+            }
+            java.io.File dir = new java.io.File(getContext().getCacheDir(), "compartir");
+            if (!dir.exists()) dir.mkdirs();
+            java.io.File f = new java.io.File(dir, name);
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) {
+                o.write(bytes);
+            }
+            Uri uri = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent send = new Intent(Intent.ACTION_SEND).setType(mime).putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            Intent ch = Intent.createChooser(send, "Guardar respaldo");
+            ch.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getActivity().startActivity(ch);
+            call.resolve(new JSObject());
+        } catch (Exception e) {
+            call.reject("No se pudo guardar");
+        }
+    }
+
+    /** Copia de la biblioteca para Android Auto (Favoritas, Recientes, Artistas, listas). */
+    @PluginMethod
+    public void autoLibrary(PluginCall call) {
+        final String json = call.getString("json", "{}");
+        new Thread(() -> {
+            RizoLibrary.save(getContext(), json);
+            call.resolve();
+        }).start();
+    }
+
+    /** Opciones del reproductor nativo que viven fuera de la app (reanudar al conectar). */
+    @PluginMethod
+    public void playerOpts(PluginCall call) {
+        android.content.SharedPreferences.Editor ed = getContext().getSharedPreferences("rizo_opts", Context.MODE_PRIVATE).edit();
+        Boolean resume = call.getBoolean("resume");
+        if (resume != null) ed.putBoolean("resume", resume);
+        ed.apply();
+        call.resolve();
     }
 
     /** Temporizador para dormir. */

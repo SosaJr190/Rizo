@@ -114,6 +114,139 @@ final class RizoPlayer {
         ctx = c;
         am = (AudioManager) c.getSystemService(Context.AUDIO_SERVICE);
         sessionId = am.generateAudioSessionId();
+        watchDevices();
+    }
+
+    // ---------- recordar la última cola (para Android Auto, los botones del auto y reanudar) ----------
+
+    static Item itemFrom(org.json.JSONObject o) {
+        try {
+            Item it = new Item();
+            it.k = o.getString("k");
+            it.id = o.optLong("id", -1);
+            String path = o.optString("path", "");
+            it.path = path.isEmpty() ? null : path;
+            it.title = o.optString("title", "");
+            it.artist = o.optString("artist", "");
+            it.s = o.optDouble("s", 0);
+            it.e = o.optDouble("e", 0);
+            if (it.id < 0 && it.path == null) return null;
+            return it;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    private static org.json.JSONObject itemJson(Item it) throws org.json.JSONException {
+        return new org.json.JSONObject().put("k", it.k).put("id", it.id).put("path", it.path == null ? "" : it.path)
+            .put("title", it.title).put("artist", it.artist).put("s", it.s).put("e", it.e);
+    }
+
+    private android.content.SharedPreferences last() {
+        return ctx.getSharedPreferences("rizo_last", Context.MODE_PRIVATE);
+    }
+
+    private void saveQueue() {
+        try {
+            org.json.JSONArray a = new org.json.JSONArray();
+            for (Item it : queue) a.put(itemJson(it));
+            last().edit().putString("q", a.toString()).apply();
+        } catch (Exception ignored) {}
+        savePos();
+    }
+
+    void savePos() {
+        if (!active()) return;
+        last().edit().putInt("i", index).putLong("pos", positionMs()).putInt("rep", repeat).putBoolean("shuf", shuffle).apply();
+    }
+
+    /** La última canción que sonó (para la tarjeta "reanudar" del sistema). */
+    Item lastItem() {
+        if (active()) return current();
+        try {
+            org.json.JSONArray a = new org.json.JSONArray(last().getString("q", "[]"));
+            int i = last().getInt("i", 0);
+            if (i >= 0 && i < a.length()) return itemFrom(a.getJSONObject(i));
+        } catch (Exception ignored) {}
+        return null;
+    }
+
+    /** Vuelve a cargar la última cola si el reproductor está vacío (por ejemplo, tras cerrar la app). */
+    boolean restore(boolean play) {
+        if (active()) {
+            if (play) play();
+            return true;
+        }
+        try {
+            android.content.SharedPreferences sp = last();
+            org.json.JSONArray a = new org.json.JSONArray(sp.getString("q", "[]"));
+            List<Item> items = new ArrayList<>();
+            for (int i = 0; i < a.length(); i++) {
+                Item it = itemFrom(a.getJSONObject(i));
+                if (it != null) items.add(it);
+            }
+            int i = sp.getInt("i", 0);
+            if (items.isEmpty()) return false;
+            if (i < 0 || i >= items.size()) i = 0;
+            repeat = sp.getInt("rep", repeat);
+            shuffle = sp.getBoolean("shuf", shuffle);
+            queue.clear();
+            queue.addAll(items);
+            index = i;
+            load(sp.getLong("pos", 0) / 1000.0, play);
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
+    /** Cola elegida desde fuera de la app (Android Auto, asistente): la app la adopta al enterarse. */
+    void setExternalQueue(List<Item> items, int idx) {
+        setQueue(items, idx, 0, true);
+        changed("extqueue");
+    }
+
+    // ---------- reanudar al conectar audífonos o el auto ----------
+
+    /** true si la música se pausó porque se desconectaron los audífonos / el auto. */
+    void setUnplugPaused(boolean v) {
+        last().edit().putBoolean("unplug", v).apply();
+    }
+
+    static boolean resumeEnabled(Context c) {
+        return c.getSharedPreferences("rizo_opts", Context.MODE_PRIVATE).getBoolean("resume", true);
+    }
+
+    private boolean devicesReady = false;
+
+    private void watchDevices() {
+        if (Build.VERSION.SDK_INT < 23) return;
+        am.registerAudioDeviceCallback(new android.media.AudioDeviceCallback() {
+            @Override
+            public void onAudioDevicesAdded(android.media.AudioDeviceInfo[] added) {
+                // la primera llamada solo enumera lo que ya estaba conectado
+                if (!devicesReady) {
+                    devicesReady = true;
+                    return;
+                }
+                boolean out = false;
+                for (android.media.AudioDeviceInfo d : added) {
+                    if (!d.isSink()) continue;
+                    int t = d.getType();
+                    if (t == android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP || t == android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET
+                        || t == android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES || t == android.media.AudioDeviceInfo.TYPE_USB_HEADSET
+                        || t == 26 /* BLE_HEADSET */ || t == 27 /* BLE_SPEAKER */) out = true;
+                }
+                if (!out || isPlaying() || !resumeEnabled(ctx) || !last().getBoolean("unplug", false)) return;
+                // espera a que el audio cambie de salida antes de sonar
+                h.postDelayed(() -> {
+                    if (isPlaying()) return;
+                    setUnplugPaused(false);
+                    restore(true);
+                    changed("resumed");
+                }, 1500);
+            }
+        }, h);
     }
 
     void addListener(Listener l) {
@@ -179,6 +312,7 @@ final class RizoPlayer {
         String newK = items.get(idx).k;
         queue.clear();
         queue.addAll(items);
+        saveQueue();
         if (cur != null && cur.k.equals(newK) && mp != null) {
             index = idx;
             if (play != null) {
@@ -289,6 +423,7 @@ final class RizoPlayer {
             if (errors < Math.max(2, queue.size()) && queue.size() > 1) h.postDelayed(() -> next(true), 300);
         }
         if (play) startService();
+        savePos();
         changed("track");
     }
 
@@ -333,6 +468,7 @@ final class RizoPlayer {
     void play() {
         if (!active()) return;
         wantPlay = true;
+        setUnplugPaused(false);
         if (mp == null) {
             load(0, true);
             return;
@@ -344,6 +480,7 @@ final class RizoPlayer {
 
     void pause() {
         flushStats();
+        savePos();
         statLast = 0;
         wantPlay = false;
         resumeOnGain = false;

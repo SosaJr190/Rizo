@@ -1,5 +1,23 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.9.0
+- **Android Auto**: Rizo aparece en el auto con Favoritas, Recientes, Listas (las inteligentes y tus álbumes),
+  Artistas y Todas las canciones; búsqueda y "Ok Google, pon … en Rizo". Al elegir algo en el auto la app adopta esa cola.
+  Como no viene de Play Store, hay que activar en Android Auto: tocar 10 veces la versión → Configuración de
+  desarrollador → «Fuentes desconocidas».
+- **Reanudar al conectar** (Ajustes, activado): si la música se pausó al desconectar audífonos Bluetooth / cable / el auto,
+  sigue sola al volver a conectarlos. Rizo recuerda la última cola aunque se cierre la app; los botones del auto o de
+  los audífonos (play/siguiente) funcionan aun con la app cerrada, y Android muestra la tarjeta "seguir escuchando".
+  Limitación: si Android cerró por completo el proceso de Rizo, quien manda "play" al conectar es el auto/audífono.
+- **Listas inteligentes** en Inicio: Más escuchadas, Olvidadas (60+ días sin sonar), Para moverse (≥115 BPM),
+  Para relajarse (≤92 BPM) y Por color de portada. El ritmo se mide poco a poco mientras la app está abierta.
+- **Páginas de artista y álbum**: secciones «Tus artistas» y «Álbumes» en Inicio (con «Ver todos»), desde el menú de
+  cada canción («Ir a …») y tocando el artista en el reproductor. El álbum, año y número de pista se leen de las etiquetas.
+- **Editar información** (menú de la canción): título, artista, álbum, año y portada. Se guarda en Rizo (no modifica el archivo).
+- **Copia de seguridad** (⋮): favoritas, estadísticas, reconocidas, letras, información editada y ajustes en un .json
+  (Descargas/Rizo). Restaurar combina sin duplicar.
+- **Página de descarga**: https://sosajr190.github.io/Rizo/descargar/ (fuente en landing/, la genera build.py).
+
 ## Hecho en la versión 1.8.0
 - **Tu año en Rizo**: resumen tipo historia (toca para avanzar, mantén para pausar): minutos escuchados,
   días con música, tu canción del año, top 5 canciones y artistas, tu momento del día (gráfica de 24 horas),
