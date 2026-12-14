@@ -86,6 +86,8 @@ public class RizoPlugin extends Plugin {
         o.put("duration", p.durationMs() / 1000.0);
         o.put("repeat", p.repeat);
         o.put("shuffle", p.shuffle);
+        o.put("sleepLeft", p.sleepLeft());
+        o.put("sleepEnd", p.sleepEnd);
         return o;
     }
 
@@ -257,16 +259,91 @@ public class RizoPlugin extends Plugin {
         });
     }
 
+    /** Temporizador para dormir. */
+    @PluginMethod
+    public void playerSleep(PluginCall call) {
+        final long min = call.getInt("minutes", 0);
+        final boolean end = Boolean.TRUE.equals(call.getBoolean("end", false));
+        onMain(() -> {
+            RizoPlayer p = player();
+            p.sleep(min, end);
+            JSObject r = new JSObject();
+            r.put("left", p.sleepLeft());
+            r.put("end", p.sleepEnd);
+            call.resolve(r);
+        });
+    }
+
+    @PluginMethod
+    public void playerSleepState(PluginCall call) {
+        onMain(() -> {
+            RizoPlayer p = RizoPlayer.peek();
+            JSObject r = new JSObject();
+            r.put("left", p == null ? 0 : p.sleepLeft());
+            r.put("end", p != null && p.sleepEnd);
+            call.resolve(r);
+        });
+    }
+
+    /** Lo escuchado desde la última vez (lo guarda el reproductor nativo, también con la app cerrada). */
+    @PluginMethod
+    public void statsPending(PluginCall call) {
+        onMain(() -> {
+            RizoPlayer p = RizoPlayer.peek();
+            if (p != null) p.flushStats();
+            android.content.SharedPreferences sp = getContext().getSharedPreferences("rizo_stats", Context.MODE_PRIVATE);
+            JSObject r = new JSObject();
+            try {
+                r.put("items", new JSArray(sp.getString("q", "[]")));
+            } catch (Exception e) {
+                r.put("items", new JSArray());
+            }
+            sp.edit().remove("q").apply();
+            call.resolve(r);
+        });
+    }
+
+    /** Comparte una imagen (tarjeta de la canción o del resumen del año) con cualquier app. */
+    @PluginMethod
+    public void shareImage(PluginCall call) {
+        String data = call.getString("data", "");
+        String text = call.getString("text", "");
+        try {
+            int comma = data.indexOf(',');
+            byte[] png = Base64.decode(comma >= 0 ? data.substring(comma + 1) : data, Base64.DEFAULT);
+            java.io.File dir = new java.io.File(getContext().getCacheDir(), "compartir");
+            if (!dir.exists()) dir.mkdirs();
+            java.io.File[] old = dir.listFiles();
+            if (old != null) for (java.io.File x : old) if (x.lastModified() < System.currentTimeMillis() - 3600000) x.delete();
+            java.io.File f = new java.io.File(dir, "rizo-" + System.currentTimeMillis() + ".png");
+            try (java.io.FileOutputStream o = new java.io.FileOutputStream(f)) {
+                o.write(png);
+            }
+            Uri uri = androidx.core.content.FileProvider.getUriForFile(getContext(), getContext().getPackageName() + ".fileprovider", f);
+            Intent send = new Intent(Intent.ACTION_SEND).setType("image/png").putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (text != null && !text.isEmpty()) send.putExtra(Intent.EXTRA_TEXT, text);
+            send.setClipData(android.content.ClipData.newRawUri("", uri));
+            Intent ch = Intent.createChooser(send, "Compartir");
+            ch.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            getActivity().startActivity(ch);
+            call.resolve();
+        } catch (Exception e) {
+            call.reject("No se pudo compartir");
+        }
+    }
+
     @PluginMethod
     public void playerMode(PluginCall call) {
         final Integer repeat = call.getInt("repeat");
         final Boolean shuffle = call.getBoolean("shuffle");
         final Boolean silence = call.getBoolean("silence");
+        final Boolean fades = call.getBoolean("fades");
         onMain(() -> {
             RizoPlayer p = player();
             if (repeat != null) p.repeat = repeat;
             if (shuffle != null) p.shuffle = shuffle;
             if (silence != null) p.silence = silence;
+            if (fades != null) p.fades = fades;
             call.resolve();
         });
     }

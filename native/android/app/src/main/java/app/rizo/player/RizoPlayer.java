@@ -96,6 +96,14 @@ final class RizoPlayer {
     private boolean hasFocus = false;
     private boolean resumeOnGain = false;
 
+    // ---------- estadísticas ("Tu año en Rizo"), temporizador y transiciones suaves ----------
+    private long statMs = 0, statTotal = 0, statLast = 0;
+    private boolean statCounted = false, statPlay = false;
+    private long sleepAt = 0;
+    boolean sleepEnd = false;
+    boolean fades = true;
+    private float fadeK = 1f;
+
     Bitmap art;
     private String artFor;
     int colA = 0xFF3D5AFE;
@@ -251,6 +259,11 @@ final class RizoPlayer {
         prepared = false;
         wantPlay = play;
         pendingSeek = posSec > 0 ? (long) (posSec * 1000) : -1;
+        flushStats();
+        statTotal = 0;
+        statCounted = false;
+        statLast = 0;
+        fadeK = fades ? 0.04f : 1f;
         if (!it.k.equals(artFor)) {
             art = null;
             artFor = null;
@@ -309,6 +322,8 @@ final class RizoPlayer {
             changed("pause");
             return;
         }
+        if (sleepAt > 0 && sleepAt <= android.os.SystemClock.elapsedRealtime()) sleepAt = 0;
+        statLast = 0;
         try {
             mp.start();
         } catch (Exception ignored) {}
@@ -328,6 +343,8 @@ final class RizoPlayer {
     }
 
     void pause() {
+        flushStats();
+        statLast = 0;
         wantPlay = false;
         resumeOnGain = false;
         if (prepared) {
@@ -391,6 +408,15 @@ final class RizoPlayer {
 
     private void onTrackEnd() {
         if (!active()) return;
+        if (sleepEnd) {
+            // temporizador "al terminar esta canción"
+            sleepEnd = false;
+            fadeK = 1f;
+            pause();
+            applyVolume();
+            changed("sleep");
+            return;
+        }
         if (repeat == 2) {
             Item it = current();
             seek(silence && it != null ? it.s : 0);
@@ -430,13 +456,98 @@ final class RizoPlayer {
                     }
                 }
             } catch (Exception ignored) {}
-            h.postDelayed(this, 200);
+            extras();
+            h.postDelayed(this, 100);
         }
     };
 
     private void startTicker() {
         h.removeCallbacks(ticker);
-        h.postDelayed(ticker, 200);
+        h.postDelayed(ticker, 100);
+    }
+
+    /** Cuenta lo escuchado, sube y baja el volumen al cambiar de canción y apaga con el temporizador. */
+    private void extras() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        Item it = current();
+        boolean pl = false;
+        try {
+            pl = mp != null && prepared && mp.isPlaying();
+        } catch (Exception ignored) {}
+        if (pl && it != null) {
+            if (statLast > 0) {
+                long d = Math.min(1000, now - statLast);
+                statMs += d;
+                statTotal += d;
+                if (!statCounted && statTotal >= 30000) {
+                    statCounted = true;
+                    statPlay = true;
+                }
+                if (statMs >= 15000) flushStats();
+            }
+            statLast = now;
+        } else statLast = 0;
+        float k = 1f;
+        if (fades && pl && it != null) {
+            try {
+                long pos = mp.getCurrentPosition(), dur = mp.getDuration();
+                long st = silence && it.s > 0.2 ? (long) (it.s * 1000) : 0;
+                long end = silence && it.e > 0 ? (long) (it.e * 1000) : dur;
+                if (pos - st < 1400) k = Math.max(0.04f, (pos - st) / 1400f);
+                if (end > 0 && repeat != 2 && end - pos < 2000) k = Math.min(k, Math.max(0f, (end - pos) / 2000f));
+            } catch (Exception ignored) {}
+        }
+        if (sleepAt > 0) {
+            long left = sleepAt - now;
+            if (left <= 0) {
+                sleepAt = 0;
+                fadeK = 1f;
+                pause();
+                applyVolume();
+                changed("sleep");
+                return;
+            }
+            if (left < 12000) k = Math.min(k, left / 12000f);
+        }
+        if (Math.abs(k - fadeK) > 0.005f) {
+            fadeK = k;
+            applyVolume();
+        }
+    }
+
+    /** Guarda lo escuchado para que la app lo sume a las estadísticas (también con la app cerrada). */
+    void flushStats() {
+        Item it = current();
+        if (it == null || statMs < 1000) {
+            statMs = 0;
+            return;
+        }
+        try {
+            android.content.SharedPreferences sp = ctx.getSharedPreferences("rizo_stats", Context.MODE_PRIVATE);
+            org.json.JSONArray q = new org.json.JSONArray(sp.getString("q", "[]"));
+            q.put(new org.json.JSONObject().put("k", it.k).put("t", it.title).put("a", it.artist)
+                .put("ms", statMs).put("at", System.currentTimeMillis()).put("p", statPlay ? 1 : 0));
+            while (q.length() > 3000) q.remove(0);
+            sp.edit().putString("q", q.toString()).apply();
+        } catch (Exception ignored) {}
+        statMs = 0;
+        statPlay = false;
+    }
+
+    /** Temporizador para dormir: en minutos (0 = apagado) o al terminar la canción. */
+    void sleep(long minutes, boolean atEnd) {
+        sleepAt = minutes > 0 ? android.os.SystemClock.elapsedRealtime() + minutes * 60000 : 0;
+        sleepEnd = atEnd;
+        if (sleepAt == 0 && fadeK < 1f && !fades) {
+            fadeK = 1f;
+            applyVolume();
+        }
+        changed("sleep");
+    }
+
+    /** Milisegundos que faltan para apagar (0 si no hay temporizador). */
+    long sleepLeft() {
+        return sleepAt > 0 ? Math.max(0, sleepAt - android.os.SystemClock.elapsedRealtime()) : 0;
     }
 
     private void stopTicker() {
@@ -452,7 +563,7 @@ final class RizoPlayer {
 
     private void applyVolume() {
         if (mp == null) return;
-        float v = volume * headroom;
+        float v = volume * headroom * fadeK;
         try {
             mp.setVolume(v, v);
         } catch (Exception ignored) {}

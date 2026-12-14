@@ -1,5 +1,20 @@
 # Pendientes de Rizo
 
+## Hecho en la versión 1.8.0
+- **Tu año en Rizo**: resumen tipo historia (toca para avanzar, mantén para pausar): minutos escuchados,
+  días con música, tu canción del año, top 5 canciones y artistas, tu momento del día (gráfica de 24 horas),
+  canciones reconocidas y una tarjeta final para compartir (1080×1920). Está en ⋮ → «Tu año en Rizo»
+  y, en diciembre y enero, como tarjeta en Inicio. En enero sigue mostrando el año anterior.
+  El conteo empezó con esta versión: el reproductor nativo lo guarda aunque la app esté cerrada
+  (cuenta una reproducción a los 30 s). Todo se queda en el teléfono.
+- **Compartir canción**: botón ⇪ en el reproductor; tarjeta tipo historia con portada, colores, ondas
+  y, si quieres, una línea de la letra guardada. Se comparte a cualquier app (Instagram, WhatsApp…).
+- **Temporizador para dormir** (luna en el reproductor): 15, 30, 45 min, 1 hora o al terminar la canción;
+  baja el volumen los últimos 12 s y se detiene.
+- **Transiciones suaves** (Ajustes, activado por defecto): cada canción entra y sale subiendo/bajando el volumen.
+- Siguientes ideas aprobadas: Android Auto · reanudar al conectar Bluetooth/auto · listas inteligentes ·
+  páginas de artista/álbum · editor de etiquetas · respaldo · página de descarga.
+
 ## Hecho en la versión 1.7.1
 - Widgets: sin música usan el azul eléctrico de Rizo; con una canción, el color de su portada. Al detenerse vuelven al azul.
 

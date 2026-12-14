@@ -520,6 +520,68 @@ body:has(#full:not([hidden])) .toast{bottom:auto;top:calc(12px + env(safe-area-i
 .full.lyrmode .fart h3{font-size:24px;line-height:1.1}
 .full.lyrmode .nt p{margin-top:5px}
 .full.lyrmode .fart{gap:12px}
+
+/* ---------- Tu año en Rizo ---------- */
+.wrapd{position:fixed;inset:0;z-index:40;color:#fff;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation;
+  background:radial-gradient(120% 70% at 85% 8%,color-mix(in srgb,var(--w2) 70%,transparent),transparent 60%),radial-gradient(90% 60% at 0% 100%,color-mix(in srgb,var(--w1) 55%,transparent),transparent 65%),linear-gradient(165deg,var(--w3),#07070a 75%)}
+.wrapd::before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,color-mix(in srgb,var(--w1) 24%,transparent) 70deg,transparent 150deg,transparent 210deg,color-mix(in srgb,var(--w2) 20%,transparent) 280deg,transparent 360deg);filter:blur(50px);animation:wspin 22s linear infinite;pointer-events:none}
+@keyframes wspin{to{transform:rotate(1turn)}}
+.wbars{position:absolute;left:16px;right:60px;top:calc(14px + env(safe-area-inset-top,0px));display:flex;gap:5px;z-index:2}
+.wbars i{flex:1;height:3px;border-radius:3px;background:#ffffff38;overflow:hidden}.wbars b{display:block;height:100%;width:0;background:#fff}
+.wx{position:absolute;right:10px;top:calc(2px + env(safe-area-inset-top,0px));z-index:3;width:44px;height:44px;border:0;background:none;color:#fff;display:grid;place-items:center;cursor:pointer}
+.wx svg{width:22px;height:22px;fill:currentColor}
+.wslide{position:relative;z-index:1;height:100%;max-width:520px;margin:0 auto;padding:calc(70px + env(safe-area-inset-top,0px)) 24px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:center;gap:14px;animation:win .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes win{from{opacity:0;transform:translateY(18px)}}
+.wslide .wk{font:500 12px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;color:#ffffffb8}
+.wslide h2{font-family:Archivo,var(--f-ui);font-weight:350;font-stretch:118%;font-size:clamp(38px,11vw,58px);line-height:.98;letter-spacing:-.035em;margin:0}
+.wslide h2 em{font-style:normal;display:block;font-weight:800;font-stretch:108%}
+.wslide p{margin:0;font-size:17px;line-height:1.45;color:#ffffffd9}.wslide p b{color:#fff}
+.wslide .wm{font:500 13px/1.5 var(--f-mono);color:#ffffffb0;letter-spacing:.02em}
+.wbig{font-family:Archivo,var(--f-ui);font-weight:800;font-stretch:125%;font-size:clamp(72px,24vw,132px);line-height:.9;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.wtap{margin-top:30px;font:500 12px var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:#ffffff90;animation:wblink 2s ease-in-out infinite}
+@keyframes wblink{50%{opacity:.35}}
+.wcov{width:min(72vw,300px);aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 30px 60px #0009;animation:wpop .7s cubic-bezier(.2,.9,.25,1.2)}
+@keyframes wpop{from{transform:scale(.8) rotate(-4deg);opacity:0}}
+.wslide .wt{font-weight:800;font-stretch:108%;font-size:clamp(32px,9vw,46px);overflow-wrap:anywhere}
+.wslide .wa{font:500 13px var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:#ffffffc0}
+.wplay{align-self:flex-start;margin-top:6px}
+.wl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.wl li{display:flex;align-items:center;gap:12px;animation:win .5s both;animation-delay:calc(var(--i)*.09s)}
+.wl li>b{font:800 22px Archivo,var(--f-ui);font-stretch:118%;width:28px;flex:none;color:#ffffffa0}
+.wl img{width:52px;height:52px;border-radius:6px;object-fit:cover;flex:none}
+.wl span{min-width:0;flex:1;display:flex;flex-direction:column}
+.wl i{font-style:normal;font-weight:600;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl small{font:500 11px var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:#ffffffa0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl em{font:500 12px var(--f-mono);font-style:normal;color:#ffffffc0;flex:none}
+.wla{margin-top:22px}
+.whours{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:20px}
+.whours i{flex:1;border-radius:3px 3px 1px 1px;background:#ffffff40;height:calc(4% + var(--v)*96%);transform-origin:bottom;animation:wgrow .8s both cubic-bezier(.2,.8,.2,1)}
+.whours i.on{background:#fff}
+@keyframes wgrow{from{transform:scaleY(0)}}
+.whx{display:flex;justify-content:space-between;font:500 10px var(--f-mono);color:#ffffff90}
+.wcard{align-self:center;width:min(62vw,300px,calc((100dvh - 250px)*.5625));aspect-ratio:9/16;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px #000a}
+.wcard canvas{width:100%;height:100%;display:block}
+.w-sum{align-items:stretch}
+.w-empty h2{font-size:clamp(34px,9vw,48px)}
+.hwrap{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;cursor:pointer;color:#fff;border-radius:8px;padding:16px;margin:16px 0 24px;font:inherit;
+  background:radial-gradient(80% 120% at 100% 0%,#22d3ee66,transparent 60%),linear-gradient(120deg,#3d5afe,#1b2a8f)}
+.hwrap b{display:block;font-family:Archivo,var(--f-ui);font-weight:800;font-stretch:112%;font-size:22px;letter-spacing:-.03em}
+.hwrap small{font:500 11px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#ffffffc8}
+.hwrap .wn{margin-left:auto;font-family:Archivo,var(--f-ui);font-weight:800;font-stretch:125%;font-size:30px;letter-spacing:-.04em;flex:none}
+.hcont+.hwrap{margin-top:-8px}
+/* compartir y temporizador */
+.ntb{display:flex;align-items:center;flex:none}
+#fsleep{position:relative}
+#fsleepT{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);font:600 9px var(--f-mono);color:var(--ac);font-style:normal;white-space:nowrap}
+.shprev{display:flex;justify-content:center;margin-top:4px}
+.shprev canvas{width:min(46vw,220px);aspect-ratio:9/16;height:auto;border-radius:10px;box-shadow:0 14px 34px #000a}
+.shlines{display:flex;flex-direction:column;gap:8px}
+.shlines button,.slgrid button{border:0;text-align:left;padding:12px 14px;border-radius:10px;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:inherit;cursor:pointer}
+.shlines button.on,.slgrid button.on{box-shadow:inset 0 0 0 2px var(--ac);background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.slgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.slgrid button{font:600 16px var(--f-ui);text-align:center;padding:16px 10px}
+.slgrid button[data-sl=end]{grid-column:1/-1}
+#slOff{margin-top:12px;width:100%;justify-content:center}
 </style>
 <style>
 html{-webkit-text-size-adjust:100%}
@@ -617,7 +679,7 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
   <div class="amb"><i></i><i></i><i></i></div>
   <canvas id="fw"></canvas>
   <div class="fh"><span>Sonando desde <b id="fsrc">Mi música</b></span><span style="display:flex"><button class="ic" id="eqBtn" title="Ecualizador (E)" aria-label="Ecualizador"><svg viewBox="0 0 24 24"><path d="M5 3h2v6h2v2H3V9h2zm2 10v8H5v-8zm4-10h2v10h2v2H9v-2h2zm2 14v4h-2v-4zm4-14h2v2h2v2h-6V5h2zm2 6v12h-2V9z"/></svg></button><button class="ic" id="lyrBtn" title="Letra (L)" aria-label="Letra"><svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2zm3 4v2h10V8zm0 4v2h7v-2z" transform="translate(-1 0)"/></svg></button><button class="ic fqbtn" id="fqb" title="Ver la cola" aria-label="Ver la cola"><svg viewBox="0 0 24 24"><path d="M3 5h13v2H3zm0 4h13v2H3zm0 4h9v2H3zm12 0 6 3.5-6 3.5z"/></svg></button><button class="ic" id="fclose" title="Cerrar (Esc)" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M5.6 8.3 12 14.6l6.4-6.3 1.4 1.4L12 17.5 4.2 9.7z"/></svg></button></span></div>
-  <div class="fart"><img id="fcov" alt=""><div class="lyr" id="lyr"></div><div class="nt"><div><h3 id="fti">—</h3><p id="far"></p></div><button class="heart" id="ffav" aria-label="Favorita"><svg viewBox="0 0 24 24"><path d="M12 20.5 3.9 12.6A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 8.1 6.3z"/></svg></button></div></div>
+  <div class="fart"><img id="fcov" alt=""><div class="lyr" id="lyr"></div><div class="nt"><div><h3 id="fti">—</h3><p id="far"></p></div><span class="ntb"><button class="heart" id="fsleep" aria-label="Temporizador para dormir" title="Temporizador"><svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" stroke-linejoin="round"/></svg><i id="fsleepT"></i></button><button class="heart" id="fshare" aria-label="Compartir canción" title="Compartir"><svg viewBox="0 0 24 24" style="fill:none!important;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></svg></button><button class="heart" id="ffav" aria-label="Favorita"><svg viewBox="0 0 24 24"><path d="M12 20.5 3.9 12.6A4.8 4.8 0 0 1 12 6.3a4.8 4.8 0 0 1 8.1 6.3z"/></svg></button></span></div></div>
   <div class="fq"><div class="qh">A continuación</div><div id="fqueue"></div></div>
   <div class="fctl">
     <div class="prog"><span class="tcur">0:00</span><input class="seek" type="range" min="0" max="1000" value="0" aria-label="Posición"><span class="tdur">0:00</span></div>
@@ -676,7 +738,8 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
     <button class="opt" id="mWatch"><span class="oi"><svg viewBox="0 0 24 24"><path d="M12 3v9.2l3.3-3.3 1.4 1.4L11 16l-5.7-5.7 1.4-1.4L10 12.2V3zM4 18h14v2H4z" transform="translate(1 0)"/></svg></span><span style="min-width:0"><b>Canciones descargadas</b><span class="ta wrap-t">Detecta las canciones nuevas que bajes con otras apps.</span></span></button>
     <button class="opt" id="mAdd"><span class="oi"><svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg></span><span style="min-width:0"><b>Añadir canciones</b><span class="ta wrap-t">Escanea una carpeta o elige canciones sueltas.</span></span></button>
     <button class="opt pipb" id="mPip"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 5h18v8h-2V7H5v10h6v2H3zm10 9h8v6h-8z"/></svg></span><span style="min-width:0"><b>Isla flotante</b><span class="ta wrap-t">Una ventanita con la canción y sus ondas que flota sobre cualquier app.</span></span></button>
-    <button class="opt" id="mSet"><span class="oi"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.8 1.7 1l.4 2.6h4l.4-2.6c.6-.2 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></span><span style="min-width:0"><b>Ajustes</b><span class="ta wrap-t">Saltar silencios, portadas en HD y animaciones.</span></span></button>
+    <button class="opt" id="mWrap"><span class="oi"><svg viewBox="0 0 24 24"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg></span><span style="min-width:0"><b>Tu año en Rizo</b><span class="ta wrap-t">Tus minutos, tus canciones y artistas favoritos del año.</span></span></button>
+    <button class="opt" id="mSet"><span class="oi"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.8 1.7 1l.4 2.6h4l.4-2.6c.6-.2 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></span><span style="min-width:0"><b>Ajustes</b><span class="ta wrap-t">Saltar silencios, transiciones suaves, portadas en HD y animaciones.</span></span></button>
     <button class="cancel" data-close="menusheet">Cerrar</button>
   </div>
 </div>
@@ -736,11 +799,38 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
     <p class="ta wrap-t" style="margin:0" id="ndet"></p>
     <button class="opt" id="fsOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4zm10 0h6v6h-2V6h-4zM4 14h2v4h4v2H4zm14 0h2v6h-6v-2h4z"/></svg></span><span style="min-width:0"><b>Pantalla completa</b><span class="ta wrap-t">Oculta la barra de estado para ver la música sin distracciones (Android).</span></span><span class="swt" id="fsSw"></span></button>
     <button class="opt" id="silOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zm4-3h2v10H7zm4 4h2v2h-2zm4-6h2v14h-2zm4 4h2v6h-2z"/></svg></span><span style="min-width:0"><b>Saltar silencios</b><span class="ta wrap-t">Pasa a la siguiente cuando una canción termina en silencio y empieza la próxima justo donde arranca la música.</span></span><span class="swt" id="silSw"></span></button>
+    <button class="opt" id="fdOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M2 18C7 18 9 6 12 6s5 12 10 12" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg></span><span style="min-width:0"><b>Transiciones suaves</b><span class="ta wrap-t">Cada canción entra y sale con el volumen subiendo y bajando poco a poco, sin cortes bruscos.</span></span><span class="swt" id="fdSw"></span></button>
     <button class="opt pipb" id="apOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 5h18v8h-2V7H5v10h6v2H3zm10 9h8v6h-8z"/></svg></span><span style="min-width:0"><b>Isla flotante al salir</b><span class="ta wrap-t">Se abre sola al minimizar la app mientras suena música, si tu navegador lo permite.</span></span><span class="swt" id="apSw"></span></button>
     <button class="opt" id="anOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M2 13c3-7 6-7 8 0s5 7 8 0 3-4 4-2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span style="min-width:0"><b>Animaciones siempre activas</b><span class="ta wrap-t">Las ondas, la isla y la apertura se mueven aunque el teléfono pida reducir animaciones.</span></span><span class="swt" id="anSw"></span></button>
     <button class="opt" id="hdOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h14V7zm2 2h2v2h2V9h2v6h-2v-2H9v2H7zm8 0h2.5a2.5 2.5 0 0 1 0 5H15z"/></svg></span><span style="min-width:0"><b>Portadas en HD</b><span class="ta wrap-t">Si una portada es de baja calidad, busca una sola vez la original en alta resolución (Apple Music) y la guarda.</span></span><span class="swt" id="hdSw"></span></button>
     <button class="cancel" id="setX">Cerrar</button>
   </div>
+</div>
+<div class="sheet-bg" id="sleepsheet" hidden>
+  <div class="sheet" role="dialog" aria-label="Temporizador para dormir">
+    <div class="grab"></div>
+    <h3>Temporizador para dormir</h3>
+    <p class="ta wrap-t" style="margin:0" id="slInfo">La música baja poco a poco y se detiene sola.</p>
+    <div class="slgrid" id="slGrid"><button data-sl="15">15 min</button><button data-sl="30">30 min</button><button data-sl="45">45 min</button><button data-sl="60">1 hora</button><button data-sl="end">Al terminar esta canción</button></div>
+    <button class="lbtn sec" id="slOff" hidden>Apagar temporizador</button>
+    <button class="cancel" data-close="sleepsheet">Cerrar</button>
+  </div>
+</div>
+<div class="sheet-bg" id="sharesheet" hidden>
+  <div class="sheet" role="dialog" aria-label="Compartir canción">
+    <div class="grab"></div>
+    <h3>Compartir canción</h3>
+    <div class="shprev"><canvas id="shCv" width="1080" height="1920"></canvas></div>
+    <p class="ta wrap-t" id="shHint" style="margin:14px 0 8px">Añade una línea de la letra (opcional)</p>
+    <div class="shlines" id="shLines"></div>
+    <div class="lacts" style="justify-content:flex-start;margin-top:14px"><button class="lbtn" id="shGo">Compartir</button><button class="lbtn sec" id="shSave">Guardar imagen</button></div>
+    <button class="cancel" data-close="sharesheet">Cerrar</button>
+  </div>
+</div>
+<div class="wrapd" id="wrapd" hidden role="dialog" aria-label="Tu año en Rizo">
+  <div class="wbars" id="wbars"></div>
+  <button class="wx" id="wrapX" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4z"/></svg></button>
+  <div class="wslide" id="wslide"></div>
 </div>
 <div class="cal" id="cal" hidden>
   <div class="calbox">
@@ -779,6 +869,20 @@ const fmt=s=>!isFinite(s)||!s?'0:00':Math.floor(s/60)+':'+String(Math.floor(s%60
 const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let tracks=[],cur=null,ctxIds=[],view='home',q='',shuffle=false,repeat=0,nid=1;
 let favs=new Set(store.get('onda-favs',['Ruta Nocturna|Demo']));let recent=[];
+let ST=store.get('rizo-stats',null);if(!ST||!ST.y)ST={since:Date.now(),y:{}};
+const stY=y=>ST.y[y]||(ST.y[y]={tr:{},d:{},h:Array(24).fill(0),id:0});
+const artOne=a=>String(a||'').split(' ·')[0].split(/\s*(?:,|&| feat\.?| ft\.?| x )\s*/i)[0].trim()||'Desconocido';
+function stAdd(title,artist,ms,at,play){
+  if(!(ms>0)||!title)return;const d=new Date(at||Date.now()),Y=stY(d.getFullYear());
+  const k=title+'|'+String(artist||'').split(' ·')[0];
+  const r=Y.tr[k]||(Y.tr[k]={t:title,a:artist||'',ms:0,p:0});r.ms+=ms;if(play)r.p++;
+  const dk=String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');Y.d[dk]=(Y.d[dk]||0)+ms;
+  Y.h[d.getHours()]+=ms;
+}
+const stSave=()=>store.set('rizo-stats',ST);
+const fadesOn=()=>store.get('rizo-fades',true);
+let SLP={at:0,end:false,min:0};
+
 const key=t=>t.title+'|'+t.artist.split(' ·')[0];
 const byId=id=>tracks.find(t=>t.id===id);
 /* inside the Android app (APK) the native bridge gives access to the phone's music, camera cut-out and media controls */
@@ -1295,7 +1399,7 @@ function applyNotch(){if(calib)return;nGeom=notchGeom();setIsl(nGeom)}
 function openSettings(){
   const g=notchGeom();
   $('ndet').textContent=g?(g.src==='manual'?'La isla usa tu ajuste manual.':'Detecté: '+g.src+'. La isla se coloca ahí automáticamente.'):(isIOS?'Instala la app en la pantalla de inicio para que la isla se coloque sobre la Isla Dinámica o el notch.':'Tu navegador no informa dónde está la cámara: activa la pantalla completa o ajústala a mano.');
-  $('fsOpt').hidden=NATIVE||isIOS||!document.documentElement.requestFullscreen||!mobile()||matchMedia('(display-mode: fullscreen)').matches;$('ndet').hidden=true;$('silSw').classList.toggle('on',silOn());$('anSw').classList.toggle('on',store.get('onda-anim',true));$('apSw').classList.toggle('on',store.get('onda-autopip',true));$('hdSw').classList.toggle('on',hdOn());$('fsSw').classList.toggle('on',!!store.get('onda-fs',false));
+  $('fsOpt').hidden=NATIVE||isIOS||!document.documentElement.requestFullscreen||!mobile()||matchMedia('(display-mode: fullscreen)').matches;$('ndet').hidden=true;$('silSw').classList.toggle('on',silOn());$('fdSw').classList.toggle('on',fadesOn());$('anSw').classList.toggle('on',store.get('onda-anim',true));$('apSw').classList.toggle('on',store.get('onda-autopip',true));$('hdSw').classList.toggle('on',hdOn());$('fsSw').classList.toggle('on',!!store.get('onda-fs',false));
   if(NATIVE){$$('.pipb').forEach(b=>b.hidden=true)}
   $('setsheet').hidden=false;
 }
@@ -1386,6 +1490,7 @@ function start(){
 }
 function step(dir,auto){
   const ids=(ctxIds.length?ctxIds:tracks.map(t=>t.id)).filter(byId);if(!ids.length)return;
+  if(auto&&SLP.end&&!(au.native&&au.native.on)){SLP.end=false;slpUI();au.pause();return}
   if(auto&&repeat===2){const t=byId(cur);au.currentTime=silOn()&&t?.trim?.s||0;skipping=false;start();return}
   const i=ids.indexOf(cur);
   if(shuffle&&ids.length>1){let r;do r=ids[Math.floor(Math.random()*ids.length)];while(r===cur);playId(r);return}
@@ -1838,6 +1943,7 @@ function renderHome(){
   }else if(!own.length){
     html+=`<div class="hwel"><b>Tu música, sin prisa.</b><p>Escanea la carpeta donde guardas tus canciones; Rizo les pone portada, letra y su propio color.</p><div class="lacts" style="justify-content:flex-start"><button class="lbtn" data-add>Añadir mi música</button><button class="lbtn link" id="hdemo">o escucha los ejemplos</button></div></div>`;
   }
+  {const m=new Date().getMonth();if(m===11||m===0){const W=stCalc(stYear());if(W.ms>=5*60000)html+=`<button class="hwrap" id="hwrap"><span><small>Ya está listo</small><b>Tu ${W.y} en Rizo</b></span><span class="wn">${W.min.toLocaleString('es-MX')}<small style="display:block;text-align:right">min</small></span></button>`}}
   html+=sec('Recién llegadas',own.slice(-12).reverse());
   html+=sec('Lo último que sonó',recent.map(byId).filter(Boolean).slice(0,12));
   html+=sec('Tus consentidas',tracks.filter(x=>favs.has(key(x))).slice(0,12));
@@ -1846,6 +1952,7 @@ function renderHome(){
 }
 $('homeBody').addEventListener('click',e=>{
   if(e.target.closest('[data-add]')){openSheet();return}
+  if(e.target.closest('#hwrap')){openWrap();return}
   if(e.target.closest('#hdemo')){playId(tracks[0].id,tracks.map(x=>x.id));if(mobile())openFull();return}
   if(e.target.closest('#hcont')){if(au.paused)start();else if(!mobile())au.pause();if(mobile())openFull();return}
   const c=e.target.closest('[data-id]');if(!c)return;
@@ -2102,10 +2209,11 @@ function nativeQueue(t,mode,play){
   RZ.playerSet(o).catch(()=>{});
 }
 function nativeSyncQueue(){const S=au.native,t=byId(cur);if(S&&S.on&&!S.loading&&nativeOK(t)&&kOf(t)===S.k)nativeQueue(t,'sync')}
-function nativeModeSync(){if(RZ)RZ.playerMode({repeat,shuffle,silence:silOn()}).catch(()=>{})}
+function nativeModeSync(){if(RZ)RZ.playerMode({repeat,shuffle,silence:silOn(),fades:store.get('rizo-fades',true)}).catch(()=>{})}
 /* events from the native player: play/pause from the notification, the island or the headphones, next song, position */
 function nativePlayerEvent(e){
   const S=au.native;if(!S||!e)return;
+  if(typeof e.sleepLeft==='number'){SLP.at=e.sleepLeft>0?Date.now()+e.sleepLeft:0;SLP.end=!!e.sleepEnd;if(!SLP.at)SLP.min=0;slpUI()}
   if(!e.k){if(S.on&&(e.type==='stop')){S.on=false;S.playing=false;S.k=null;S.qsig='';S.retick();au.fire('pause')}return}
   if(e.k!==S.k){
     const t=tracks.find(x=>kOf(x)===e.k);if(!t)return;
@@ -2140,6 +2248,239 @@ if(NATIVE){
   setInterval(nativeSyncQueue,3000);
   setInterval(()=>{if(tracks.some(t=>canNative(t)&&!nativeOK(t)))exportAll()},20000);
 }
+
+
+/* ---------- Tu año en Rizo: lo que escuchas se cuenta solo en tu teléfono ---------- */
+
+/* in the browser the app counts by itself (in the APK the native player counts, even with the app closed) */
+const stW={id:0,acc:0,tot:0,play:0,done:false,last:0};
+function stFlushW(){const t=byId(stW.id);if(t&&!t.demo&&stW.acc>800){stAdd(t.title,t.artist,stW.acc,Date.now(),stW.play);stSave()}stW.acc=0;stW.play=0}
+au.addEventListener('timeupdate',()=>{
+  if((au.native&&au.native.on)||au.paused){stW.last=0;return}
+  const n=performance.now();
+  if(stW.id!==cur){stFlushW();stW.id=cur;stW.tot=0;stW.done=false;stW.last=0}
+  if(stW.last){const d=Math.min(1500,n-stW.last);stW.acc+=d;stW.tot+=d;if(!stW.done&&stW.tot>=30000){stW.done=true;stW.play=1}}
+  stW.last=n;if(stW.acc>=15000)stFlushW();
+});
+au.addEventListener('pause',()=>{stW.last=0;stFlushW()});
+addEventListener('pagehide',stFlushW);
+async function stImport(){
+  if(!RZ||!RZ.statsPending)return;
+  try{const r=await RZ.statsPending(),L=r&&r.items||[];
+    L.forEach(x=>{const t=tracks.find(y=>kOf(y)===x.k);if(t&&t.demo)return;stAdd(x.t,x.a,+x.ms||0,+x.at||Date.now(),+x.p)});if(L.length){stSave();renderHome()}}catch(e){}
+}
+if(RZ&&RZ.statsPending){setTimeout(stImport,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(stImport,400)})}
+
+function stYear(){
+  const n=new Date(),y=n.getFullYear(),tot=Y=>Y?Object.values(Y.tr).reduce((s,r)=>s+r.ms,0):0;
+  /* in January the summary is still last year's, until this year has something to tell */
+  if(n.getMonth()===0&&tot(ST.y[y-1])>tot(ST.y[y])*3)return y-1;
+  return y;
+}
+function stCalc(y){
+  const Y=ST.y[y]||{tr:{},d:{},h:Array(24).fill(0),id:0};
+  const tr=Object.entries(Y.tr).map(([k,r])=>Object.assign({k},r));
+  const ms=tr.reduce((s,r)=>s+r.ms,0);
+  const songs=tr.slice().sort((a,b)=>(b.p-a.p)||(b.ms-a.ms));
+  const am=new Map();tr.forEach(r=>{const a=artOne(r.a),o=am.get(a)||{a,ms:0,p:0,n:0};o.ms+=r.ms;o.p+=r.p;o.n++;am.set(a,o)});
+  const arts=[...am.values()].sort((a,b)=>b.ms-a.ms);
+  const days=Object.keys(Y.d).length,best=Object.entries(Y.d).sort((a,b)=>b[1]-a[1])[0];
+  const h=Y.h||Array(24).fill(0),hm=h.indexOf(Math.max(...h));
+  return{y,ms,min:Math.round(ms/60000),songs,arts,days,best,h,hm,id:Y.id||0,plays:tr.reduce((s,r)=>s+r.p,0)};
+}
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const trOf=k=>tracks.find(x=>!x.demo&&key(x)===k);
+const covOf=r=>{const t=trOf(r.k);return t?t.cover:cover((r.t.length*47)%360,r.t,r.t.length+3)};
+const momOf=h=>h<6?'de madrugada':h<12?'por la mañana':h<19?'por la tarde':'por la noche';
+const hh=h=>(h%12||12)+(h<12?' a. m.':' p. m.');
+const nf=n=>Math.round(n).toLocaleString('es-MX');
+
+let WR=null;
+function wrapSlides(S){
+  const yy=S.y,sl=[];
+  if(S.ms<5*60000){
+    sl.push({c:'w-empty',h:`<span class="wk">Tu ${yy} en Rizo</span><h2>Rizo apenas empezó a contar.</h2><p>Desde ahora cada canción que escuches suma —también con la app cerrada o desde el widget—. Todo se queda en tu teléfono.</p><p class="wm">${S.min?`Llevas <b>${S.min} min</b>. `:''}Vuelve en unos días y aquí estará tu resumen.</p>`});
+    return sl;
+  }
+  sl.push({c:'w-intro',h:`<span class="wk">Rizo · ${yy}</span><h2>Tu ${yy}<br><em>en Rizo</em></h2><p>Lo que escuchaste, contado en tu teléfono.</p><span class="wtap">Toca para empezar</span>`});
+  sl.push({c:'w-min',h:`<span class="wk">Minutos escuchados</span><div class="wbig" data-count="${S.min}">0</div><p>Eso son <b>${(S.ms/3600000).toFixed(S.ms>36e6?0:1)} horas</b> de música en <b>${S.days} ${S.days===1?'día':'días'}</b>.</p>${S.best?`<p class="wm">Tu día más musical fue el ${+S.best[0].slice(3)} de ${MES[+S.best[0].slice(0,2)-1]}: ${nf(S.best[1]/60000)} min.</p>`:''}`});
+  const s1=S.songs[0];
+  if(s1)sl.push({c:'w-song',h:`<span class="wk">Tu canción del año</span><img class="wcov" src="${covOf(s1)}" alt=""><h2 class="wt">${esc(s1.t)}</h2><p class="wa">${esc(s1.a)}</p><p class="wm">${s1.p?`La pusiste <b>${s1.p} ${s1.p===1?'vez':'veces'}</b> · `:''}${nf(s1.ms/60000)} min</p>${trOf(s1.k)?`<button class="lbtn wplay" data-wplay="${esc(s1.k)}">Escucharla</button>`:''}`});
+  if(S.songs.length>1)sl.push({c:'w-top',h:`<span class="wk">Tus canciones más escuchadas</span><ol class="wl">${S.songs.slice(0,5).map((r,i)=>`<li style="--i:${i}"><b>${i+1}</b><img src="${covOf(r)}" alt=""><span><i>${esc(r.t)}</i><small>${esc(r.a)}</small></span><em>${r.p?r.p+'×':nf(r.ms/60000)+' min'}</em></li>`).join('')}</ol>`});
+  if(S.arts.length)sl.push({c:'w-art',h:`<span class="wk">Tus artistas</span><h2 class="wt">${esc(S.arts[0].a)}</h2><p class="wa">${nf(S.arts[0].ms/60000)} min con su música</p>${S.arts.length>1?`<ol class="wl wla">${S.arts.slice(1,5).map((a,i)=>`<li style="--i:${i}"><b>${i+2}</b><span><i>${esc(a.a)}</i><small>${a.n} ${a.n===1?'canción':'canciones'}</small></span><em>${nf(a.ms/60000)} min</em></li>`).join('')}</ol>`:''}`});
+  const mx=Math.max(...S.h)||1;
+  sl.push({c:'w-hour',h:`<span class="wk">Tu momento</span><h2>Escuchas más<br><em>${momOf(S.hm)}</em></h2><div class="whours">${S.h.map((v,i)=>`<i style="--v:${(v/mx).toFixed(3)}" class="${i===S.hm?'on':''}"></i>`).join('')}</div><div class="whx"><span>12 a. m.</span><span>6</span><span>12 p. m.</span><span>6</span><span>11</span></div><p class="wm">Tu hora favorita: las ${hh(S.hm)}</p>`});
+  if(S.id)sl.push({c:'w-id',h:`<span class="wk">Reconocidas</span><div class="wbig" data-count="${S.id}">0</div><p>${S.id===1?'canción que Rizo te dijo cómo se llamaba':'canciones que Rizo te dijo cómo se llamaban'} este año.</p>`});
+  sl.push({c:'w-sum',h:`<span class="wk">Resumen</span><div class="wcard"><canvas id="wsumCv" width="1080" height="1920"></canvas></div><div class="lacts" style="justify-content:center"><button class="lbtn" id="wrShare">Compartir</button><button class="lbtn sec" id="wrAgain">Ver de nuevo</button></div>`});
+  return sl;
+}
+function openWrap(){
+  stFlushW();
+  const go=()=>{
+    const S=stCalc(stYear()),s1=S.songs[0],t=s1&&trOf(s1.k);
+    const P=t?(t.pal||hpal(t.hue)):BRAND;
+    WR={S,sl:wrapSlides(S),i:0,t0:0,held:false,P};
+    const el=$('wrapd');
+    el.style.setProperty('--w1',`hsl(${P[0].h} ${Math.min(P[0].s,90)}% 55%)`);el.style.setProperty('--w2',`hsl(${P[1].h} ${Math.min(P[1].s,85)}% 42%)`);el.style.setProperty('--w3',`hsl(${P[2].h} ${Math.min(P[2].s,80)}% 26%)`);
+    $('wbars').innerHTML=WR.sl.map(()=>'<i><b></b></i>').join('');
+    el.hidden=false;wrapShow(0);
+    if(mobile()){try{history.pushState({onda:'wrap'},'');WR.pushed=true}catch(e){}}
+  };
+  if(RZ&&RZ.statsPending)stImport().then(go);else go();
+}
+function closeWrap(fromPop){if(!WR)return;const p=WR.pushed;WR=null;$('wrapd').hidden=true;cancelAnimationFrame(wrapRaf);if(p&&fromPop!==true){try{history.back()}catch(e){}}}
+addEventListener('popstate',()=>{if(WR)closeWrap(true)});
+let wrapRaf=0;
+const WDUR=7000;
+function wrapShow(i){
+  if(!WR)return;i=Math.max(0,Math.min(WR.sl.length-1,i));WR.i=i;WR.t0=performance.now();WR.el=0;
+  const s=WR.sl[i],box=$('wslide');
+  box.className='wslide '+s.c;box.innerHTML=s.h;
+  $$('#wbars i').forEach((b,j)=>b.firstChild.style.width=j<i?'100%':'0%');
+  box.querySelectorAll('[data-count]').forEach(n=>{const to=+n.dataset.count,t0=performance.now(),D=reduce?0:1400;const f=now=>{const k=D?Math.min(1,(now-t0)/D):1;n.textContent=nf(to*(1-Math.pow(1-k,3)));if(k<1&&WR)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  if(s.c==='w-sum')wrapCard($('wsumCv'));
+  cancelAnimationFrame(wrapRaf);
+  const last=i===WR.sl.length-1,tick=now=>{if(!WR)return;
+    if(WR.held){WR.t0=now-WR.el}else WR.el=now-WR.t0;
+    const b=$$('#wbars i')[WR.i];if(b)b.firstChild.style.width=last?'100%':Math.min(100,WR.el/WDUR*100)+'%';
+    if(!last&&WR.el>=WDUR){wrapShow(WR.i+1);return}
+    wrapRaf=requestAnimationFrame(tick)};
+  wrapRaf=requestAnimationFrame(tick);
+}
+$('wrapd').addEventListener('click',e=>{
+  if(!WR)return;
+  if(e.target.closest('#wrapX')){closeWrap();return}
+  const pl=e.target.closest('[data-wplay]');if(pl){const t=trOf(pl.dataset.wplay);if(t){closeWrap();playId(t.id,tracks.map(x=>x.id));if(mobile())openFull()}return}
+  if(e.target.closest("#wrShare")){wrapShare();return}
+  if(e.target.closest("#wrAgain")){wrapShow(0);return}
+  if(e.target.closest('button,a'))return;
+  if(e.clientX<innerWidth*.3)wrapShow(WR.i-1);else if(WR.i<WR.sl.length-1)wrapShow(WR.i+1);
+});
+$('wrapd').addEventListener('pointerdown',()=>{if(WR)WR.held=true});
+['pointerup','pointercancel','pointerleave'].forEach(n=>$('wrapd').addEventListener(n,()=>{if(WR)WR.held=false}));
+document.addEventListener('keydown',e=>{if(!WR)return;if(e.key==='Escape')closeWrap();else if(e.key==='ArrowRight')wrapShow(WR.i+1);else if(e.key==='ArrowLeft')wrapShow(WR.i-1)});
+
+/* ---------- images to share (1080×1920, the size of a story) ---------- */
+const srcImg=src=>new Promise(r=>{if(!src){r(null);return}const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src});
+async function cardFonts(){try{await Promise.all(['800 80px Archivo','400 40px Archivo','600 40px Geist','500 30px "Geist Mono"'].map(f=>document.fonts.load(f)))}catch(e){}}
+function cardBg(g,P,W,H){
+  const c=(x,l,s)=>`hsl(${x.h} ${Math.min(x.s,s||88)}% ${l}%)`;
+  const gr=g.createLinearGradient(0,0,W*.4,H);gr.addColorStop(0,c(P[0],46));gr.addColorStop(.55,c(P[1],24,80));gr.addColorStop(1,c(P[2],9,70));
+  g.fillStyle=gr;g.fillRect(0,0,W,H);
+  const rg=g.createRadialGradient(W*.85,H*.12,0,W*.85,H*.12,W*.9);rg.addColorStop(0,`hsla(${P[1].h},90%,65%,.38)`);rg.addColorStop(1,'transparent');g.fillStyle=rg;g.fillRect(0,0,W,H);
+}
+function cardWaves(g,P,W,y,A){
+  for(let k=2;k>=0;k--){const C=P[k%3];g.beginPath();
+    for(let x=0;x<=W;x+=6){const u=x/W,yy=y+Math.sin(u*Math.PI*(3.2+k*.9)+k*1.9)*A*(1-k*.2)*(.35+.65*Math.sin(Math.PI*u));x?g.lineTo(x,yy):g.moveTo(x,yy)}
+    g.lineWidth=k?5:7;g.lineCap='round';g.strokeStyle=`hsla(${C.h},${Math.min(C.s,90)}%,${k?72:82}%,${k===0?.9:k===1?.5:.3})`;g.stroke()}
+}
+function cardMark(g,W,H){
+  g.textAlign='center';g.fillStyle='#ffffffd9';g.font='800 46px Archivo,Geist,sans-serif';try{g.fontStretch='expanded'}catch(e){}
+  g.fillText('rizo',W/2,H-110);try{g.fontStretch='normal'}catch(e){}
+  g.font='500 24px "Geist Mono",monospace';g.fillStyle='#ffffff8c';g.fillText('TU MÚSICA, SIN PRISA',W/2,H-66);
+}
+function wrapLines(g,txt,w,max){const words=String(txt).split(/\s+/),out=[];let line='';for(const x of words){const tt=line?line+' '+x:x;if(g.measureText(tt).width>w&&line){out.push(line);line=x}else line=tt}if(line)out.push(line);if(out.length>max){out.length=max;out[max-1]=fitText(g,out[max-1]+'…',w)}return out}
+async function songCard(cv,t,lyric){
+  await cardFonts();
+  const g=cv.getContext('2d'),W=1080,H=1920,P=t.pal||hpal(t.hue);
+  g.clearRect(0,0,W,H);cardBg(g,P,W,H);
+  const img=await srcImg(big(t)||t.cover),S=760,x=(W-S)/2,y=lyric?250:330;
+  g.save();g.shadowColor='#0009';g.shadowBlur=90;g.shadowOffsetY=40;rr(g,x,y,S,S,28);g.fillStyle='#000';g.fill();g.restore();
+  g.save();rr(g,x,y,S,S,28);g.clip();if(img){const s=Math.min(img.width,img.height);g.drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,x,y,S,S)}g.restore();
+  g.textAlign='left';let ty=y+S+110;
+  g.fillStyle='#fff';g.font='800 78px Archivo,Geist,sans-serif';try{g.fontStretch='semi-expanded'}catch(e){}
+  wrapLines(g,t.title,S,2).forEach(l=>{g.fillText(l,x,ty);ty+=84});try{g.fontStretch='normal'}catch(e){}
+  g.font='500 30px "Geist Mono",monospace';g.fillStyle='#ffffffb3';g.fillText(fitText(g,String(t.artist).toUpperCase(),S),x,ty+4);ty+=60;
+  if(lyric){
+    g.fillStyle='#ffffff';g.font='500 60px Archivo,Geist,sans-serif';
+    const L=wrapLines(g,'«'+lyric+'»',S,3);ty+=40;g.fillStyle='#ffffff40';g.fillRect(x,ty-52,6,L.length*74);g.fillStyle='#fff';
+    L.forEach(l=>{g.fillText(l,x+34,ty);ty+=74});
+  }
+  cardWaves(g,P,W,H-300,46);cardMark(g,W,H);
+}
+async function wrapCard(cv){
+  if(!cv||!WR)return;await cardFonts();
+  const S=WR.S,P=WR.P,g=cv.getContext('2d'),W=1080,H=1920;
+  cardBg(g,P,W,H);g.textAlign='left';
+  g.fillStyle='#ffffffb3';g.font='500 30px "Geist Mono",monospace';g.fillText('MI '+S.y+' EN RIZO',90,180);
+  g.fillStyle='#fff';g.font='800 200px Archivo,Geist,sans-serif';try{g.fontStretch='expanded'}catch(e){}
+  g.fillText(nf(S.min),84,390);try{g.fontStretch='normal'}catch(e){}
+  g.font='500 34px "Geist Mono",monospace';g.fillStyle='#ffffffcc';g.fillText('MINUTOS ESCUCHADOS',90,450);
+  const s1=S.songs[0];let y=560;
+  if(s1){const img=await srcImg(covOf(s1));g.save();rr(g,90,y,300,300,20);g.clip();if(img)g.drawImage(img,90,y,300,300);g.restore();
+    g.fillStyle='#ffffffb3';g.font='500 26px "Geist Mono",monospace';g.fillText('CANCIÓN DEL AÑO',430,y+50);
+    g.fillStyle='#fff';g.font='800 56px Archivo,Geist,sans-serif';const TL=wrapLines(g,s1.t,560,3);TL.forEach((l,i)=>g.fillText(l,430,y+120+i*62));
+    g.font='500 28px "Geist Mono",monospace';g.fillStyle='#ffffffb3';g.fillText(fitText(g,String(s1.a).toUpperCase(),560),430,y+120+TL.length*62+10);if(s1.p){g.fillText(s1.p+(s1.p===1?' VEZ':' VECES'),430,y+120+TL.length*62+56)}y+=400}
+  const col=(title,list,x)=>{g.fillStyle='#ffffffb3';g.font='500 26px "Geist Mono",monospace';g.fillText(title,x,y);g.font='600 38px Geist,sans-serif';list.forEach((v,i)=>{g.fillStyle='#ffffff80';g.fillText(String(i+1),x,y+70+i*62);g.fillStyle='#fff';g.fillText(fitText(g,v,400),x+44,y+70+i*62)})};
+  col('CANCIONES',S.songs.slice(0,5).map(r=>r.t),90);col('ARTISTAS',S.arts.slice(0,5).map(a=>a.a),560);
+  y+=420;g.fillStyle='#ffffffb3';g.font='500 26px "Geist Mono",monospace';g.fillText('ESCUCHO MÁS',90,y);g.fillStyle='#fff';g.font='800 50px Archivo,Geist,sans-serif';g.fillText(momOf(S.hm).replace(/^(de|por) la |^de /,'').replace(/^./,c=>c.toUpperCase()),90,y+64);
+  g.fillStyle='#ffffffb3';g.font='500 26px "Geist Mono",monospace';g.fillText('DÍAS CON MÚSICA',560,y);g.fillStyle='#fff';g.font='800 50px Archivo,Geist,sans-serif';g.fillText(String(S.days),560,y+64);
+  cardWaves(g,P,W,H-300,46);cardMark(g,W,H);
+}
+async function shareCanvas(cv,name,text){
+  const data=cv.toDataURL('image/png');
+  if(RZ&&RZ.shareImage){try{await RZ.shareImage({data,text})}catch(e){toast('No se pudo compartir.')}return}
+  try{const blob=await (await fetch(data)).blob(),f=new File([blob],name,{type:'image/png'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=data;a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Imagen guardada en tus descargas.');
+}
+function wrapShare(){if(WR)shareCanvas($('wsumCv'),'mi-'+WR.S.y+'-en-rizo.png','Mi '+WR.S.y+' en Rizo')}
+$('mWrap').onclick=()=>{$('menusheet').hidden=true;openWrap()};
+
+/* ---------- compartir la canción que suena ---------- */
+let SH=null;
+async function openShare(){
+  const t=byId(cur);if(!t)return;
+  let lines=[];
+  try{const row=await getLyr(t);if(row){
+    if(row.synced){const L=parseLRC(row.synced).filter(l=>l.text&&l.text.trim());const now=au.currentTime;let i=0;L.forEach((l,j)=>{if(l.t<=now+.3)i=j});lines=L.slice(Math.max(0,i-1),i+6).map(l=>l.text.trim());if(au.currentTime<5)lines=L.slice(0,7).map(l=>l.text.trim())}
+    else if(row.plain)lines=row.plain.split(/\n+/).map(s=>s.trim()).filter(s=>s&&!/^\[/.test(s)).slice(0,7);
+  }}catch(e){}
+  lines=[...new Set(lines)].filter(s=>s.length<140).slice(0,6);
+  SH={t,lines,sel:-1};
+  $('shLines').innerHTML=`<button class="on" data-shl="-1">Sin letra</button>`+lines.map((l,i)=>`<button data-shl="${i}">${esc(l)}</button>`).join('');
+  $('shHint').textContent=lines.length?'Añade una línea de la letra (opcional)':'Esta canción no tiene letra guardada; la tarjeta va sin ella.';
+  $('shSave').hidden=NATIVE;
+  $('sharesheet').hidden=false;songCard($('shCv'),t,'');
+}
+$('shLines').onclick=e=>{const b=e.target.closest('[data-shl]');if(!b||!SH)return;SH.sel=+b.dataset.shl;$$('#shLines button').forEach(x=>x.classList.toggle('on',x===b));songCard($('shCv'),SH.t,SH.lines[SH.sel]||'')};
+const shName=()=>'rizo-'+(SH.t.title||'cancion').toLowerCase().normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-|-$/g,'').slice(0,40)+'.png';
+$('shGo').onclick=()=>{if(SH)shareCanvas($('shCv'),shName(),SH.t.title+' · '+SH.t.artist)};
+$('shSave').onclick=()=>{if(!SH)return;const a=document.createElement('a');a.href=$('shCv').toDataURL('image/png');a.download=shName();document.body.appendChild(a);a.click();a.remove()};
+$('fshare').onclick=openShare;
+
+/* ---------- temporizador para dormir y transiciones suaves ---------- */
+function slpLeft(){return SLP.at?Math.max(0,SLP.at-Date.now()):0}
+function slpUI(){
+  const on=SLP.end||slpLeft()>0,m=Math.ceil(slpLeft()/60000);
+  $('fsleep').classList.toggle('on',on);$('fsleepT').textContent=SLP.end?'fin':on?m+'′':'';
+  $('slOff').hidden=!on;$('slInfo').textContent=SLP.end?'La música se detiene al terminar esta canción.':on?`La música se apaga en ${m} ${m===1?'minuto':'minutos'}. Baja poco a poco al final.`:'La música baja poco a poco y se detiene sola.';
+  $$('#slGrid button').forEach(b=>b.classList.toggle('on',b.dataset.sl==='end'?SLP.end:(on&&!SLP.end&&+b.dataset.sl===SLP.min)));
+}
+function slpSet(min,end){
+  SLP={at:min>0?Date.now()+min*60000:0,end:!!end,min:min||0};slpUI();
+  if(RZ&&RZ.playerSleep)RZ.playerSleep({minutes:min||0,end:!!end}).then(r=>{if(r){SLP.at=r.left>0?Date.now()+r.left:0;SLP.end=!!r.end;slpUI()}}).catch(()=>{});
+}
+$('fsleep').onclick=()=>{slpUI();$('sleepsheet').hidden=false};
+$('slGrid').onclick=e=>{const b=e.target.closest('[data-sl]');if(!b)return;const v=b.dataset.sl;
+  if(v==='end')slpSet(0,true);else slpSet(+v,false);$('sleepsheet').hidden=true;
+  toast(v==='end'?'Se detiene al terminar esta canción.':`Se apaga en ${v} minutos.`)};
+$('slOff').onclick=()=>{slpSet(0,false);$('sleepsheet').hidden=true;toast('Temporizador apagado.')};
+setInterval(slpUI,15000);
+/* in the browser the app fades and stops by itself; in the APK the native player does it */
+const realAu=$('au');
+function webFade(){
+  if(au.native&&au.native.on){return}
+  const base=(+vol.value||0)/100;let k=1;
+  if(!au.paused&&au.duration&&isFinite(au.duration)){
+    const t=byId(cur),now=au.currentTime,st=silOn()&&t?.trim?.s||0,en=silOn()&&t?.trim?.e||au.duration;
+    if(fadesOn()){if(now-st<1.4)k=Math.max(.04,(now-st)/1.4);if(repeat!==2&&en-now<2)k=Math.min(k,Math.max(0,(en-now)/2))}
+  }
+  if(SLP.at&&!au.paused){const l=slpLeft();if(l<=0){SLP.at=0;au.pause();realAu.volume=base;slpUI();return}if(l<12000)k=Math.min(k,l/12000)}
+  const v=Math.max(0,Math.min(1,base*k));if(Math.abs(realAu.volume-v)>.004)realAu.volume=v;
+}
+au.addEventListener('timeupdate',webFade);setInterval(()=>{if(!au.paused)webFade()},120);
+$('fdOpt').onclick=()=>{const on=!fadesOn();store.set('rizo-fades',on);nativeModeSync();$('fdSw').classList.toggle('on',on);toast(on?'Transiciones suaves activadas.':'Transiciones suaves desactivadas.')};
 
 /* ---------- ¿Qué canción suena? (reconocer por el micrófono) ---------- */
 /* Shazam-compatible audio signature (port of the open-source SongRec / ShazamIO algorithm).
@@ -2329,6 +2670,7 @@ async function idSend(blob){
   idSave(r);
 }
 function idKeep(r){
+  stY(new Date().getFullYear()).id++;stSave();
   const H=store.get('rizo-heard',[]).filter(x=>!(normS(x.title)===normS(r.title)&&normS(x.artist)===normS(r.artist)));
   H.unshift(r);H.sort((a,b)=>(b.t||0)-(a.t||0));store.set('rizo-heard',H.slice(0,30));
 }
