@@ -13,3 +13,4 @@ native/android/app/src/main/assets/public/
 # Llave de firma: no se sube a GitHub
 *.keystore
 *.jks
+native/android/keystore.properties

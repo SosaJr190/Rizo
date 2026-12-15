@@ -8,6 +8,17 @@
 
 - **Rendimiento en el Motorola G15**: debería detectarse como «Gama baja» (Ajustes → Rendimiento). Confirmar que ya no se traba.
 
+## Hecho en la versión 1.10.3 — lista para la tienda de Honor
+- **Llave de publicación propia** (`native/android/rizo-release.jks` + `keystore.properties`, fuera de GitHub).
+  `./gradlew assembleRelease` → APK para la tienda; `bundleRelease` → .aab por si algún día va a Google Play.
+  El APK de GitHub sigue con la llave de prueba para que se instale encima de las versiones anteriores.
+- **Política de privacidad**: `privacidad/` → https://sosajr190.github.io/rizo/privacidad/ ; enlace en Ajustes y en la
+  página de descarga.
+- **Carpeta `tienda/`**: textos de la ficha (TEXTOS.md), pasos para publicar (PASOS-HONOR.md), ícono 512/216,
+  6 capturas 1080×1920 y gráfico 1024×500.
+- **Pendiente de decidir**: el reconocimiento usa el servicio interno de Shazam (no es una API pública). Para la
+  tienda podría pedirse cambiarlo por AudD (API oficial, con clave propia).
+
 ## Hecho en la versión 1.10.2
 - **Al salir y volver a entrar ya no cambia a la primera canción** (reporte de un amigo probando la 1.10.1).
   Causas encontradas y reproducidas en el simulador:

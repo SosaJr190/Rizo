@@ -79,7 +79,7 @@ FONTS = ["fonts/fonts.css"] + ["fonts/" + f.name for f in sorted(pathlib.Path('f
   ]
 }
 ''')
-(out/'sw.js').write_text('''const CACHE='rizo-v8';
+(out/'sw.js').write_text('''const CACHE='rizo-v9';
 const SHELL=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-64.png','''+','.join(repr(f) for f in FONTS)+'''];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
@@ -122,4 +122,10 @@ if land.exists():
     apk = pathlib.Path('Rizo.apk')
     size = f"{apk.stat().st_size/1048576:.1f} MB" if apk.exists() else "APK"
     (dst/'index.html').write_text((dst/'index.html').read_text().replace('{{VERSION}}', ver).replace(' · APK · {{SIZE}}', ' · ' + size if apk.exists() else '').replace('{{SIZE}}', size))
+# política de privacidad: docs/privacidad/ (la piden las tiendas de apps)
+priv = pathlib.Path('privacidad')
+if priv.exists():
+    dst = out/'privacidad'
+    if dst.exists(): shutil.rmtree(dst)
+    shutil.copytree(priv, dst)
 print('ok')

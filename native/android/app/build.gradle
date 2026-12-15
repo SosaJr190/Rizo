@@ -7,8 +7,8 @@ android {
         applicationId "app.rizo.player"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 18
-        versionName "1.10.2"
+        versionCode 19
+        versionName "1.10.3"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.
@@ -18,6 +18,18 @@ android {
     }
     // Llave de prueba fija: así cada APK nuevo se instala encima del anterior sin perder la biblioteca.
     signingConfigs {
+        // Llave de publicación para las tiendas: vive sólo en esta computadora (keystore.properties y rizo-release.jks no se suben a GitHub)
+        def relProps = new Properties()
+        def relFile = rootProject.file('keystore.properties')
+        if (relFile.exists()) relFile.withInputStream { relProps.load(it) }
+        if (relProps['storeFile']) {
+            release {
+                storeFile rootProject.file(relProps['storeFile'])
+                storePassword relProps['storePassword']
+                keyAlias relProps['keyAlias']
+                keyPassword relProps['keyPassword']
+            }
+        }
         debug {
             storeFile file('../rizo-debug.keystore')
             storePassword 'android'
@@ -27,6 +39,7 @@ android {
     }
     buildTypes {
         release {
+            if (signingConfigs.findByName('release')) signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

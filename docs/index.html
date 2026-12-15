@@ -867,6 +867,7 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
     <button class="opt" id="anOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M2 13c3-7 6-7 8 0s5 7 8 0 3-4 4-2" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span><span style="min-width:0"><b>Animaciones siempre activas</b><span class="ta wrap-t">Las ondas, la isla y la apertura se mueven aunque el teléfono pida reducir animaciones.</span></span><span class="swt" id="anSw"></span></button>
     <button class="opt" id="tierOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span style="min-width:0"><b>Rendimiento</b><span class="ta wrap-t"><span id="tierV">Automático</span> · Toca para cambiar. En gama baja las ondas se dibujan más ligeras para que todo vaya fluido.</span></span></button>
     <button class="opt" id="hdOpt"><span class="oi"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zm2 2v10h14V7zm2 2h2v2h2V9h2v6h-2v-2H9v2H7zm8 0h2.5a2.5 2.5 0 0 1 0 5H15z"/></svg></span><span style="min-width:0"><b>Portadas en HD</b><span class="ta wrap-t">Si una portada es de baja calidad, busca una sola vez la original en alta resolución (Apple Music) y la guarda.</span></span><span class="swt" id="hdSw"></span></button>
+    <p class="ta wrap-t" style="margin:14px 2px 0;font-size:13px">Rizo no tiene cuentas ni anuncios, y tu música y lo que escuchas se quedan en tu teléfono. <a href="#" id="privLink" style="color:inherit;text-decoration:underline">Política de privacidad</a></p>
     <button class="cancel" id="setX">Cerrar</button>
   </div>
 </div>
@@ -2787,6 +2788,7 @@ function autoSync(){
   if(json===autoSig)return;autoSig=json;RZ.autoLibrary({json}).catch(()=>{autoSig=''});
 }
 if(NATIVE){setTimeout(autoSync,6000);setInterval(()=>{if(!document.hidden)autoSync()},30000);document.addEventListener('visibilitychange',()=>{if(document.hidden)autoSync()})}
+$('privLink').onclick=e=>{e.preventDefault();openSite('https://sosajr190.github.io/rizo/privacidad/')};
 $('tierOpt').onclick=()=>{const order=['auto','0','1','2','3'],m=order[(order.indexOf(tierMode())+1)%order.length];store.set('rizo-tier',m);if(m==='auto'){tierAuto=null;store.set('rizo-tier-auto',null)}setTier();toast(m==='auto'?`Rizo elige solo: ${TIERS[TIER].toLowerCase()}.`:`Rendimiento fijo: ${TIERS[TIER].toLowerCase()}.`)};
 $('rsOpt').onclick=()=>{const on=!store.get('rizo-resume',true);store.set('rizo-resume',on);$('rsSw').classList.toggle('on',on);if(RZ&&RZ.playerOpts)RZ.playerOpts({resume:on}).catch(()=>{});toast(on?'Rizo seguirá la música al conectar tus audífonos o el auto.':'Reanudar al conectar desactivado.')};
 if(RZ&&RZ.playerOpts)RZ.playerOpts({resume:store.get('rizo-resume',true)}).catch(()=>{});
