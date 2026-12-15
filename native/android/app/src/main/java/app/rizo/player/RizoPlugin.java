@@ -86,7 +86,7 @@ public class RizoPlugin extends Plugin {
         o.put("repeat", p.repeat);
         o.put("shuffle", p.shuffle);
         o.put("sleepLeft", p.sleepLeft());
-        if ("extqueue".equals(type)) {
+        if ("extqueue".equals(type) || "state".equals(type)) {
             JSArray ks = new JSArray();
             for (RizoPlayer.Item x : p.queue) ks.put(x.k);
             o.put("keys", ks);
@@ -492,7 +492,13 @@ public class RizoPlugin extends Plugin {
 
     @PluginMethod
     public void playerState(PluginCall call) {
-        onMain(() -> call.resolve(playerState(player(), "state")));
+        final boolean restore = Boolean.TRUE.equals(call.getBoolean("restore", false));
+        onMain(() -> {
+            RizoPlayer p = player();
+            // si Android cerró la app y el reproductor quedó vacío, recupera la última cola (en pausa, donde se quedó)
+            if (restore && p.current() == null) p.restore(false);
+            call.resolve(playerState(p, "state"));
+        });
     }
 
     // ---------- canciones agregadas a mano: copia propia de Rizo para el reproductor nativo ----------

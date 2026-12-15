@@ -8,6 +8,17 @@
 
 - **Rendimiento en el Motorola G15**: debería detectarse como «Gama baja» (Ajustes → Rendimiento). Confirmar que ya no se traba.
 
+## Hecho en la versión 1.10.2
+- **Al salir y volver a entrar ya no cambia a la primera canción** (reporte de un amigo probando la 1.10.1).
+  Causas encontradas y reproducidas en el simulador:
+  1. Al abrir, la app cargaba la primera canción antes de preguntar al reproductor nativo qué sonaba; en un
+     teléfono lento esa carga le mandaba al reproductor la primera canción y paraba la que sonaba.
+     Ahora (`natBoot`) no se le manda nada al reproductor hasta saber qué está sonando.
+  2. Si Android cerró la app (pasa mucho en gama baja), el reproductor arrancaba vacío y la app se quedaba con
+     la primera canción. Ahora `playerState({restore:true})` recupera la última cola guardada (en pausa, donde se quedó).
+  3. Al volver, la app adopta la cola que seguía el reproductor (álbum, lista…) en vez de reemplazarla.
+  4. Si dos canciones tienen el mismo archivo, se identifica la canción por su id y no sólo por la ruta.
+
 ## Hecho en la versión 1.10.1
 - **Arreglado el scroll que no respondía al arrastrar** (desde arriba o desde la mitad de la pantalla): en el teléfono
   `body{overflow:auto}` y `html,body{overflow-x:hidden}` convertían a body en una caja de scroll sin nada que
