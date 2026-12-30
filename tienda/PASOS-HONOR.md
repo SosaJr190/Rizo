@@ -8,7 +8,7 @@
    Tarda unos días en aprobarse.
 3. En la consola, **crea una app nueva** para App Market:
    - Paquete: `app.rizo.player`
-   - Sube el archivo **Rizo-1.10.3-tienda.apk** (firmado con tu llave de publicación).
+   - Sube el archivo **Rizo-1.10.4.apk** (o **Rizo-1.10.4-tienda.aab** si te pide un paquete). Los dos están firmados con tu llave de publicación.
 4. **Llena la ficha** con los textos de `TEXTOS.md` y sube las imágenes de esta carpeta.
 5. Pon el enlace de la **política de privacidad**: https://sosajr190.github.io/rizo/privacidad/
 6. Si ves una opción de **prueba / beta / lista de usuarios de prueba**, úsala y agrega tu HONOR ID para que sólo
@@ -21,11 +21,12 @@
   en la tienda** y tendrías que publicarla otra vez con otro nombre de paquete.
 - No la subas a GitHub ni la compartas.
 
-## Si ya tienes instalada la versión de GitHub
-La versión de la tienda está firmada con otra llave, así que Android no la instala encima. Antes:
+## Si ya tienes instalada una versión vieja (1.10.3 o anterior)
+Desde la 1.10.4, la versión de GitHub y la de la tienda usan la misma llave, así que se actualizan una encima de
+la otra. Pero las versiones 1.10.3 y anteriores usaban otra llave, y Android no instala la nueva encima. Una sola vez:
 1. En Rizo: ⋮ → **Copia de seguridad** → Exportar (guarda favoritas, estadísticas y ajustes).
 2. Desinstala Rizo.
-3. Instala la de la tienda y en ⋮ → Copia de seguridad → **Importar** el archivo.
+3. Instala la nueva y en ⋮ → Copia de seguridad → **Importar** el archivo.
 Tu música no se pierde: son archivos de tu teléfono.
 
 ## Actualizaciones futuras
