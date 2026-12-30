@@ -21,7 +21,8 @@ con el ritmo y los bajos.
 **Letras al ritmo.** Rizo busca la letra sincronizada y la guarda en tu teléfono para que puedas cantar aunque no
 tengas internet.
 
-**¿Qué canción está sonando?** Toca «Reconocer» y Rizo te dice el nombre de la canción, el artista y el álbum.
+**¿Qué canción está sonando?** Toca «Reconocer» y Rizo te dice el nombre de la canción, el artista y el álbum. Si es una
+canción que tienes en tu teléfono, Rizo la reconoce por sí solo, sin internet y sin límite.
 También funciona encima de cualquier app desde el panel rápido.
 
 **Tu biblioteca, bien ordenada.** Páginas de artista y de álbum, favoritas, recientes y listas inteligentes:
@@ -44,9 +45,9 @@ pones música. Se calcula dentro de tu teléfono.
 
 Rizo no descarga música: reproduce la que ya tienes en tu teléfono.
 
-## Novedades de esta versión (1.10.3)
+## Novedades de esta versión (1.10.4)
+• Reconocimiento propio de Rizo: reconoce las canciones de tu biblioteca sin internet y sin límite.
 • Al salir y volver a entrar, sigue sonando la canción que escuchabas.
-• Arreglado el desplazamiento de la pantalla al arrastrar.
 • Se ajusta solo a la gama de tu teléfono para ir más fluido.
 
 ## Categoría
@@ -67,7 +68,7 @@ reproductor de música, música, mp3, letras, reconocer canciones, ecualizador, 
 ## Permisos: para qué sirve cada uno (la consola o el revisor lo puede preguntar)
 | Permiso | Para qué |
 |---|---|
-| Música y audio (READ_MEDIA_AUDIO / READ_EXTERNAL_STORAGE) | Mostrar y reproducir las canciones guardadas en el teléfono. |
+| Música y audio (READ_MEDIA_AUDIO / READ_EXTERNAL_STORAGE) | Mostrar y reproducir las canciones guardadas en el teléfono, y calcular sus huellas de audio (dentro del teléfono) para reconocerlas sin internet. |
 | WRITE_EXTERNAL_STORAGE (sólo Android 9 o anterior) | Guardar la copia de seguridad y la imagen para compartir. |
 | Micrófono (RECORD_AUDIO) | Sólo para reconocer la canción que suena, después de que el usuario toca «Reconocer». |
 | Servicio en primer plano: reproducción (FOREGROUND_SERVICE_MEDIA_PLAYBACK) | Que la música siga con la pantalla apagada, con controles en la notificación. |

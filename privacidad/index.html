@@ -54,7 +54,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 0}
 <h2>Cuándo se conecta a internet</h2>
 <div class="scroll"><table>
 <tr><th>Para qué</th><th>Qué se envía</th><th>A quién</th></tr>
-<tr><td>Reconocer una canción (sólo cuando tocas «Reconocer»)</td><td>Una huella digital del sonido calculada en el teléfono a partir de unos segundos del micrófono, además del idioma, el país y la zona horaria configurados en el teléfono. No se envía la grabación.</td><td>Shazam (Apple)</td></tr>
+<tr><td>Reconocer una canción que <b>no</b> está en tu biblioteca (sólo cuando tocas «Reconocer»)</td><td>Una huella digital del sonido calculada en el teléfono a partir de unos segundos del micrófono, además del idioma, el país y la zona horaria configurados en el teléfono. No se envía la grabación.</td><td>Shazam (Apple)</td></tr>
 <tr><td>Reconocer con tu propia clave de AudD (opcional, si la escribes en Ajustes)</td><td>Un fragmento de unos segundos de audio grabado</td><td>AudD</td></tr>
 <tr><td>Letras</td><td>Título, artista y duración de la canción</td><td>LRCLIB (lrclib.net)</td></tr>
 <tr><td>Portadas en HD y portada de canciones reconocidas</td><td>Título y artista</td><td>Apple (búsqueda de iTunes)</td></tr>
@@ -67,6 +67,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 0}
 <ul>
 <li><b>Música y audio:</b> para mostrar y reproducir las canciones de tu teléfono.</li>
 <li><b>Micrófono:</b> sólo mientras reconoces una canción, después de que tocas el botón. Rizo nunca escucha en segundo plano por su cuenta.</li>
+<li><b>Música y audio:</b> para reproducir tus canciones y para preparar sus huellas de audio, con las que Rizo las reconoce sin internet. Esas huellas son números calculados en el teléfono, se guardan en la memoria privada de la app y nunca salen de él; si borras Rizo, se borran.</li>
 <li><b>Notificaciones:</b> para los controles de reproducción y para avisarte qué canción se reconoció.</li>
 <li><b>Reproducción en segundo plano:</b> para que la música siga con la pantalla apagada o con la app cerrada.</li>
 <li><b>Internet:</b> para las letras, las portadas y el reconocimiento.</li>
@@ -80,7 +81,7 @@ hr{border:0;border-top:1px solid var(--line);margin:48px 0 0}
 
 <hr>
 <h2 lang="en">Privacy policy (English summary)</h2>
-<p lang="en">Rizo has no accounts, ads or analytics. Your library, favourites, listening stats, recognised songs, lyrics and settings stay on your device. Rizo connects to the internet only to: recognise a song when you tap «Reconocer» (an audio fingerprint computed on the device is sent to Shazam/Apple; if you enter your own AudD key, a short audio clip is sent to AudD), fetch lyrics from LRCLIB (song title, artist, duration), fetch covers from the iTunes Search API (title, artist), and load interface fonts from Google Fonts. These services see your IP address; no name, email or device identifier is sent. The microphone is used only while recognising, after you tap the button. Contact: <a href="https://github.com/SosaJr190/rizo/issues">github.com/SosaJr190/rizo/issues</a>.</p>
+<p lang="en">Rizo has no accounts, ads or analytics. Your library, favourites, listening stats, recognised songs, lyrics and settings stay on your device. Rizo connects to the internet only to: recognise a song when you tap «Reconocer» (songs in your own library are recognised on the device, offline, from fingerprints that never leave it; for other songs an audio fingerprint computed on the device is sent to Shazam/Apple; if you enter your own AudD key, a short audio clip is sent to AudD), fetch lyrics from LRCLIB (song title, artist, duration), fetch covers from the iTunes Search API (title, artist), and load interface fonts from Google Fonts. These services see your IP address; no name, email or device identifier is sent. The microphone is used only while recognising, after you tap the button. Contact: <a href="https://github.com/SosaJr190/rizo/issues">github.com/SosaJr190/rizo/issues</a>.</p>
 </div>
 </body>
 </html>

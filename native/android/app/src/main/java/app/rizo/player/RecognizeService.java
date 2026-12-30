@@ -114,6 +114,9 @@ public class RecognizeService extends Service {
                 outcome = "mic";
                 return;
             }
+            app.rizo.player.fp.LocalId local = app.rizo.player.fp.LocalId.get(this);
+            local.hold(true); // mientras escucha, se pausa la preparación de huellas
+            boolean localReady = local.status().optInt("done") > 0;
             rec.startRecording();
             int total = rate * 13;
             short[] raw = new short[total];
@@ -136,6 +139,14 @@ public class RecognizeService extends Service {
                     ci++;
                     short[] pcm = rate == 16000 ? raw : down3(raw, got);
                     int len = rate == 16000 ? got : got / 3;
+                    // primero, el reconocimiento propio de Rizo (sin internet y sin límite) en tu biblioteca
+                    JSONObject mine = local.match(pcm, len, 16000);
+                    if (mine != null) {
+                        found = app.rizo.player.fp.LocalId.asShazam(mine);
+                        if (found != null) { anyAnswer = true; break; }
+                    }
+                    // a los 4 s sólo se busca en la biblioteca; si no está ahí, a los 8 y 12 s pregunta también a Shazam
+                    if (ci == 1 && localReady) continue;
                     try {
                         ShazamSig sg = ShazamSig.compute(pcm, len);
                         Shazam.Result r = Shazam.query(sg.uri, sg.samplems, tz);
@@ -159,6 +170,7 @@ public class RecognizeService extends Service {
         } catch (Exception e) {
             outcome = "error";
         } finally {
+            app.rizo.player.fp.LocalId.get(this).hold(false);
             if (rec != null) {
                 try {
                     rec.stop();
@@ -174,7 +186,7 @@ public class RecognizeService extends Service {
                         notifyText("No la reconocí", "Acerca el teléfono a la música e inténtalo otra vez.");
                         break;
                     case "net":
-                        notifyText("No pude conectarme", "Necesitas internet para reconocer canciones.");
+                        notifyText("No está en tu biblioteca", "Sin internet sólo puedo reconocer tus canciones. Conéctate para buscar en todas.");
                         break;
                     case "perm":
                         notifyText("Rizo necesita el micrófono", "Abre Rizo y dale permiso de micrófono.");
@@ -188,6 +200,29 @@ public class RecognizeService extends Service {
                 }
                 finish();
             });
+        }
+    }
+
+    /** La portada guardada dentro del archivo de música (para las canciones que Rizo reconoce en tu biblioteca). */
+    private Bitmap embeddedArt(long msid) {
+        android.media.MediaMetadataRetriever mr = new android.media.MediaMetadataRetriever();
+        try {
+            Uri u = android.content.ContentUris.withAppendedId(android.os.Build.VERSION.SDK_INT >= 29
+                ? android.provider.MediaStore.Audio.Media.getContentUri(android.provider.MediaStore.VOLUME_EXTERNAL)
+                : android.provider.MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, msid);
+            mr.setDataSource(this, u);
+            byte[] b = mr.getEmbeddedPicture();
+            if (b == null) return null;
+            android.graphics.BitmapFactory.Options o = new android.graphics.BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            android.graphics.BitmapFactory.decodeByteArray(b, 0, b.length, o);
+            o.inSampleSize = Math.max(1, Math.max(o.outWidth, o.outHeight) / 512);
+            o.inJustDecodeBounds = false;
+            return android.graphics.BitmapFactory.decodeByteArray(b, 0, b.length, o);
+        } catch (Exception e) {
+            return null;
+        } finally {
+            try { mr.release(); } catch (Exception ignored) {}
         }
     }
 
@@ -220,6 +255,8 @@ public class RecognizeService extends Service {
         Bitmap cover = null;
         JSONObject im = t.optJSONObject("images");
         if (im != null) cover = download(im.optString("coverarthq", im.optString("coverart", "")));
+        JSONObject mine = j.optJSONObject("rizo");
+        if (cover == null && mine != null) cover = embeddedArt(mine.optLong("msid"));
         // se guarda para que aparezca en "Reconocidas antes" al abrir Rizo
         SharedPreferences sp = getSharedPreferences(PREFS, MODE_PRIVATE);
         try {

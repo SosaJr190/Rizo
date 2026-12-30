@@ -375,6 +375,7 @@ html.calm .idbtn path,html.calm .idbtn::before,html.calm .idbtn::after{animation
 .idh button{display:flex;gap:12px;align-items:center;width:100%;padding:8px 4px;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;border-radius:10px}
 .idh img{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none;background:var(--pan2)}
 .idh b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.idloc{margin:14px 0 0;font-size:12.5px;color:var(--mut);display:flex;gap:8px;align-items:center}.idloc::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,#3d5afe,#22d3ee)}
 .idset{margin-top:18px;color:var(--mut);font-size:13px}
 .idset summary{cursor:pointer;padding:6px 0}
 .fld{width:100%;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--pan2);color:var(--ink);font:16px var(--f-ui);padding:0 14px;margin:12px 0 0;outline:none}
@@ -825,6 +826,7 @@ button,.chip,.row,.q,.nav{-webkit-user-select:none;user-select:none;touch-action
     <div id="idRes"></div>
     <div class="idh" id="idHist"></div>
     <div class="idqs" id="idQs" hidden><span class="qsi"><svg viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M12,1a11,11 0,1 1,0 22a11,11 0,1 1,0 -22z M6.21,12.55 L6.43,12.15 L6.65,11.76 L6.86,11.42 L7.05,11.11 L7.23,10.87 L7.38,10.70 L7.49,10.60 L7.52,10.58 L7.47,10.59 L7.36,10.60 L7.28,10.58 L7.28,10.58 L7.36,10.65 L7.50,10.79 L7.67,11.01 L7.86,11.29 L8.06,11.62 L8.28,11.99 L8.50,12.39 L8.73,12.81 L8.96,13.23 L9.20,13.64 L9.45,14.04 L9.72,14.42 L10.01,14.78 L10.34,15.10 L10.73,15.39 L11.20,15.61 L11.74,15.70 L12.30,15.63 L12.79,15.43 L13.19,15.16 L13.52,14.84 L13.82,14.48 L14.09,14.11 L14.34,13.71 L14.58,13.30 L14.82,12.88 L15.05,12.46 L15.27,12.06 L15.49,11.68 L15.69,11.34 L15.89,11.05 L16.06,10.82 L16.20,10.67 L16.29,10.59 L16.31,10.58 L16.24,10.60 L16.13,10.60 L16.07,10.58 L16.09,10.59 L16.18,10.67 L16.32,10.83 L16.50,11.07 L16.69,11.36 L16.90,11.70 L17.12,12.08 L17.34,12.48 L17.57,12.90 L17.80,13.32 L18.03,13.60 L18.33,13.79 L18.68,13.89 L19.04,13.87 L19.37,13.74 L19.65,13.52 L19.85,13.22 L19.94,12.87 L19.93,12.51 L19.80,12.17 L19.58,11.78 L19.35,11.38 L19.12,10.96 L18.89,10.54 L18.64,10.13 L18.38,9.74 L18.10,9.38 L17.79,9.04 L17.43,8.73 L17.00,8.48 L16.48,8.32 L15.92,8.32 L15.40,8.47 L14.96,8.72 L14.60,9.02 L14.29,9.36 L14.01,9.73 L13.75,10.11 L13.50,10.52 L13.26,10.94 L13.03,11.36 L12.81,11.77 L12.59,12.15 L12.38,12.51 L12.18,12.83 L11.99,13.08 L11.84,13.27 L11.72,13.39 L11.67,13.42 L11.70,13.41 L11.80,13.40 L11.90,13.42 L11.91,13.42 L11.85,13.37 L11.72,13.25 L11.56,13.04 L11.37,12.78 L11.17,12.45 L10.96,12.09 L10.74,11.70 L10.51,11.28 L10.28,10.87 L10.04,10.45 L9.79,10.05 L9.53,9.66 L9.25,9.30 L8.93,8.96 L8.56,8.67 L8.10,8.43 L7.57,8.31 L7.01,8.34 L6.50,8.51 L6.08,8.78 L5.74,9.09 L5.43,9.44 L5.16,9.81 L4.90,10.20 L4.66,10.61 L4.42,11.03 L4.19,11.45 L4.07,11.79 L4.06,12.15 L4.16,12.49 L4.36,12.79 L4.65,13.01 L4.99,13.13 L5.35,13.14 L5.69,13.04 L5.99,12.84Z"/></svg></span><b>Reconoce encima de cualquier app</b><p>Pon el botón «Reconocer» en tu panel rápido, junto al Wi‑Fi y el Bluetooth. Así sabes qué suena en TikTok, Instagram o un video sin salir de ahí.</p><button class="lbtn sec" id="idQsAdd">Añadir al panel rápido</button></div>
+    <p class="idloc wrap-t" id="idLoc" role="status" hidden></p>
     <details class="idset" id="idSet"><summary>Servicio de reconocimiento</summary>
       <p class="wrap-t" style="margin:6px 0 0">Rizo usa AudD para reconocer canciones. Sin clave tienes unos pocos intentos al día; con una clave gratuita de <b>dashboard.audd.io</b> tienes muchos más. Pégala aquí:</p>
       <input class="fld" id="idTok" type="text" autocomplete="off" spellcheck="false" placeholder="Clave de AudD (opcional)">
@@ -2874,8 +2876,7 @@ function shzNorm(j){
     art:(t.images&&(t.images.coverarthq||t.images.coverart))||null,t:Date.now(),lyrics:lyr&&lyr.text&&lyr.text.length?lyr.text.join('\n'):null,
     links:{song:t.url||null,spotify:pUri('SPOTIFY')||'https://open.spotify.com/search/'+q,apple,yt:'https://music.youtube.com/search?q='+q}};
 }
-async function idShazam(blob){
-  const pcm=await toPcm16k(blob);
+async function idShazam(pcm){
   if(pcm.length<16000*2)throw new Error('corto');
   const sg=shazamSig(pcm);
   const r=await RZ.shazam({uri:sg.uri,samplems:sg.samplems,timezone:Intl.DateTimeFormat().resolvedOptions().timeZone||'America/Mexico_City'});
@@ -2892,8 +2893,17 @@ function idState(st,msg,sub){
 function openId(auto){
   $('menusheet').hidden=true;$('idsheet').hidden=false;if(NATIVE)$('idSet').hidden=true;
   if(!$('idLogo').firstChild)$('idLogo').innerHTML=logoSVG(true);
-  $('idTok').value=store.get('rizo-audd','');renderIdHist();
+  $('idTok').value=store.get('rizo-audd','');renderIdHist();idLocState();
   if(!ID.busy){idState('idle');if(auto)idListen()}
+}
+/* cuántas canciones de tu biblioteca puede reconocer Rizo por sí sola (se preparan poco a poco en segundo plano) */
+async function idLocState(){
+  if(!RZ||!RZ.localIdStatus)return;let s;try{s=await RZ.localIdStatus()}catch(e){return}
+  const el=$('idLoc'),tot=s.total||0,n=s.done||0;
+  if(!tot&&!n){el.hidden=true;return}
+  el.hidden=false;
+  el.textContent=n?`Sin internet reconozco ${n===tot?'todas tus':n+' de '+tot} canciones${s.running&&s.pending?' (preparando las demás…)':'.'}`:`Preparando tus canciones para reconocerlas sin internet… (${tot-(s.pending||0)} de ${tot})`;
+  clearTimeout(ID.locT);if(s.running&&!$('idsheet').hidden)ID.locT=setTimeout(idLocState,4000);
 }
 function idClean(){
   cancelAnimationFrame(ID.raf);$('idGo').style.setProperty('--lv',0);
@@ -2937,7 +2947,12 @@ const blobB64=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(
 async function idSend(blob){
   const tok=store.get('rizo-audd','').trim();let j;
   if(RZ&&RZ.shazam){
-    let r;try{r=await idShazam(blob)}catch(e){r=null}
+    let pcm=null;try{pcm=await toPcm16k(blob)}catch(e){}
+    /* 1.º el reconocimiento propio de Rizo: busca en las huellas de tu biblioteca, sin internet y sin límite */
+    const mine=pcm&&await idMine(pcm);
+    if(mine){idSave(mine);return}
+    /* 2.º si no es una canción tuya, Shazam de respaldo */
+    let r;try{r=pcm?await idShazam(pcm):null}catch(e){r=null}
     if(r===false){idState('idle','No la reconocí','Acércate a la música e inténtalo de nuevo.');return}
     if(r){if(!r.art)r.art=await idArt(r);idSave(r);return}
     if(!tok){idState('idle','No pude conectarme',navigator.onLine===false?'Necesitas internet para reconocer canciones.':'Inténtalo de nuevo en un momento.');return}
@@ -2957,6 +2972,18 @@ async function idSend(blob){
   if(!r.art)r.art=await idArt(r);
   idSave(r);
 }
+/* Rizo busca lo que se escuchó en las huellas de tu biblioteca (todo dentro del teléfono) */
+async function idMine(pcm){
+  if(!RZ||!RZ.localIdMatch||pcm.length<16000*3)return null;
+  let m;try{const u8=new Uint8Array(pcm.buffer,pcm.byteOffset,pcm.byteLength);let bin='';for(let i=0;i<u8.length;i+=8192)bin+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));m=await RZ.localIdMatch({pcm:btoa(bin),rate:16000})}catch(e){return null}
+  return m&&m.found?mineNorm(m):null;
+}
+/* lo que encontró Rizo → el mismo formato que los demás resultados (con los datos que tienes en tu biblioteca) */
+function mineNorm(m){
+  const t=tracks.find(x=>x.msid===m.msid),title=(t&&t.title)||m.title||'Sin título',artist=(t&&t.artist)||m.artist||'',q=encodeURIComponent(artist+' '+title);
+  return{title,artist,album:(t&&t.album)||m.album||'',year:(t&&t.year)||'',art:null,t:Date.now(),msid:m.msid,via:'rizo',
+    links:{song:null,spotify:'https://open.spotify.com/search/'+q,apple:null,yt:'https://music.youtube.com/search?q='+q}};
+}
 function idKeep(r){
   stY(new Date().getFullYear()).id++;stSave();
   const H=store.get('rizo-heard',[]).filter(x=>!(normS(x.title)===normS(r.title)&&normS(x.artist)===normS(r.artist)));
@@ -2967,7 +2994,7 @@ function idSave(r){idKeep(r);idShow(r);renderIdHist()}
 async function idImport(){
   if(!RZ||!RZ.heardPending)return;let r;try{r=await RZ.heardPending()}catch(e){return}
   let last=null;
-  for(const x of r.items||[]){try{const n=shzNorm(JSON.parse(x.body));if(!n)continue;n.t=x.t||Date.now();idKeep(n);last=n}catch(e){}}
+  for(const x of r.items||[]){try{const b=JSON.parse(x.body),n=b.rizo?mineNorm(b.rizo):shzNorm(b);if(!n)continue;n.t=x.t||Date.now();idKeep(n);last=n}catch(e){}}
   if(r.show){const s=last||store.get('rizo-heard',[])[0];if(s){openId(false);idShow(s)}}
   else if(last&&!$('idsheet').hidden)renderIdHist();
 }
@@ -2980,13 +3007,13 @@ function idNorm(x){
 async function idArt(r){
   try{const j=await (await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(r.artist+' '+r.title)}&media=music&entity=song&limit=1`)).json();const a=j.results&&j.results[0]&&j.results[0].artworkUrl100;return a?a.replace(/\/\d+x\d+(bb)?\.(jpg|png|webp)$/,'/600x600bb.jpg'):null}catch(e){return null}
 }
-const idLocal=r=>{const nt=normS(cleanT(r.title)),na=normS(cleanT(r.artist));return nt&&tracks.find(t=>{const xt=normS(cleanT(t.title)),xa=normS(cleanT(t.artist));return xt&&(xt===nt||xt.includes(nt)||nt.includes(xt))&&(!na||!xa||xa.includes(na)||na.includes(xa))})};
+const idLocal=r=>(r.msid&&tracks.find(t=>t.msid===r.msid))||idByName(r),idByName=r=>{const nt=normS(cleanT(r.title)),na=normS(cleanT(r.artist));return nt&&tracks.find(t=>{const xt=normS(cleanT(t.title)),xa=normS(cleanT(t.artist));return xt&&(xt===nt||xt.includes(nt)||nt.includes(xt))&&(!na||!xa||xa.includes(na)||na.includes(xa))})};
 function idShow(r){
   const loc=idLocal(r),L=r.links||{},a=(u,txt)=>u?`<a class="lbtn sec" href="${esc(u)}" target="_blank" rel="noopener">${txt}</a>`:'';
-  $('idRes').innerHTML=`<div class="idcard"><img src="${esc(r.art||cover(231,r.title,7))}" alt=""><div style="min-width:0"><span class="k">${loc?'Está en tu biblioteca':'Es esta canción'}</span><b>${esc(r.title)}</b><span class="ta" style="display:block">${esc(r.artist)}</span>${r.album?`<span class="ta" style="display:block">${esc(r.album)}${r.year?' · '+esc(r.year):''}</span>`:''}</div></div>
+  $('idRes').innerHTML=`<div class="idcard"><img src="${esc(r.art||(loc&&loc.cover)||cover(231,r.title,7))}" alt=""><div style="min-width:0"><span class="k">${loc?'Está en tu biblioteca':'Es esta canción'}</span><b>${esc(r.title)}</b><span class="ta" style="display:block">${esc(r.artist)}</span>${r.album?`<span class="ta" style="display:block">${esc(r.album)}${r.year?' · '+esc(r.year):''}</span>`:''}</div></div>
   <div class="idacts">${loc?`<button class="lbtn" data-idplay="${loc.id}">Reproducir en Rizo</button>`:''}<button class="lbtn ${loc?'sec':''}" id="idLyrB">Ver letra</button>${a(L.spotify,'Spotify')}${a(L.apple,'Apple Music')}${a(L.yt,'YouTube Music')}${a(L.song,'Más plataformas')}</div><div class="idlyr" id="idLyr" hidden></div>`;
   $('idLyrB').onclick=()=>idLyrics(r);
-  idState('done','¡La encontré!','');
+  idState('done','¡La encontré!',r.via==='rizo'?'La reconoció Rizo en tu biblioteca, sin internet.':'');
 }
 async function idLyrics(r){
   const box=$('idLyr');box.hidden=false;if(r.lyrics){box.textContent=r.lyrics;return}box.textContent='Buscando la letra…';
@@ -2999,7 +3026,7 @@ async function idLyrics(r){
 }
 function renderIdHist(){
   const H=store.get('rizo-heard',[]);
-  $('idHist').innerHTML=H.length?`<h4>Reconocidas antes</h4>${H.slice(0,10).map((r,i)=>`<button data-idh="${i}"><img src="${esc(r.art||cover(231,r.title,7))}" alt="" loading="lazy"><span style="min-width:0"><b>${esc(r.title)}</b><span class="ta" style="display:block">${esc(r.artist)} · ${new Date(r.t).toLocaleDateString('es',{day:'numeric',month:'short'})}</span></span></button>`).join('')}`:'';
+  $('idHist').innerHTML=H.length?`<h4>Reconocidas antes</h4>${H.slice(0,10).map((r,i)=>`<button data-idh="${i}"><img src="${esc(r.art||(r.msid&&tracks.find(t=>t.msid===r.msid)?.cover)||cover(231,r.title,7))}" alt="" loading="lazy"><span style="min-width:0"><b>${esc(r.title)}</b><span class="ta" style="display:block">${esc(r.artist)} · ${new Date(r.t).toLocaleDateString('es',{day:'numeric',month:'short'})}</span></span></button>`).join('')}`:'';
 }
 $('idGo').onclick=()=>idListen();
 if(RZ&&RZ.addTile){

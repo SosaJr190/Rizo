@@ -9,13 +9,20 @@
 - **Rendimiento en el Motorola G15**: debería detectarse como «Gama baja» (Ajustes → Rendimiento). Confirmar que ya no se traba.
 
 ## Para la próxima versión (1.10.4) — ya en el código, falta compilar el APK
-- **Quitado el descargador por completo**: sin «Música gratis y legal» en el menú ni en Añadir canciones, sin la hoja de
-  sitios y sin la sección «Descárgala» en el panel de reconocimiento. Textos de tienda, privacidad y captura 4 actualizados.
-  (Se queda `openWeb`/`openSite`, que usa el enlace de privacidad, y «Canciones descargadas», que sólo vigila una carpeta.)
-- **Pendiente para compilar**: en la máquina nueva se perdieron el SDK de Android y las llaves. Hace falta que el usuario
+- **Reconocimiento propio de Rizo (prototipo)**, sin terceros y sin límite, para las canciones de la biblioteca:
+  - `fp/RizoPrint.java`: huella de "constelación" (espectrograma a 8 kHz → picos → parejas de picos → números).
+  - `fp/FpIndex.java`: índice en archivos ordenados ("tramos"), búsqueda binaria y votos por desfase de tiempo.
+  - `fp/LocalId.java`: prepara las huellas en segundo plano (prioridad baja, se pausa al escuchar y con ahorro de
+    batería) en `files/huellas/`; busca en ~0.1 s. Ocupa ~45 KB por minuto de música (~160 KB por canción).
+  - Orden: primero Rizo (en la app y sobre otras apps); si no la encuentra, Shazam de respaldo. A los 4 s
+    (sobre otras apps) sólo busca en la biblioteca; desde los 8 s también pregunta a Shazam.
+  - Prueba en computadora (34 canciones con licencia libre + 112 variantes, grabaciones simuladas con eco de cuarto,
+    micrófono de teléfono, ruido y música de fondo): 0 falsos en 176 pruebas de canciones que no estaban; acierta
+    79 % con 5 s, 93 % con 8 s y 100 % con 12 s.
+  - **Falta probar en el teléfono**: con el micrófono real, cuánto tarda en preparar la biblioteca en el G15 y la batería.
+- **Quitado el descargador por completo** (menús, hoja de sitios, sección del panel de reconocimiento, textos).
+- **Pendiente para compilar**: en la máquina nueva se perdieron las llaves. Hace falta que el usuario
   suba `rizo-debug.keystore` (para que el APK de GitHub se instale encima) y `rizo-llave-tienda.zip` (tienda).
-- **Idea en estudio: reconocimiento propio** sin Shazam (ver respuesta del 30 dic): huellas de audio de la biblioteca del
-  teléfono, todo dentro del teléfono, sin límite; sólo reconoce canciones que el usuario tiene.
 
 ## Hecho en la versión 1.10.3 — lista para la tienda de Honor
 - **Llave de publicación propia** (`native/android/rizo-release.jks` + `keystore.properties`, fuera de GitHub).

@@ -634,6 +634,38 @@ public class RizoPlugin extends Plugin {
         }
     }
 
+    // ---------- reconocimiento propio (sin internet, sin límite) ----------
+
+    /** Cuántas canciones ya están listas para reconocerse sin internet. */
+    @PluginMethod
+    public void localIdStatus(PluginCall call) {
+        try {
+            call.resolve(JSObject.fromJSONObject(app.rizo.player.fp.LocalId.get(getContext()).status()));
+        } catch (Exception e) {
+            call.reject("estado");
+        }
+    }
+
+    /** Busca en las huellas de la biblioteca. pcm = audio de 16 bits mono en base64 (little endian), rate = frecuencia. */
+    @PluginMethod
+    public void localIdMatch(PluginCall call) {
+        final String b64 = call.getString("pcm", "");
+        final int rate = call.getInt("rate", 16000);
+        new Thread(() -> {
+            try {
+                byte[] raw = android.util.Base64.decode(b64, android.util.Base64.DEFAULT);
+                short[] pcm = new short[raw.length / 2];
+                java.nio.ByteBuffer.wrap(raw).order(java.nio.ByteOrder.LITTLE_ENDIAN).asShortBuffer().get(pcm);
+                org.json.JSONObject m = app.rizo.player.fp.LocalId.get(getContext()).match(pcm, pcm.length, rate);
+                JSObject r = m != null ? JSObject.fromJSONObject(m) : new JSObject();
+                r.put("found", m != null);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("No se pudo buscar en tu biblioteca");
+            }
+        }).start();
+    }
+
     @PluginMethod
     public void shazam(PluginCall call) {
         final String uri = call.getString("uri", "");
@@ -727,6 +759,8 @@ public class RizoPlugin extends Plugin {
                 JSObject r = new JSObject();
                 r.put("items", items);
                 call.resolve(r);
+                // prepara (en segundo plano) las huellas para reconocer sin internet
+                app.rizo.player.fp.LocalId.get(getContext()).kick();
             } catch (Exception e) {
                 call.reject("No se pudo leer la música: " + e.getMessage());
             }
