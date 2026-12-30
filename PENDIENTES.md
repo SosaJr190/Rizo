@@ -8,6 +8,15 @@
 
 - **Rendimiento en el Motorola G15**: debería detectarse como «Gama baja» (Ajustes → Rendimiento). Confirmar que ya no se traba.
 
+## Para la próxima versión (1.10.4) — ya en el código, falta compilar el APK
+- **Quitado el descargador por completo**: sin «Música gratis y legal» en el menú ni en Añadir canciones, sin la hoja de
+  sitios y sin la sección «Descárgala» en el panel de reconocimiento. Textos de tienda, privacidad y captura 4 actualizados.
+  (Se queda `openWeb`/`openSite`, que usa el enlace de privacidad, y «Canciones descargadas», que sólo vigila una carpeta.)
+- **Pendiente para compilar**: en la máquina nueva se perdieron el SDK de Android y las llaves. Hace falta que el usuario
+  suba `rizo-debug.keystore` (para que el APK de GitHub se instale encima) y `rizo-llave-tienda.zip` (tienda).
+- **Idea en estudio: reconocimiento propio** sin Shazam (ver respuesta del 30 dic): huellas de audio de la biblioteca del
+  teléfono, todo dentro del teléfono, sin límite; sólo reconoce canciones que el usuario tiene.
+
 ## Hecho en la versión 1.10.3 — lista para la tienda de Honor
 - **Llave de publicación propia** (`native/android/rizo-release.jks` + `keystore.properties`, fuera de GitHub).
   `./gradlew assembleRelease` → APK para la tienda; `bundleRelease` → .aab por si algún día va a Google Play.

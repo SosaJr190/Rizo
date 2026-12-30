@@ -42,13 +42,11 @@ pones música. Se calcula dentro de tu teléfono.
 • Copia de seguridad de tus favoritas, estadísticas y ajustes
 • Se ajusta solo para ir fluido en teléfonos de gama baja
 
-Rizo no descarga música de plataformas de streaming. Si quieres música gratis y legal, te lleva a Bandcamp,
-Internet Archive, Jamendo y Free Music Archive.
+Rizo no descarga música: reproduce la que ya tienes en tu teléfono.
 
 ## Novedades de esta versión (1.10.3)
 • Al salir y volver a entrar, sigue sonando la canción que escuchabas.
 • Arreglado el desplazamiento de la pantalla al arrastrar.
-• Cuando reconoces una canción, puedes buscarla en sitios de música gratis y legal.
 • Se ajusta solo a la gama de tu teléfono para ir más fluido.
 
 ## Categoría
