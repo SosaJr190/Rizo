@@ -119,7 +119,7 @@ if land.exists():
     if dst.exists(): shutil.rmtree(dst)
     shutil.copytree(land, dst)
     ver = re.search(r'versionName "([^"]+)"', pathlib.Path('native/android/app/build.gradle').read_text()).group(1)
-    apk = pathlib.Path('Rizo.apk')
+    apk = next((p for p in (pathlib.Path('Rizo.apk'), pathlib.Path('docs/Rizo.apk')) if p.exists()), pathlib.Path('Rizo.apk'))
     size = f"{apk.stat().st_size/1048576:.1f} MB" if apk.exists() else "APK"
     (dst/'index.html').write_text((dst/'index.html').read_text().replace('{{VERSION}}', ver).replace(' · APK · {{SIZE}}', ' · ' + size if apk.exists() else '').replace('{{SIZE}}', size))
 # política de privacidad: docs/privacidad/ (la piden las tiendas de apps)
