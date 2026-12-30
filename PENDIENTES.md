@@ -8,7 +8,7 @@
 
 - **Rendimiento en el Motorola G15**: debería detectarse como «Gama baja» (Ajustes → Rendimiento). Confirmar que ya no se traba.
 
-## Para la próxima versión (1.10.4) — ya en el código, falta compilar el APK
+## Hecho en la versión 1.10.4
 - **Reconocimiento propio de Rizo (prototipo)**, sin terceros y sin límite, para las canciones de la biblioteca:
   - `fp/RizoPrint.java`: huella de "constelación" (espectrograma a 8 kHz → picos → parejas de picos → números).
   - `fp/FpIndex.java`: índice en archivos ordenados ("tramos"), búsqueda binaria y votos por desfase de tiempo.
@@ -21,8 +21,10 @@
     79 % con 5 s, 93 % con 8 s y 100 % con 12 s.
   - **Falta probar en el teléfono**: con el micrófono real, cuánto tarda en preparar la biblioteca en el G15 y la batería.
 - **Quitado el descargador por completo** (menús, hoja de sitios, sección del panel de reconocimiento, textos).
-- **Pendiente para compilar**: en la máquina nueva se perdieron las llaves. Hace falta que el usuario
-  suba `rizo-debug.keystore` (para que el APK de GitHub se instale encima) y `rizo-llave-tienda.zip` (tienda).
+- **Una sola llave**: la llave de prueba (`rizo-debug.keystore`) se perdió al cambiar de máquina. Desde 1.10.4 el APK
+  de GitHub también se firma con la llave de la tienda (`rizo-release.jks`), así que ambos se actualizan entre sí.
+  Quien tenga 1.10.3 o anterior debe desinstalar Rizo una vez (antes, exportar la copia de seguridad).
+- `prepare-www.py` ya no mete `Rizo.apk` dentro del APK.
 
 ## Hecho en la versión 1.10.3 — lista para la tienda de Honor
 - **Llave de publicación propia** (`native/android/rizo-release.jks` + `keystore.properties`, fuera de GitHub).
